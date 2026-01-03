@@ -18,7 +18,9 @@
 
     # Import your generated (nixos-generate-config) hardware configuration
     ./hardware-configuration.nix
+    ./boot.nix
     ./sddm.nix
+    ./window_manager.nix
   ];
 
   nixpkgs = {
@@ -60,9 +62,6 @@
     nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
   };
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   hardware.i2c.enable = true;
 
@@ -73,20 +72,23 @@
       General = {
         # Shows battery charge of connected devices on supported
         # Bluetooth adapters. Defaults to 'false'.
-        Experimental = true;
+        # Experimental = true;
         # When enabled other devices can connect faster to us, however
         # the tradeoff is increased power consumption. Defaults to
         # 'false'.
-        FastConnectable = true;
+        # FastConnectable = true;
       };
       Policy = {
         # Enable all controllers when they are found. This includes
         # adapters present on start as well as adapters that are plugged
         # in later on. Defaults to 'true'.
-        AutoEnable = true;
+        # AutoEnable = true;
       };
     };
   };
+
+  hardware.graphics.enable32Bit = true;
+  hardware.enableRedistributableFirmware = true;
 
   networking.hostName = "nixos"; # Define your hostname.
 
@@ -133,40 +135,14 @@
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
   };
 
-  # Hyprland config
-  # nix.settings = {
-  #   substituters = ["https://hyprland.cachix.org"];
-  #   trusted-public-keys = ["hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="];
-  # };
-
-  # programs.hyprland = {
-  #   enable = true;
-  #   withUWSM = true;
-  # };
-  programs.niri.enable = true;
-
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     helix
-    kitty
-    nix-search-cli
-    librewolf
-    ghostty
-    brightnessctl
-    btop
     easyeffects
-    fuzzel
-    xfce.thunar
-    vesktop
-    ashell
     home-manager
     ddcutil
-    inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    xwayland-satellite
   ];
-
-  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   fonts.packages = with pkgs; [
     noto-fonts

@@ -5,8 +5,8 @@
     pkgs.catppuccin-sddm.override {
       flavor = "mocha";
       accent = "mauve";
-      # font  = "Noto Sans";
-      # fontSize = "9";
+      font  = "Noto Sans";
+      fontSize = "9";
       # background = "${./wallpaper.png}";
       # loginBackground = true;
     }
