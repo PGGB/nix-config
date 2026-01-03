@@ -127,6 +127,8 @@
     packages = with pkgs; [];
   };
 
+  users.defaultUserShell = pkgs.zsh;
+
   # Steam
   programs.steam = {
     enable = true;
@@ -134,6 +136,13 @@
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
   };
+
+  programs.gamescope = {
+    enable = true;
+    capSysNice = false;
+  };
+
+  programs.zsh.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

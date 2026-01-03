@@ -1,5 +1,3 @@
-# This is your home-manager configuration file
-# Use this to configure your home environment (it replaces ~/.config/nixpkgs/home.nix)
 {
   inputs,
   lib,
@@ -7,13 +5,7 @@
   pkgs,
   ...
 }: {
-  # You can import other home-manager modules here
   imports = [
-    # If you want to use home-manager modules from other flakes (such as nix-colors):
-    # inputs.nix-colors.homeManagerModule
-
-    # You can also split up your configuration and import pieces of it here:
-    # ./nvim.nix
     ../common/cli.nix
   ];
 
@@ -25,12 +17,15 @@
   home.packages = with pkgs; [
     cider-2
     librewolf
-    ghostty
     vesktop
   ];
 
-  # Enable home-manager and git
   programs.home-manager.enable = true;
+
+  programs.ghostty.enable = true;
+
+  services.polkit-gnome.enable = true;
+  services.swayidle.enable = true;
 
   # Nicely reload system units when changing configs
   systemd.user.startServices = "sd-switch";

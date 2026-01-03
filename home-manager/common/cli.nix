@@ -4,6 +4,21 @@
     just
   ];
 
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+
+    shellAliases = {
+      ".." = "cd ..";
+    };
+
+    history.size = 10000;
+    history.ignoreAllDups = true;
+    history.path = "$HOME/.zsh_history";
+  };
+
   programs.git.enable = true;
   programs.lazygit.enable = true;
   programs.helix.enable = true;
