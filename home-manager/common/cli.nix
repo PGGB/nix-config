@@ -23,4 +23,6 @@
   programs.lazygit.enable = true;
   programs.helix.enable = true;
   programs.btop.enable = true;
+  programs.bat.enable = true;
+  programs.eza.enable = true;
 }

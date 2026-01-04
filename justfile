@@ -1,11 +1,12 @@
+nix-rebuild := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 switch:
-  sudo nixos-rebuild switch --flake .
+  sudo {{ nix-rebuild }} switch --flake .
 
 test:
-  sudo nixos-rebuild test --flake .
+  sudo {{ nix-rebuild }} test --flake .
 
 boot:
-  sudo nixos-rebuild boot --flake .
+  sudo {{ nix-rebuild }} boot --flake .
 
 update:
   nix flake update --commit-lock-file

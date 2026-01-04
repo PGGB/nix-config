@@ -1,0 +1,29 @@
+{
+  pkgs,
+  ...
+}: {
+  imports = [
+    ../common/cli.nix
+  ];
+
+  home = {
+    username = "danielnagel";
+    homeDirectory = "/Users/danielnagel";
+  };
+
+  home.packages = with pkgs; [
+    # cider-2
+    # librewolf
+    # vesktop
+  ];
+
+  programs.home-manager.enable = true;
+
+  # programs.ghostty.enable = true;
+
+  # Nicely reload system units when changing configs
+  # systemd.user.startServices = "sd-switch";
+
+  # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
+  home.stateVersion = "25.11";
+}
