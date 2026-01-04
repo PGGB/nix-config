@@ -12,4 +12,4 @@ update:
   nix flake update --commit-lock-file
 
 set-remote:
-  git remote set-url origin ssh://git@codeberg.org/PGGB/nix-config.git
+  git remote set-url --push origin ssh://git@codeberg.org/PGGB/nix-config.git
