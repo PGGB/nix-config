@@ -6,7 +6,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   # You can import other NixOS modules here
   imports = [
     # If you want to use modules from other flakes (such as nixos-hardware):
@@ -43,25 +44,26 @@
     };
   };
 
-  nix = let
-    flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
-  in {
-    settings = {
-      # Enable flakes and new 'nix' command
-      experimental-features = "nix-command flakes";
-      # Opinionated: disable global registry
-      flake-registry = "";
-      # Workaround for https://github.com/NixOS/nix/issues/9574
-      nix-path = config.nix.nixPath;
+  nix =
+    let
+      flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
+    in
+    {
+      settings = {
+        # Enable flakes and new 'nix' command
+        experimental-features = "nix-command flakes";
+        # Opinionated: disable global registry
+        flake-registry = "";
+        # Workaround for https://github.com/NixOS/nix/issues/9574
+        nix-path = config.nix.nixPath;
+      };
+      # Opinionated: disable channels
+      channel.enable = false;
+
+      # Opinionated: make flake registry and nix path match flake inputs
+      registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
+      nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
     };
-    # Opinionated: disable channels
-    channel.enable = false;
-
-    # Opinionated: make flake registry and nix path match flake inputs
-    registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
-    nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
-  };
-
 
   hardware.i2c.enable = true;
 
@@ -123,8 +125,14 @@
   users.users.danieln = {
     isNormalUser = true;
     description = "Daniel Nagel";
-    extraGroups = [ "networkmanager" "wheel" "video" "audio" "i2c" ];
-    packages = with pkgs; [];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "video"
+      "audio"
+      "i2c"
+    ];
+    packages = with pkgs; [ ];
   };
 
   users.defaultUserShell = pkgs.zsh;
@@ -155,6 +163,7 @@
 
   fonts.packages = with pkgs; [
     noto-fonts
+    uiua386
   ];
 
   programs._1password.enable = true;
@@ -162,7 +171,7 @@
     enable = true;
     # Certain features, including CLI integration and system authentication support,
     # require enabling PolKit integration on some desktop environments (e.g. Plasma).
-    polkitPolicyOwners = [ "danieln"];
+    polkitPolicyOwners = [ "danieln" ];
   };
 
   virtualisation.waydroid.enable = true;
@@ -176,7 +185,6 @@
   # };
 
   # List services that you want to enable:
-
 
   # PipeWire
   security.rtkit.enable = true;
@@ -193,7 +201,10 @@
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
-  networking.firewall.allowedUDPPorts = [ 7777 27015 ];
+  networking.firewall.allowedUDPPorts = [
+    7777
+    27015
+  ];
   # Or disable the firewall altogether.
   # networking.firewall.enable = false;
 

@@ -26,72 +26,72 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
   };
 
-  outputs = {
-    self,
-    nixpkgs,
-    nixpkgs-darwin,
-    home-manager,
-    home-manager-darwin,
-    nix-darwin,
-    ...
-  } @ inputs: let
-  in {
-    # NixOS configuration entrypoint
-    # Available through 'nixos-rebuild --flake .#your-hostname'
-    nixosConfigurations = {
-      nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        specialArgs = {inherit inputs;};
+  outputs =
+    {
+      nixpkgs,
+      nixpkgs-darwin,
+      home-manager,
+      home-manager-darwin,
+      nix-darwin,
+      ...
+    }@inputs:
+    {
+      # NixOS configuration entrypoint
+      # Available through 'nixos-rebuild --flake .#your-hostname'
+      nixosConfigurations = {
+        nixos = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
 
-        # > Our main nixos configuration file <
-        modules = [
-          ./nixos/configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.users.danieln = ./home-manager/nixos/home.nix;
+          # > Our main nixos configuration file <
+          modules = [
+            ./nixos/configuration.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.users.danieln = ./home-manager/nixos/home.nix;
 
-            # Optionally, use home-manager.extraSpecialArgs to pass
-            # arguments to home.nix
-          }
-        ];
+              # Optionally, use home-manager.extraSpecialArgs to pass
+              # arguments to home.nix
+            }
+          ];
+        };
       };
-    };
 
-    # Build darwin flake using:
-    # $ darwin-rebuild build --flake .#your-hostname
-    darwinConfigurations = {
-      "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem {
-        system = "aarch64-darwin";
-        specialArgs = {inherit inputs;};
-        pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
+      # Build darwin flake using:
+      # $ darwin-rebuild build --flake .#your-hostname
+      darwinConfigurations = {
+        "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem {
+          system = "aarch64-darwin";
+          specialArgs = { inherit inputs; };
+          pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
 
-        modules = [
-          ./darwin/configuration.nix
-          home-manager-darwin.darwinModules.home-manager
-          {
-            home-manager.users.danielnagel = ./home-manager/darwin/home.nix;
+          modules = [
+            ./darwin/configuration.nix
+            home-manager-darwin.darwinModules.home-manager
+            {
+              home-manager.users.danielnagel = ./home-manager/darwin/home.nix;
 
-            # Optionally, use home-manager.extraSpecialArgs to pass
-            # arguments to home.nix
-          }
-        ];
+              # Optionally, use home-manager.extraSpecialArgs to pass
+              # arguments to home.nix
+            }
+          ];
+        };
       };
-    };
 
-    # Standalone home-manager configuration entrypoint
-    # Available through 'home-manager --flake .#your-username@your-hostname'
-    # homeConfigurations = {
-    #   "danielnagel@Daniels-Macbook-Air" = home-manager-darwin.lib.homeManagerConfiguration {
-    #     # Home-manager requires 'pkgs' instance
-    #     pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
-    #     extraSpecialArgs = {inherit inputs;};
-    #     # > Our main home-manager configuration file <
-    #     modules = [
-    #       ./home-manager/darwin/home.nix
-    #     ];
-    #   };
-    # };
-  };
+      # Standalone home-manager configuration entrypoint
+      # Available through 'home-manager --flake .#your-username@your-hostname'
+      # homeConfigurations = {
+      #   "danielnagel@Daniels-Macbook-Air" = home-manager-darwin.lib.homeManagerConfiguration {
+      #     # Home-manager requires 'pkgs' instance
+      #     pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
+      #     extraSpecialArgs = {inherit inputs;};
+      #     # > Our main home-manager configuration file <
+      #     modules = [
+      #       ./home-manager/darwin/home.nix
+      #     ];
+      #   };
+      # };
+    };
 }

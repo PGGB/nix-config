@@ -3,7 +3,7 @@
   ...
 }: {
   imports = [
-    ../common/cli.nix
+    ../modules/cli.nix
   ];
 
   home = {

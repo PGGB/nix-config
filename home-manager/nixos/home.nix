@@ -1,12 +1,11 @@
 {
-  inputs,
-  lib,
-  config,
   pkgs,
   ...
-}: {
+}:
+{
   imports = [
-    ../common/cli.nix
+    ../modules/cli.nix
+    ../modules/ghostty.nix
   ];
 
   home = {
@@ -18,11 +17,10 @@
     cider-2
     librewolf
     vesktop
+    zellij
   ];
 
   programs.home-manager.enable = true;
-
-  programs.ghostty.enable = true;
 
   services.polkit-gnome.enable = true;
   services.swayidle.enable = true;
