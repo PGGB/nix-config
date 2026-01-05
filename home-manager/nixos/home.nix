@@ -18,6 +18,7 @@
     librewolf
     vesktop
     zellij
+    obsidian
   ];
 
   programs.home-manager.enable = true;
