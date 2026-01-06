@@ -19,6 +19,8 @@
     vesktop
     zellij
     obsidian
+    prismlauncher
+    mcpelauncher-ui-qt
   ];
 
   programs.home-manager.enable = true;
