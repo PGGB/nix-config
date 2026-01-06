@@ -6,7 +6,7 @@
       flavor = "mocha";
       accent = "mauve";
       font = "Noto Sans";
-      fontSize = "9";
+      fontSize = "12";
       # background = "${./wallpaper.png}";
       # loginBackground = true;
     })
