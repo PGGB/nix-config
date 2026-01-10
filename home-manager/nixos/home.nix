@@ -23,6 +23,15 @@
     mcpelauncher-ui-qt
   ];
 
+  home.pointerCursor = {
+    enable = true;
+    package = pkgs.rose-pine-cursor;
+    name = "BreezeX-RosePine-Linux";
+    size = 48;
+    gtk.enable = true;
+    x11.enable = true;
+  };
+
   programs.home-manager.enable = true;
 
   services.polkit-gnome.enable = true;
