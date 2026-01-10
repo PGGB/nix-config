@@ -21,7 +21,8 @@
     ./hardware-configuration.nix
     ./boot.nix
     ./sddm.nix
-    ./window_manager.nix
+    # ./window_manager.nix
+    ./niri.nix
   ];
 
   nixpkgs = {
@@ -197,7 +198,7 @@
   };
 
   # Flatpak
-  services.flatpak.enable = true;
+  # services.flatpak.enable = true;
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
