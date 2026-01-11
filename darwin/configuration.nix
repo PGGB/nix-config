@@ -1,17 +1,22 @@
-{ inputs, pkgs, ... }:
 {
-  # List packages installed in system profile. To search by name, run:
-  # $ nix-env -qaP | grep wget
+  inputs,
+  pkgs,
+  vars,
+  ...
+}:
+{
   environment.systemPackages = [
     pkgs.vim
   ];
 
   programs.zsh.enable = true;
 
-  users.users.danielnagel = {
-    name = "danielnagel";
-    home = "/Users/danielnagel";
+  users.users."${vars.user}" = {
+    name = vars.user;
+    home = "/Users/${vars.user}";
   };
+
+  networking.hostName = "Daniels-MacBook-Air";
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";

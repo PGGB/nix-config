@@ -1,14 +1,16 @@
 {
   pkgs,
+  vars,
   ...
-}: {
+}:
+{
   imports = [
     ../modules/cli.nix
   ];
 
   home = {
-    username = "danielnagel";
-    homeDirectory = "/Users/danielnagel";
+    username = vars.user;
+    homeDirectory = "/Users/${vars.user}";
   };
 
   home.packages = with pkgs; [

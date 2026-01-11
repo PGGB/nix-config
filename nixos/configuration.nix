@@ -5,9 +5,12 @@
   lib,
   config,
   pkgs,
+  vars,
   ...
 }:
 {
+  type = "nixos";
+
   # You can import other NixOS modules here
   imports = [
     # If you want to use modules from other flakes (such as nixos-hardware):
@@ -123,9 +126,8 @@
   };
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.danieln = {
+  users.users."${vars.user}" = {
     isNormalUser = true;
-    description = "Daniel Nagel";
     extraGroups = [
       "networkmanager"
       "wheel"

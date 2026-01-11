@@ -2,6 +2,7 @@
   pkgs,
   osConfig,
   lib,
+  vars,
   ...
 }:
 {
@@ -21,8 +22,11 @@
           args = [ "--semantic-tokens=true" ];
           config.nixd =
             let
-              myFlake = ''(builtins.getFlake "/etc/nixos")'';
-              nixosOpts = "${myFlake}.nixosConfigurations.${osConfig.networking.hostName}.options";
+              homeDirectory = osConfig.home-manager.users."${vars.user}".home.homeDirectory;
+              myFlake = ''(builtins.getFlake "${homeDirectory}/nix-config")'';
+              hostName = osConfig.networking.hostName;
+              configType = if vars.type == "nixos" then "nixosConfigurations" else "darwinConfigurations";
+              nixosOpts = "${myFlake}.${configType}.${hostName}.options";
             in
             {
               nixpkgs.expr = "import ${myFlake}.inputs.nixpkgs { }";

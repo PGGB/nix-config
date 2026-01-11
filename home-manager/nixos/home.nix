@@ -1,5 +1,6 @@
 {
   pkgs,
+  vars,
   ...
 }:
 {
@@ -9,8 +10,8 @@
   ];
 
   home = {
-    username = "danieln";
-    homeDirectory = "/home/danieln";
+    username = vars.user;
+    homeDirectory = "/home/${vars.user}";
   };
 
   home.packages = with pkgs; [
