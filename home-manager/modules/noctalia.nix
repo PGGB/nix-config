@@ -23,9 +23,6 @@
         widgets = {
           left = [
             {
-              id = "Launcher";
-            }
-            {
               id = "Clock";
             }
             {
@@ -34,6 +31,7 @@
             {
               id = "ActiveWindow";
               showIcon = false;
+              maxWidth = 300;
             }
           ];
           center = [

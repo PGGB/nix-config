@@ -101,56 +101,40 @@
 
         binds = with config.lib.niri.actions; {
           "Mod+T".action.spawn = "ghostty";
-          "Mod+D".action.spawn = "fuzzel";
+          "Mod+D".action.spawn-sh = "noctalia-shell ipc call launcher toggle";
 
           "XF86AudioRaiseVolume" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"
-            ];
+            action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
           };
           "XF86AudioLowerVolume" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"
-            ];
+            action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
           };
           "XF86AudioMute" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-            ];
+            action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
           };
           "XF86AudioMicMute" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-            ];
+            action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
           };
 
           "XF86AudioPlay" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "playerctl play-pause"
-            ];
+            action.spawn-sh = "playerctl play-pause";
           };
           "XF86AudioStop" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "playerctl stop"
-            ];
+            action.spawn-sh = "playerctl stop";
           };
           "XF86AudioPrev" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "playerctl previous"
-            ];
+            action.spawn-sh = "playerctl previous";
           };
           "XF86AudioNext" = {
             allow-when-locked = true;
-            action.spawn-sh = [
-              "playerctl next"
-            ];
+            action.spawn-sh = "playerctl next";
           };
 
           "XF86MonBrightnessUp" = {
