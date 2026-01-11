@@ -46,6 +46,12 @@
               "--silent"
             ];
           }
+          {
+            argv = [
+              "steam"
+              "-silent"
+            ];
+          }
         ];
 
         hotkey-overlay.skip-at-startup = true;
