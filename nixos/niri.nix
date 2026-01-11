@@ -1,11 +1,11 @@
 {
   pkgs,
   inputs,
+  vars,
   ...
 }:
 {
   imports = [
-    inputs.noctalia.nixosModules.default
     inputs.niri.nixosModules.niri
   ];
   programs.niri.enable = true;
@@ -20,9 +20,7 @@
     xwayland-satellite
   ];
 
-  services.noctalia-shell.enable = true;
-
-  home-manager.users.danieln =
+  home-manager.users.${vars.user} =
     { config, ... }:
     {
       programs.niri.settings = {
@@ -37,6 +35,9 @@
         input.mouse.accel-profile = "flat";
 
         cursor.size = 48;
+
+        layout.focus-ring.width = 2;
+        layout.default-column-width.proportion = 0.5;
 
         spawn-at-startup = [
           {
@@ -72,7 +73,7 @@
           }
           # Steam games
           {
-            matches = [ { app-id = "^steam_app_\d+"; } ];
+            matches = [ { app-id = "^steam_app_\\d+"; } ];
 
             open-floating = true;
             variable-refresh-rate = true;
@@ -82,7 +83,7 @@
             matches = [
               {
                 app-id = "steam";
-                title = "^notificationtoasts_\d+_desktop$";
+                title = "^notificationtoasts_\\d+_desktop$";
               }
             ];
             default-floating-position = {

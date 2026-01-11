@@ -22,7 +22,7 @@
           args = [ "--semantic-tokens=true" ];
           config.nixd =
             let
-              homeDirectory = osConfig.home-manager.users."${vars.user}".home.homeDirectory;
+              homeDirectory = osConfig.home-manager.users.${vars.user}.home.homeDirectory;
               myFlake = ''(builtins.getFlake "${homeDirectory}/nix-config")'';
               hostName = osConfig.networking.hostName;
               configType = if vars.type == "nixos" then "nixosConfigurations" else "darwinConfigurations";
