@@ -10,7 +10,63 @@
     enable = true;
     systemd.enable = true;
     settings = {
+      brightness.enableDdcSupport = true;
 
+      colorSchemes = {
+        darkMode = true;
+        predefinedScheme = "Catppuccin";
+      };
+
+      dock.enabled = false;
+
+      bar = {
+        widgets = {
+          left = [
+            {
+              id = "Launcher";
+            }
+            {
+              id = "Clock";
+            }
+            {
+              id = "SystemMonitor";
+            }
+            {
+              id = "ActiveWindow";
+              showIcon = false;
+            }
+          ];
+          center = [
+            {
+              id = "Workspace";
+            }
+          ];
+          right = [
+            {
+              id = "MediaMini";
+            }
+            {
+              id = "Tray";
+              drawerEnabled = false;
+            }
+            {
+              id = "NotificationHistory";
+            }
+            {
+              id = "Battery";
+            }
+            {
+              id = "Volume";
+            }
+            {
+              id = "Brightness";
+            }
+            {
+              id = "ControlCenter";
+            }
+          ];
+        };
+      };
     };
   };
 }
