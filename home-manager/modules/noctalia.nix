@@ -17,7 +17,9 @@
         predefinedScheme = "Catppuccin";
       };
 
-      dock.enabled = false;
+      # dock.enabled = false;
+
+      wallpaper.overviewEnabled = true;
 
       bar = {
         widgets = {
