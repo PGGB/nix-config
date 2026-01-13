@@ -107,7 +107,13 @@
 
         binds = with config.lib.niri.actions; {
           "Mod+T".action.spawn = "ghostty";
-          "Mod+D".action.spawn-sh = "noctalia-shell ipc call launcher toggle";
+          "Mod+D".action.spawn = [
+            "noctalia-shell"
+            "ipc"
+            "call"
+            "launcher"
+            "toggle"
+          ];
 
           "XF86AudioRaiseVolume" = {
             allow-when-locked = true;
