@@ -52,6 +52,12 @@
               "-silent"
             ];
           }
+          {
+            argv = [
+              "vesktop"
+              "-m"
+            ];
+          }
         ];
 
         hotkey-overlay.skip-at-startup = true;
