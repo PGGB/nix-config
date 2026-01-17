@@ -117,6 +117,16 @@
             matches = [ { app-id = "^1password$"; } ];
             block-out-from = "screen-capture";
           }
+          # Librewolf
+          {
+            matches = [
+              {
+                app-id = "librewolf$";
+                title = "^Picture-in-Picture$";
+              }
+            ];
+            open-floating = true;
+          }
         ];
 
         binds = with config.lib.niri.actions; {
