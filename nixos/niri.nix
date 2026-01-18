@@ -7,6 +7,7 @@
 {
   imports = [
     inputs.niri.nixosModules.niri
+    ./nautilus.nix
   ];
   programs.niri.enable = true;
   nixpkgs.overlays = [ inputs.niri.overlays.niri ];
@@ -15,7 +16,6 @@
 
   environment.systemPackages = with pkgs; [
     rose-pine-cursor
-    fuzzel
     wl-clipboard
     xwayland-satellite
   ];
