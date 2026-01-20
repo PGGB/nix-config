@@ -8,6 +8,7 @@
     ../modules/cli.nix
     ../modules/ghostty.nix
     ../modules/noctalia.nix
+    ./games.nix
   ];
 
   home = {
@@ -21,8 +22,6 @@
     vesktop
     zellij
     obsidian
-    prismlauncher
-    mcpelauncher-ui-qt
   ];
 
   home.pointerCursor = {
