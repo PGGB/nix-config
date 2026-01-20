@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   home.packages = with pkgs; [
     prismlauncher
@@ -6,4 +6,6 @@
     ryubing
     cemu
   ];
+
+  xdg.configFile."Ryujinx".source = config.lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
 }
