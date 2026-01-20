@@ -196,7 +196,12 @@
             action = toggle-overview;
             repeat = false;
           };
+
           "Mod+Shift+Backspace" = {
+            action = close-window;
+            repeat = false;
+          };
+          "Mod+Shift+Q" = {
             action = close-window;
             repeat = false;
           };
