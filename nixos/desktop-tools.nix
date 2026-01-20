@@ -21,6 +21,10 @@
 
   services.gvfs.enable = true;
 
+  xdg.mime.defaultApplications = {
+    "inode/directory" = "org.gnome.Nautilus.desktop";
+  };
+
   # programs.nautilus-open-any-terminal = {
   #   enable = true;
   #   terminal = "ghostty";
