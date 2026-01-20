@@ -1,0 +1,28 @@
+{ pkgs, ... }:
+{
+  environment.systemPackages = with pkgs; [
+    # default icon theme
+    adwaita-icon-theme
+
+    # video thumbnails
+    ffmpeg-headless
+    ffmpegthumbnailer
+
+    amberol # audio player
+    baobab # disk usage
+    file-roller # archive manager
+    gnome-calculator # calculator
+    loupe # image viewer
+    nautilus # file manager
+    papers # document viewer
+    showtime # video player
+    simple-scan # document scanner
+  ];
+
+  services.gvfs.enable = true;
+
+  # programs.nautilus-open-any-terminal = {
+  #   enable = true;
+  #   terminal = "ghostty";
+  # };
+}

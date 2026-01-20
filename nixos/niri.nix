@@ -7,7 +7,7 @@
 {
   imports = [
     inputs.niri.nixosModules.niri
-    ./nautilus.nix
+    ./desktop-tools.nix
   ];
   programs.niri.enable = true;
   nixpkgs.overlays = [ inputs.niri.overlays.niri ];
@@ -52,12 +52,12 @@
               "-silent"
             ];
           }
-          {
-            argv = [
-              "vesktop"
-              "-m"
-            ];
-          }
+          # {
+          #   argv = [
+          #     "vesktop"
+          #     "-m"
+          #   ];
+          # }
         ];
 
         hotkey-overlay.skip-at-startup = true;
