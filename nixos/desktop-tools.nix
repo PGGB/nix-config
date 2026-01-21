@@ -15,6 +15,7 @@
     loupe # image viewer
     nautilus # file manager
     papers # document viewer
+    resources # system monitor
     showtime # video player
     simple-scan # document scanner
   ];
