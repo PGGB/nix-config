@@ -6,6 +6,7 @@
 {
   imports = [
     ../modules/cli.nix
+    ../modules/ghostty.nix
   ];
 
   home = {
