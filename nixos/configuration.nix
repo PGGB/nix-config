@@ -8,6 +8,9 @@
   vars,
   ...
 }:
+let
+  pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+in
 {
   # You can import other NixOS modules here
   imports = [
@@ -161,6 +164,7 @@
     home-manager
     ddcutil
     sgdboop
+    pkgs-unstable.protonplus
   ];
 
   fonts.packages = with pkgs; [
