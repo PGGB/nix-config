@@ -137,6 +137,7 @@
   };
 
   users.defaultUserShell = pkgs.zsh;
+  programs.zsh.enable = true;
 
   # Steam
   programs.steam = {
@@ -151,8 +152,6 @@
     enable = true;
     capSysNice = false;
   };
-
-  programs.zsh.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget

@@ -15,11 +15,18 @@
 
     shellAliases = {
       ".." = "cd ..";
+      "cat" = "bat";
+      "ls" = "eza";
     };
 
     history.size = 10000;
     history.ignoreAllDups = true;
     history.path = "$HOME/.zsh_history";
+
+    prezto = {
+      enable = true;
+      prompt.theme = "damoekri";
+    };
   };
 
   programs.git = {
@@ -43,14 +50,20 @@
     in
     {
       enable = true;
-      extraConfig = ''
-        Host *
-            IdentityAgent ${onePassPath}
-      '';
+      enableDefaultConfig = false;
+
+      matchBlocks."*" = {
+        extraOptions = {
+          IdentityAgent = onePassPath;
+        };
+      };
     };
 
   programs.lazygit.enable = true;
   programs.btop.enable = true;
   programs.bat.enable = true;
-  programs.eza.enable = true;
+  programs.eza = {
+    enable = true;
+    enableZshIntegration = true;
+  };
 }
