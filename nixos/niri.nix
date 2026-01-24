@@ -93,7 +93,7 @@
           }
           # Steam games
           {
-            matches = [ { app-id = "^steam_app_\\d+"; } ];
+            matches = [ { app-id = "^steam_app_.*"; } ];
 
             open-floating = true;
             variable-refresh-rate = true;
