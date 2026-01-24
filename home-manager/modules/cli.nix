@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, vars, ... }:
 {
   imports = [
     ./helix.nix
@@ -22,7 +22,33 @@
     history.path = "$HOME/.zsh_history";
   };
 
-  programs.git.enable = true;
+  programs.git = {
+    enable = true;
+
+    settings = {
+      user = {
+        name = "Daniel Nagel";
+        email = "grizzlyschaf@gmail.com";
+      };
+    };
+  };
+
+  programs.ssh =
+    let
+      onePassPath =
+        if vars.type == "nixos" then
+          "~/.1password/agent.sock"
+        else
+          "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock";
+    in
+    {
+      enable = true;
+      extraConfig = ''
+        Host *
+            IdentityAgent ${onePassPath}
+      '';
+    };
+
   programs.lazygit.enable = true;
   programs.btop.enable = true;
   programs.bat.enable = true;
