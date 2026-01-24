@@ -8,6 +8,15 @@
 {
   programs.helix = {
     enable = true;
+
+    settings = {
+      theme = "catppuccin_frappe";
+
+      keys.insert = {
+        "C-[" = "normal_mode";
+      };
+    };
+
     extraPackages = with pkgs; [ nixd ];
     languages = {
       language = [
