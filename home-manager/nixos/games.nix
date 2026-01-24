@@ -8,4 +8,6 @@
   ];
 
   xdg.configFile."Ryujinx".source = config.lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
+
+  programs.lutris.enable = true;
 }
