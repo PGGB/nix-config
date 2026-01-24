@@ -21,7 +21,7 @@
 
       wallpaper = {
         overviewEnabled = true;
-        automationEnabled = true;
+        randomEnabled = true;
         randomIntervalSec = 7200;
       };
 
