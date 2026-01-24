@@ -8,6 +8,7 @@
     ../modules/cli.nix
     ../modules/ghostty.nix
     ../modules/noctalia.nix
+    ../modules/librewolf.nix
     ./games.nix
   ];
 
@@ -18,7 +19,6 @@
 
   home.packages = with pkgs; [
     cider-2
-    librewolf
     vesktop
     zellij
     obsidian
