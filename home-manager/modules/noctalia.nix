@@ -19,7 +19,11 @@
 
       dock.enabled = false;
 
-      wallpaper.overviewEnabled = true;
+      wallpaper = {
+        overviewEnabled = true;
+        automationEnabled = true;
+        randomIntervalSec = 7200;
+      };
 
       bar = {
         widgets = {
