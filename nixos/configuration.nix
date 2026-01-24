@@ -161,6 +161,7 @@
     easyeffects
     home-manager
     ddcutil
+    sgdboop
   ];
 
   fonts.packages = with pkgs; [
