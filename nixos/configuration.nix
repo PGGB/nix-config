@@ -139,8 +139,13 @@ in
     packages = with pkgs; [ ];
   };
 
-  users.defaultUserShell = pkgs.zsh;
   programs.zsh.enable = true;
+
+  programs.bash.interactiveShellInit = ''
+    if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
+      exec nu
+    fi
+  '';
 
   # Steam
   programs.steam = {
@@ -160,6 +165,7 @@ in
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     helix
+    nushell
     easyeffects
     home-manager
     ddcutil
