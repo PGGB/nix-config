@@ -65,6 +65,11 @@
     enableNushellIntegration = true;
   };
 
+  programs.nix-your-shell = {
+    enable = true;
+    enableNushellIntegration = true;
+  };
+
   programs.git = {
     enable = true;
 
