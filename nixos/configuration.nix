@@ -141,12 +141,6 @@ in
 
   programs.zsh.enable = true;
 
-  programs.bash.interactiveShellInit = ''
-    if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
-      exec nu
-    fi
-  '';
-
   # Steam
   programs.steam = {
     enable = true;

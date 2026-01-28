@@ -10,11 +10,6 @@
   ];
 
   programs.zsh.enable = true;
-  programs.zsh.interactiveShellInit = ''
-    if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
-      exec nu
-    fi
-  '';
 
   users.users.${vars.user} = {
     name = vars.user;

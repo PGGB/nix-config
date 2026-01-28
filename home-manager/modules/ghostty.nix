@@ -12,6 +12,7 @@
 
       settings = {
         theme = "Catppuccin Frappe";
+        command = lib.getExe pkgs.nushell;
       };
     }
     (lib.mkIf (vars.type == "nixos") {
