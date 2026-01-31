@@ -6,5 +6,11 @@
       "identity.fxaccounts.enabled" = true;
       "browser.startup.page" = 3;
     };
+
+    policies = {
+      SearchEngines = {
+        Default = "Startpage";
+      };
+    };
   };
 }
