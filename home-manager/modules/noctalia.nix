@@ -25,9 +25,16 @@
         randomIntervalSec = 7200;
       };
 
+      appLauncher = {
+        terminalCommand = "ghostty -e";
+      };
+
       bar = {
         widgets = {
           left = [
+            {
+              id = "Launcher";
+            }
             {
               id = "Clock";
             }
