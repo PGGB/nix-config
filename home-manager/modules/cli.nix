@@ -63,6 +63,7 @@
     enable = true;
     enableZshIntegration = true;
     enableNushellIntegration = true;
+    flags = [ "--disable-up-arrow" ];
   };
 
   programs.nix-your-shell = {
