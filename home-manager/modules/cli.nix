@@ -66,6 +66,11 @@
     flags = [ "--disable-up-arrow" ];
   };
 
+  programs.zoxide = {
+    enable = true;
+    enableNushellIntegration = true;
+  };
+
   programs.nix-your-shell = {
     enable = true;
     enableNushellIntegration = true;
