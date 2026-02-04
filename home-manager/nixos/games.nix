@@ -5,6 +5,7 @@
     mcpelauncher-ui-qt
     ryubing
     cemu
+    xivlauncher
   ];
 
   xdg.configFile."Ryujinx".source = config.lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
