@@ -165,6 +165,7 @@ in
     ddcutil
     sgdboop
     pkgs-unstable.protonplus
+    mangohud
   ];
 
   fonts.packages = with pkgs; [
