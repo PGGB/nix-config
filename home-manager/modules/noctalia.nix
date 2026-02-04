@@ -1,4 +1,9 @@
-{ pkgs, inputs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 {
   home.packages = [
     inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -28,6 +33,15 @@
       appLauncher = {
         terminalCommand = "ghostty -e";
       };
+
+      location =
+        let
+          locationFile = ../../location;
+        in
+        {
+          name =
+            if builtins.pathExists locationFile then lib.strings.trim (builtins.readFile locationFile) else "";
+        };
 
       bar = {
         widgets = {
