@@ -91,9 +91,12 @@
               };
             clip-to-geometry = true;
           }
-          # Steam games
+          # Games
           {
-            matches = [ { app-id = "^steam_app_.*"; } ];
+            matches = [
+              { app-id = "^steam_app_.*"; }
+              { app-id = "ffxiv_dx11.exe"; }
+            ];
 
             open-floating = true;
             variable-refresh-rate = true;
