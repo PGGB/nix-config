@@ -39,53 +39,61 @@
     {
       # NixOS configuration entrypoint
       # Available through 'nixos-rebuild --flake .#your-hostname'
-      nixosConfigurations = {
-        nixos = nixpkgs.lib.nixosSystem rec {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-            vars = {
-              user = "danieln";
-              type = "nixos";
+      nixosConfigurations =
+        let
+          user = "danieln";
+        in
+        {
+          nixos = nixpkgs.lib.nixosSystem rec {
+            system = "x86_64-linux";
+            specialArgs = {
+              inherit inputs;
+              vars = {
+                user = user;
+                type = "nixos";
+              };
             };
-          };
 
-          modules = [
-            ./nixos/configuration.nix
-            home-manager.nixosModules.home-manager
-            {
-              home-manager.useGlobalPkgs = true;
-              home-manager.useUserPackages = true;
-              home-manager.users.danieln = ./home-manager/nixos/home.nix;
-              home-manager.extraSpecialArgs = specialArgs;
-            }
-          ];
+            modules = [
+              ./nixos/configuration.nix
+              home-manager.nixosModules.home-manager
+              {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.users.${user} = ./home-manager/nixos/home.nix;
+                home-manager.extraSpecialArgs = specialArgs;
+              }
+            ];
+          };
         };
-      };
 
       # Build darwin flake using:
       # $ darwin-rebuild build --flake .#your-hostname
-      darwinConfigurations = {
-        "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem rec {
-          system = "aarch64-darwin";
-          specialArgs = {
-            inherit inputs;
-            vars = {
-              user = "danielnagel";
-              type = "darwin";
+      darwinConfigurations =
+        let
+          user = "danielnagel";
+        in
+        {
+          "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem rec {
+            system = "aarch64-darwin";
+            specialArgs = {
+              inherit inputs;
+              vars = {
+                user = user;
+                type = "darwin";
+              };
             };
-          };
-          pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
+            pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
 
-          modules = [
-            ./darwin/configuration.nix
-            home-manager-darwin.darwinModules.home-manager
-            {
-              home-manager.users.danielnagel = ./home-manager/darwin/home.nix;
-              home-manager.extraSpecialArgs = specialArgs;
-            }
-          ];
+            modules = [
+              ./darwin/configuration.nix
+              home-manager-darwin.darwinModules.home-manager
+              {
+                home-manager.users.${user} = ./home-manager/darwin/home.nix;
+                home-manager.extraSpecialArgs = specialArgs;
+              }
+            ];
+          };
         };
-      };
     };
 }
