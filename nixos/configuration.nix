@@ -25,8 +25,8 @@ in
     ./hardware-configuration.nix
     ./boot.nix
     ./sddm.nix
-    # ./window_manager.nix
     ./niri.nix
+    ./samba.nix
   ];
 
   nixpkgs = {
@@ -135,6 +135,7 @@ in
       "video"
       "audio"
       "i2c"
+      "samba"
     ];
     packages = with pkgs; [ ];
   };
