@@ -91,14 +91,22 @@
               };
             clip-to-geometry = true;
           }
-          # Games
+          # Steam Games
           {
             matches = [
               { app-id = "^steam_app_.*"; }
-              { app-id = "ffxiv_dx11.exe"; }
             ];
 
             open-floating = true;
+            variable-refresh-rate = true;
+          }
+          # Final Fantasy XIV
+          {
+            matches = [
+              { app-id = "ffxiv_dx11.exe"; }
+            ];
+
+            open-fullscreen = true;
             variable-refresh-rate = true;
           }
           # Steam notifications
