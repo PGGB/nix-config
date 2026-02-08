@@ -107,6 +107,8 @@
             ];
 
             open-fullscreen = true;
+            open-floating = true;
+            open-focused = true;
             variable-refresh-rate = true;
           }
           # Steam notifications
