@@ -16,6 +16,9 @@
     home = "/Users/${vars.user}";
   };
 
+  system.primaryUser = vars.user;
+  homebrew.enable = true;
+
   networking.hostName = "Daniels-MacBook-Air";
 
   # Necessary for using flakes on this system.
