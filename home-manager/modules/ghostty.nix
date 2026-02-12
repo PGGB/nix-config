@@ -12,11 +12,12 @@
 
       settings = {
         theme = "Catppuccin Frappe";
-        command = "sh -cl 'exec ${lib.getExe pkgs.nushell}'";
       };
     }
     (lib.mkIf (vars.type == "nixos") {
       settings = {
+        command = lib.getExe pkgs.nushell;
+
         font-family = "Uiua386";
         font-size = 14;
 
@@ -38,6 +39,8 @@
     (lib.mkIf (vars.type == "darwin") {
       package = pkgs.ghostty-bin;
       settings = {
+        command = "zsh -cl 'exec ${lib.getExe pkgs.nushell}'";
+
         font-family = "Uiua386";
         font-size = 18;
 
