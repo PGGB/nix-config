@@ -6,7 +6,7 @@
 }:
 {
   imports = [
-    ./helix.nix
+    ./cli/helix.nix
   ];
   home.packages = with pkgs; [
     just

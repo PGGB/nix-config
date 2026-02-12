@@ -60,7 +60,7 @@
               {
                 home-manager.useGlobalPkgs = true;
                 home-manager.useUserPackages = true;
-                home-manager.users.${user} = ./home-manager/nixos/home.nix;
+                home-manager.users.${user} = ./home-manager/home_nixos.nix;
                 home-manager.extraSpecialArgs = specialArgs;
               }
             ];
@@ -89,7 +89,8 @@
               ./darwin/configuration.nix
               home-manager-darwin.darwinModules.home-manager
               {
-                home-manager.users.${user} = ./home-manager/darwin/home.nix;
+                home-manager.useGlobalPkgs = true;
+                home-manager.users.${user} = ./home-manager/home_darwin.nix;
                 home-manager.extraSpecialArgs = specialArgs;
               }
             ];

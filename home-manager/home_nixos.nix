@@ -7,9 +7,9 @@
   imports = [
     ../modules/cli.nix
     ../modules/ghostty.nix
-    ../modules/noctalia.nix
-    ../modules/librewolf.nix
-    ./games.nix
+    ../modules/nixos/noctalia.nix
+    ../modules/nixos/librewolf.nix
+    ../modules/nixos/games.nix
   ];
 
   home = {
