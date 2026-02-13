@@ -203,6 +203,9 @@ in
 
   services.resolved.enable = true;
 
+  # Upower
+  services.upower.enable = true;
+
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
 
