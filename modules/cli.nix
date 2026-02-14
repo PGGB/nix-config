@@ -15,6 +15,8 @@
     ./cli/zoxide.nix
     ./cli/git.nix
     ./cli/ssh.nix
+    ./cli/fzf.nix
+    ./cli/zellij.nix
   ];
 
   home.packages = with pkgs; [
