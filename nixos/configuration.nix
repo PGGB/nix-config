@@ -156,6 +156,7 @@ in
     sgdboop
     pkgs-unstable.protonplus
     mangohud
+    solaar
   ];
 
   fonts.packages = with pkgs; [
@@ -168,7 +169,7 @@ in
     enable = true;
     # Certain features, including CLI integration and system authentication support,
     # require enabling PolKit integration on some desktop environments (e.g. Plasma).
-    polkitPolicyOwners = [ "danieln" ];
+    polkitPolicyOwners = [ vars.user ];
   };
 
   virtualisation.waydroid.enable = true;
