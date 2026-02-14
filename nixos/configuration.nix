@@ -16,6 +16,7 @@ in
     ../modules/nixos/sddm.nix
     ../modules/nixos/niri.nix
     ../modules/nixos/samba.nix
+    inputs.solaar.nixosModules.default
   ];
 
   nixpkgs = {
@@ -156,7 +157,6 @@ in
     sgdboop
     pkgs-unstable.protonplus
     mangohud
-    solaar
   ];
 
   fonts.packages = with pkgs; [
@@ -206,6 +206,9 @@ in
 
   # Upower
   services.upower.enable = true;
+
+  # Solaar
+  services.solaar.enable = true;
 
   # Enable the OpenSSH daemon.
   # services.openssh.enable = true;
