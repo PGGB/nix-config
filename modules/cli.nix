@@ -16,11 +16,13 @@
     ./cli/git.nix
     ./cli/ssh.nix
     ./cli/fzf.nix
+    ./cli/television.nix
     ./cli/zellij.nix
   ];
 
   home.packages = with pkgs; [
     just
+    fd
   ];
 
   programs.lazygit.enable = true;
