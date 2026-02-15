@@ -18,6 +18,7 @@
     resources # system monitor
     showtime # video player
     simple-scan # document scanner
+    gnome-disk-utility
   ];
 
   services.gvfs.enable = true;
