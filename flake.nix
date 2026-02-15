@@ -36,6 +36,7 @@
   outputs =
     {
       nixpkgs,
+      nixpkgs-unstable,
       nixpkgs-darwin,
       home-manager,
       home-manager-darwin,
@@ -54,6 +55,10 @@
             system = "x86_64-linux";
             specialArgs = {
               inherit inputs;
+              pkgs-unstable = import nixpkgs-unstable {
+                inherit system;
+                config.allowUnfree = true;
+              };
               vars = {
                 user = user;
                 type = "nixos";
@@ -82,14 +87,18 @@
         {
           "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem rec {
             system = "aarch64-darwin";
+            pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
             specialArgs = {
               inherit inputs;
+              pkgs-unstable = import nixpkgs-unstable {
+                inherit system;
+                config.allowUnfree = true;
+              };
               vars = {
                 user = user;
                 type = "darwin";
               };
             };
-            pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
 
             modules = [
               ./darwin/configuration.nix
