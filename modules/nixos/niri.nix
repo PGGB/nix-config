@@ -67,14 +67,6 @@
           honor-xdg-activation-with-invalid-serial = [ ];
         };
 
-        layer-rules = [
-          # Noctalia - Blurred Overview Wallpaper
-          {
-            matches = [ { namespace = "^noctalia-overview*"; } ];
-            place-within-backdrop = true;
-          }
-        ];
-
         window-rules = [
           # Noctalia
           {
@@ -144,13 +136,6 @@
 
         binds = with config.lib.niri.actions; {
           "Mod+T".action.spawn = "ghostty";
-          "Mod+D".action.spawn = [
-            "noctalia-shell"
-            "ipc"
-            "call"
-            "launcher"
-            "toggle"
-          ];
 
           "XF86AudioRaiseVolume" = {
             allow-when-locked = true;
