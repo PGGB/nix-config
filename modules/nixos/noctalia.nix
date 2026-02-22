@@ -96,25 +96,23 @@
     };
   };
 
-  home-manager.users.${vars.user} = {
-    programs.niri.settings = {
-      layer-rules = [
-        # Noctalia - Blurred Overview Wallpaper
-        {
-          matches = [ { namespace = "^noctalia-overview*"; } ];
-          place-within-backdrop = true;
-        }
-      ];
+  programs.niri.settings = {
+    layer-rules = [
+      # Noctalia - Blurred Overview Wallpaper
+      {
+        matches = [ { namespace = "^noctalia-overview*"; } ];
+        place-within-backdrop = true;
+      }
+    ];
 
-      binds = {
-        "Mod+D".action.spawn = [
-          "noctalia-shell"
-          "ipc"
-          "call"
-          "launcher"
-          "toggle"
-        ];
-      };
+    binds = {
+      "Mod+D".action.spawn = [
+        "noctalia-shell"
+        "ipc"
+        "call"
+        "launcher"
+        "toggle"
+      ];
     };
   };
 }
