@@ -88,6 +88,8 @@ in
   hardware.graphics.enable32Bit = true;
   hardware.enableRedistributableFirmware = true;
 
+  hardware.wooting.enable = true;
+
   networking.hostName = "nixos"; # Define your hostname.
 
   # Enable networking
