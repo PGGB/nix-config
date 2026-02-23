@@ -22,6 +22,7 @@
     vesktop
     zellij
     obsidian
+    alacritty
   ];
 
   home.pointerCursor = {
