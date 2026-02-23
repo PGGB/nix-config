@@ -7,7 +7,7 @@
   imports = [
     ../modules/cli.nix
     ../modules/ghostty.nix
-    ../modules/nixos/noctalia.nix
+    ../modules/nixos/dms.nix
     ../modules/nixos/librewolf.nix
     ../modules/nixos/games.nix
   ];
@@ -32,6 +32,10 @@
     size = 48;
     gtk.enable = true;
     x11.enable = true;
+  };
+
+  xdg.configFile = {
+    "nixpkgs/config.nix".text = "{ allowUnfree = true; }";
   };
 
   programs.home-manager.enable = true;

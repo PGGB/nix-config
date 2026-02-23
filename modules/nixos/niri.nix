@@ -36,8 +36,10 @@
 
         cursor.size = 48;
 
-        layout.focus-ring.width = 2;
-        layout.default-column-width.proportion = 0.5;
+        layout = {
+          focus-ring.width = 2;
+          default-column-width.proportion = 0.5;
+        };
 
         spawn-at-startup = [
           {
@@ -68,12 +70,12 @@
         };
 
         window-rules = [
-          # Noctalia
+          # Default rules
           {
             excludes = [ { app-id = "^steam.*"; } ];
             geometry-corner-radius =
               let
-                r = 16.0;
+                r = 12.0;
               in
               {
                 top-left = r;
@@ -136,59 +138,6 @@
 
         binds = with config.lib.niri.actions; {
           "Mod+T".action.spawn = "ghostty";
-
-          "XF86AudioRaiseVolume" = {
-            allow-when-locked = true;
-            action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
-          };
-          "XF86AudioLowerVolume" = {
-            allow-when-locked = true;
-            action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
-          };
-          "XF86AudioMute" = {
-            allow-when-locked = true;
-            action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-          };
-          "XF86AudioMicMute" = {
-            allow-when-locked = true;
-            action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
-          };
-
-          "XF86AudioPlay" = {
-            allow-when-locked = true;
-            action.spawn-sh = "playerctl play-pause";
-          };
-          "XF86AudioStop" = {
-            allow-when-locked = true;
-            action.spawn-sh = "playerctl stop";
-          };
-          "XF86AudioPrev" = {
-            allow-when-locked = true;
-            action.spawn-sh = "playerctl previous";
-          };
-          "XF86AudioNext" = {
-            allow-when-locked = true;
-            action.spawn-sh = "playerctl next";
-          };
-
-          "XF86MonBrightnessUp" = {
-            allow-when-locked = true;
-            action.spawn = [
-              "brightnessctl"
-              "--class=backlight"
-              "set"
-              "+10%"
-            ];
-          };
-          "XF86MonBrightnessDown" = {
-            allow-when-locked = true;
-            action.spawn = [
-              "brightnessctl"
-              "--class=backlight"
-              "set"
-              "10%-"
-            ];
-          };
 
           "Mod+O" = {
             action = toggle-overview;

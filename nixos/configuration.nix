@@ -13,7 +13,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./boot.nix
-    ../modules/nixos/sddm.nix
+    ../modules/nixos/dms_greeter.nix
     ../modules/nixos/niri.nix
     ../modules/nixos/samba.nix
     inputs.solaar.nixosModules.default
