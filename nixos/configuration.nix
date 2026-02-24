@@ -130,7 +130,6 @@ in
       "i2c"
       "samba"
     ];
-    packages = with pkgs; [ ];
   };
 
   programs.zsh.enable = true;
@@ -142,6 +141,7 @@ in
     remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
     dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
     localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
+    extraPackages = [ pkgs.libsecret ];
   };
 
   programs.gamescope = {
@@ -226,6 +226,9 @@ in
     7777
     27015
   ];
+
+  # GNOME Keyring
+  services.gnome.gnome-keyring.enable = true;
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
