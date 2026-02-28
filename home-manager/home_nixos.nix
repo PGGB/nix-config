@@ -24,6 +24,7 @@
     zellij
     obsidian
     alacritty
+    qbittorrent
   ];
 
   home.pointerCursor = {
