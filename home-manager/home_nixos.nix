@@ -34,10 +34,18 @@
     x11.enable = true;
   };
 
-  xdg.configFile = {
-    "nixpkgs/config.nix".text = "{ allowUnfree = true; }";
+  xdg = {
+    mimeApps = {
+      enable = true;
+      defaultApplicationPackages = with pkgs; [
+        librewolf
+        file-roller
+      ];
+    };
+    configFile = {
+      "nixpkgs/config.nix".text = "{ allowUnfree = true; }";
+    };
   };
-
   programs.home-manager.enable = true;
 
   services.polkit-gnome.enable = true;
