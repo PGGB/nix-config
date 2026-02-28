@@ -5,6 +5,8 @@
   ...
 }:
 {
+  home.packages = [ pkgs.xdg-terminal-exec ];
+
   programs.ghostty = lib.mkMerge [
     {
       enable = true;
