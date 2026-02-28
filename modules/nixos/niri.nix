@@ -161,7 +161,7 @@
             action = close-window;
             repeat = false;
           };
-          "Mod+Shift+Q" = {
+          "Mod+Q" = {
             action = close-window;
             repeat = false;
           };
