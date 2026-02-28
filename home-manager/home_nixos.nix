@@ -10,6 +10,7 @@
     ../modules/nixos/dms.nix
     ../modules/nixos/librewolf.nix
     ../modules/nixos/games.nix
+    ../modules/nixos/vicinae.nix
   ];
 
   home = {

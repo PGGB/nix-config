@@ -34,13 +34,13 @@
     ];
 
     binds = {
-      "Mod+Space".action.spawn = [
-        "dms"
-        "ipc"
-        "call"
-        "spotlight"
-        "open"
-      ];
+      # "Mod+Space".action.spawn = [
+      #   "dms"
+      #   "ipc"
+      #   "call"
+      #   "spotlight"
+      #   "open"
+      # ];
 
       "Mod+Alt+L".action.spawn = [
         "dms"

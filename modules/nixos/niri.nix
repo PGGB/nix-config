@@ -146,6 +146,10 @@
         ];
 
         binds = with config.lib.niri.actions; {
+          "Mod+Space".action.spawn = [
+            "vicinae"
+            "open"
+          ];
           "Mod+T".action.spawn = "ghostty";
 
           "Mod+O" = {
