@@ -19,6 +19,10 @@
       keys.insert = {
         "C-[" = "normal_mode";
       };
+
+      editor = {
+        line-number = "relative";
+      };
     };
 
     extraPackages = with pkgs; [ nixd ];
