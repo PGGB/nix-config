@@ -63,12 +63,12 @@
               "-silent"
             ];
           }
-          # {
-          #   argv = [
-          #     "vesktop"
-          #     "-m"
-          #   ];
-          # }
+          {
+            argv = [
+              "vesktop"
+              "-m"
+            ];
+          }
         ];
 
         hotkey-overlay.skip-at-startup = true;
@@ -127,6 +127,7 @@
               y = 10;
               relative-to = "bottom-right";
             };
+            open-focused = false;
           }
           # 1Password
           {
