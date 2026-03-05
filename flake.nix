@@ -37,6 +37,9 @@
       url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # NixOS-WSL
+    nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
   };
 
   outputs =
@@ -47,6 +50,7 @@
       home-manager,
       home-manager-darwin,
       nix-darwin,
+      nixos-wsl,
       ...
     }@inputs:
     {
@@ -79,6 +83,24 @@
                 home-manager.useUserPackages = true;
                 home-manager.users.${user} = ./home-manager/home_nixos.nix;
                 home-manager.extraSpecialArgs = specialArgs;
+              }
+            ];
+          };
+          nixos-wsl-work = nixpkgs-unstable.lib.nixosSystem {
+            system = "x86_64-linux";
+            specialArgs = {
+              inherit inputs;
+              vars = {
+                user = "danieln";
+                type = "nixos";
+              };
+            };
+            modules = [
+              nixos-wsl.nixosModules.default
+              {
+                system.stateVersion = "25.05";
+                wsl.enable = true;
+                wsl.wslConf.network.hostname = "nixos-wsl-work";
               }
             ];
           };
