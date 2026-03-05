@@ -25,6 +25,8 @@
     obsidian
     alacritty
     qbittorrent
+    prusa-slicer
+    freecad
   ];
 
   home.pointerCursor = {
