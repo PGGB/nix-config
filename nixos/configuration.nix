@@ -89,6 +89,7 @@ in
   hardware.enableRedistributableFirmware = true;
 
   hardware.wooting.enable = true;
+  hardware.keyboard.qmk.enable = true;
 
   networking.hostName = "nixos"; # Define your hostname.
 
@@ -162,6 +163,7 @@ in
     sgdboop
     pkgs-unstable.protonplus
     mangohud
+    via
   ];
 
   fonts.packages = with pkgs; [
@@ -229,6 +231,18 @@ in
 
   # GNOME Keyring
   services.gnome.gnome-keyring.enable = true;
+
+  # udev
+  services.udev = {
+    packages = with pkgs; [
+      # qmk-udev-rules
+      via
+    ];
+
+    extraRules = ''
+      SUBSYSTEMS=="usb", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="3003", TAG+="uaccess"
+    '';
+  };
 
   # This value determines the NixOS release from which the default
   # settings for stateful data, like file locations and database versions
