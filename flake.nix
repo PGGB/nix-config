@@ -139,5 +139,26 @@
             ];
           };
         };
+      homeConfigurations = {
+        "danieln@work-wsl" = home-manager.lib.homeManagerConfiguration rec {
+          system = "x86_64-linux";
+          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+
+          extraSpecialArgs = {
+            inherit inputs;
+
+            pkgs-unstable = import nixpkgs-unstable {
+              inherit system;
+              config.allowUnfree = true;
+            };
+            vars = {
+              user = "danieln";
+              type = "wsl";
+            };
+          };
+
+          modules = [ home-manager/home_wsl.nix ];
+        };
+      };
     };
 }
