@@ -76,7 +76,7 @@
             };
 
             modules = [
-              ./nixos/configuration.nix
+              ./nixos/main/configuration.nix
               home-manager.nixosModules.home-manager
               {
                 home-manager.useGlobalPkgs = true;
