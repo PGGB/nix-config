@@ -11,6 +11,10 @@
 
   networking.hostName = "nixos-macvm"; # Define your hostname.
 
+  services.xserver.videoDrivers = [ "vmware" ];
+
+  virtualisation.vmware.guest.enable = true;
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${vars.user} = {
     extraGroups = [
