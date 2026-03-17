@@ -86,12 +86,37 @@
               }
             ];
           };
+          nixos-macvm = nixpkgs.lib.nixosSystem rec {
+            system = "aarch64-linux";
+            specialArgs = {
+              inherit inputs;
+              pkgs-unstable = import nixpkgs-unstable {
+                inherit system;
+                config.allowUnfree = true;
+              };
+              vars = {
+                user = user;
+                type = "nixos";
+              };
+            };
+
+            modules = [
+              ./nixos/macvm/configuration.nix
+              home-manager.nixosModules.home-manager
+              {
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.users.${user} = ./home-manager/home_macvm.nix;
+                home-manager.extraSpecialArgs = specialArgs;
+              }
+            ];
+          };
           nixos-wsl-work = nixpkgs-unstable.lib.nixosSystem {
             system = "x86_64-linux";
             specialArgs = {
               inherit inputs;
               vars = {
-                user = "danieln";
+                user = user;
                 type = "nixos";
               };
             };
