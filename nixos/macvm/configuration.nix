@@ -6,7 +6,8 @@
   imports = [
     ./hardware-configuration.nix
     ../common-configuration.nix
-    ../../modules/nixos/niri.nix
+    ../../modules/nixos/niri/macvm.nix
+    ../../modules/nixos/greetd.nix
   ];
 
   networking.hostName = "nixos-macvm"; # Define your hostname.
@@ -15,8 +16,8 @@
 
   virtualisation.vmware.guest.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${vars.user} = {
+    initialPassword = "ChangeMe";
     extraGroups = [
     ];
   };

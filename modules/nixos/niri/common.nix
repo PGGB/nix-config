@@ -7,7 +7,6 @@
 {
   imports = [
     inputs.niri.nixosModules.niri
-    ./desktop-tools.nix
   ];
   programs.niri.enable = true;
   nixpkgs.overlays = [ inputs.niri.overlays.niri ];
@@ -33,13 +32,6 @@
     { config, ... }:
     {
       programs.niri.settings = {
-        outputs."DP-2" = {
-          mode.width = 3840;
-          mode.height = 1600;
-          scale = 1.25;
-          variable-refresh-rate = "on-demand";
-        };
-
         input.keyboard.numlock = true;
         input.mouse.accel-profile = "flat";
 
@@ -55,18 +47,6 @@
             argv = [
               "1password"
               "--silent"
-            ];
-          }
-          {
-            argv = [
-              "steam"
-              "-silent"
-            ];
-          }
-          {
-            argv = [
-              "vesktop"
-              "-m"
             ];
           }
         ];
@@ -94,41 +74,6 @@
               };
             clip-to-geometry = true;
           }
-          # Steam Games
-          {
-            matches = [
-              { app-id = "^steam_app_.*"; }
-            ];
-
-            open-floating = true;
-            variable-refresh-rate = true;
-          }
-          # Final Fantasy XIV
-          {
-            matches = [
-              { app-id = "ffxiv_dx11.exe"; }
-            ];
-
-            open-fullscreen = true;
-            open-floating = true;
-            open-focused = true;
-            variable-refresh-rate = true;
-          }
-          # Steam notifications
-          {
-            matches = [
-              {
-                app-id = "steam";
-                title = "^notificationtoasts_\\d+_desktop$";
-              }
-            ];
-            default-floating-position = {
-              x = 10;
-              y = 10;
-              relative-to = "bottom-right";
-            };
-            open-focused = false;
-          }
           # 1Password
           {
             matches = [ { app-id = "^1password$"; } ];
@@ -151,7 +96,10 @@
             "vicinae"
             "open"
           ];
-          "Mod+T".action.spawn = "ghostty";
+          "Mod+T".action.spawn = [
+            "ghostty"
+            "+new-window"
+          ];
 
           "Mod+O" = {
             action = toggle-overview;

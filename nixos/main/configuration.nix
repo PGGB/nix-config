@@ -13,7 +13,7 @@ in
     ./boot.nix
     ../common-configuration.nix
     ../../modules/nixos/dms_greeter.nix
-    ../../modules/nixos/niri.nix
+    ../../modules/nixos/niri/main.nix
     ../../modules/nixos/samba.nix
     inputs.solaar.nixosModules.default
   ];
