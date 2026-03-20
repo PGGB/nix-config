@@ -111,7 +111,7 @@
               }
             ];
           };
-          nixos-wsl-work = nixpkgs-unstable.lib.nixosSystem {
+          nixos-wsl-work = nixpkgs-unstable.lib.nixosSystem rec {
             system = "x86_64-linux";
             specialArgs = {
               inherit inputs;
@@ -121,11 +121,13 @@
               };
             };
             modules = [
-              nixos-wsl.nixosModules.default
+              ./nixos/wsl-work/configuration.nix
+              home-manager.nixosModules.home-manager
               {
-                system.stateVersion = "25.05";
-                wsl.enable = true;
-                wsl.wslConf.network.hostname = "nixos-wsl-work";
+                home-manager.useGlobalPkgs = true;
+                home-manager.useUserPackages = true;
+                home-manager.users.${user} = ./home-manager/home_wsl.nix;
+                home-manager.extraSpecialArgs = specialArgs;
               }
             ];
           };
