@@ -11,6 +11,8 @@
     ../../modules/nixos/greetd.nix
   ];
 
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "nixos-macvm"; # Define your hostname.
