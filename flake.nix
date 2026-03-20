@@ -50,7 +50,6 @@
       home-manager,
       home-manager-darwin,
       nix-darwin,
-      nixos-wsl,
       ...
     }@inputs:
     {
@@ -111,7 +110,7 @@
               }
             ];
           };
-          nixos-wsl-work = nixpkgs-unstable.lib.nixosSystem rec {
+          nixos-wsl-work = nixpkgs.lib.nixosSystem rec {
             system = "x86_64-linux";
             specialArgs = {
               inherit inputs;
