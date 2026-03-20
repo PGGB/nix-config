@@ -1,8 +1,11 @@
 {
   inputs,
-  lib,
+  pkgs,
   ...
 }:
+let
+  workCerts = map pkgs.requireFile (builtins.fromJSON (builtins.readFile ./work-certs.json));
+in
 {
   imports = [
     inputs.nixos-wsl.nixosModules.default
@@ -17,7 +20,7 @@
     noProxy = "127.0.0.1,localhost";
   };
 
-  security.pki.certificateFiles = lib.filesystem.listFilesRecursive ../../certificates;
+  security.pki.certificateFiles = workCerts;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
