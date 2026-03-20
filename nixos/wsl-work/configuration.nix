@@ -1,5 +1,6 @@
 {
   inputs,
+  lib,
   ...
 }:
 {
@@ -15,6 +16,8 @@
     default = "http://localhost:3128";
     noProxy = "127.0.0.1,localhost";
   };
+
+  security.pki.certificateFiles = lib.filesystem.listFilesRecursive ../../certificates;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
