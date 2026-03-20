@@ -1,4 +1,5 @@
 {
+  pkgs,
   vars,
   ...
 }:
@@ -9,6 +10,8 @@
     ../../modules/nixos/niri/macvm.nix
     ../../modules/nixos/greetd.nix
   ];
+
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "nixos-macvm"; # Define your hostname.
 
