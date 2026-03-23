@@ -4,7 +4,21 @@
   ...
 }:
 let
-  workCerts = map pkgs.requireFile (builtins.fromJSON (builtins.readFile ./work-certs.json));
+  workCertDefs = builtins.fromJSON (builtins.readFile ./work-certs.json);
+  toPem =
+    {
+      name,
+      url,
+      hash,
+    }:
+    pkgs.runCommand "${name}.pem"
+      {
+        src = pkgs.fetchurl { inherit url hash; };
+        nativeBuildInputs = [ pkgs.openssl ];
+      }
+      ''
+        openssl x509 -inform DER -in "$src" -out "$out"
+      '';
 in
 {
   imports = [
@@ -20,7 +34,7 @@ in
     noProxy = "127.0.0.1,localhost";
   };
 
-  security.pki.certificateFiles = workCerts;
+  security.pki.certificateFiles = map toPem workCertDefs;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
