@@ -11,6 +11,7 @@
     ../modules/nixos/librewolf.nix
     ../modules/nixos/games.nix
     ../modules/nixos/vicinae.nix
+    ../modules/languages/javascript.nix
   ];
 
   home = {
