@@ -1,5 +1,6 @@
 {
   pkgs,
+  config,
   osConfig,
   lib,
   vars,
@@ -14,7 +15,7 @@
     enable = true;
 
     settings = {
-      theme = "catppuccin_frappe";
+      theme = "catppuccin_macchiato";
 
       keys.insert = {
         "C-[" = "normal_mode";
@@ -39,11 +40,9 @@
           args = [ "--semantic-tokens=true" ];
           config.nixd =
             let
-              homeDirectory = osConfig.home-manager.users.${vars.user}.home.homeDirectory;
+              homeDirectory = config.home.homeDirectory;
               myFlake = ''(builtins.getFlake "${homeDirectory}/nix-config")'';
-              hostName = osConfig.networking.hostName;
-              configType = if vars.type == "nixos" then "nixosConfigurations" else "darwinConfigurations";
-              nixosOpts = "${myFlake}.${configType}.${hostName}.options";
+              nixosOpts = "${myFlake}.${vars.type}.${vars.hostname}.options";
             in
             {
               nixpkgs.expr = "import ${myFlake}.inputs.nixpkgs { }";

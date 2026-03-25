@@ -13,10 +13,10 @@
       enableZshIntegration = true;
 
       settings = {
-        theme = "Catppuccin Frappe";
+        theme = "Catppuccin Macchiato";
       };
     }
-    (lib.mkIf (vars.type == "nixos") {
+    (lib.mkIf (vars.type == "nixosConfiguration") {
       settings = {
         command = lib.getExe pkgs.nushell;
 
@@ -38,7 +38,7 @@
       };
 
     })
-    (lib.mkIf (vars.type == "darwin") {
+    (lib.mkIf (vars.type == "darwinConfiguration") {
       package = pkgs.ghostty-bin;
       settings = {
         command = "zsh -cl 'exec ${lib.getExe pkgs.nushell}'";

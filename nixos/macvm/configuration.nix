@@ -15,7 +15,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "nixos-macvm"; # Define your hostname.
+  networking.hostName = vars.hostname; # Define your hostname.
 
   services.xserver.videoDrivers = [ "vmware" ];
 

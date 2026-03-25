@@ -48,7 +48,7 @@ in
   hardware.wooting.enable = true;
   hardware.keyboard.qmk.enable = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = vars.hostname; # Define your hostname.
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.${vars.user} = {

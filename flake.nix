@@ -58,6 +58,7 @@
       nixosConfigurations =
         let
           user = "danieln";
+          type = "nixosConfigurations";
         in
         {
           nixos = nixpkgs.lib.nixosSystem rec {
@@ -69,8 +70,9 @@
                 config.allowUnfree = true;
               };
               vars = {
-                user = user;
-                type = "nixos";
+                inherit user;
+                inherit type;
+                hostname = "nixos";
               };
             };
 
@@ -94,8 +96,9 @@
                 config.allowUnfree = true;
               };
               vars = {
-                user = user;
-                type = "nixos";
+                inherit user;
+                inherit type;
+                hostname = "nixos-macvm";
               };
             };
 
@@ -121,6 +124,7 @@
               vars = {
                 user = user;
                 type = "nixos";
+                hostname = "nixos-wsl-work";
               };
             };
             modules = [
@@ -141,6 +145,7 @@
       darwinConfigurations =
         let
           user = "danielnagel";
+          type = "darwinConfigurations";
         in
         {
           "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem rec {
@@ -153,8 +158,9 @@
                 config.allowUnfree = true;
               };
               vars = {
-                user = user;
-                type = "darwin";
+                inherit user;
+                inherit type;
+                hostname = "Daniels-MacBook-Air";
               };
             };
 
@@ -170,25 +176,31 @@
           };
         };
       homeConfigurations = {
-        "danieln@work-wsl" = home-manager.lib.homeManagerConfiguration rec {
-          system = "x86_64-linux";
-          pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        "danieln@work-wsl" =
+          let
+            system = "x86_64-linux";
+            user = "danieln";
+            type = "homeConfigurations";
+          in
+          home-manager.lib.homeManagerConfiguration {
+            pkgs = nixpkgs.legacyPackages.x86_64-linux;
 
-          extraSpecialArgs = {
-            inherit inputs;
+            extraSpecialArgs = {
+              inherit inputs;
 
-            pkgs-unstable = import nixpkgs-unstable {
-              inherit system;
-              config.allowUnfree = true;
+              pkgs-unstable = import nixpkgs-unstable {
+                inherit system;
+                config.allowUnfree = true;
+              };
+              vars = {
+                inherit user;
+                inherit type;
+                hostname = "danieln@work-wsl";
+              };
             };
-            vars = {
-              user = "danieln";
-              type = "wsl";
-            };
+
+            modules = [ home-manager/home_wsl.nix ];
           };
-
-          modules = [ home-manager/home_wsl.nix ];
-        };
       };
     };
 }

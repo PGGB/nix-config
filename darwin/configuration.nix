@@ -19,7 +19,7 @@
   system.primaryUser = vars.user;
   homebrew.enable = true;
 
-  networking.hostName = "Daniels-MacBook-Air";
+  networking.hostName = vars.hostname;
 
   # Necessary for using flakes on this system.
   nix.settings.experimental-features = "nix-command flakes";
