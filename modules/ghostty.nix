@@ -16,7 +16,7 @@
         theme = "Catppuccin Macchiato";
       };
     }
-    (lib.mkIf (vars.type == "nixosConfiguration") {
+    (lib.mkIf (vars.type == "nixosConfigurations") {
       settings = {
         command = lib.getExe pkgs.nushell;
 
@@ -38,7 +38,7 @@
       };
 
     })
-    (lib.mkIf (vars.type == "darwinConfiguration") {
+    (lib.mkIf (vars.type == "darwinConfigurations") {
       package = pkgs.ghostty-bin;
       settings = {
         command = "zsh -cl 'exec ${lib.getExe pkgs.nushell}'";
