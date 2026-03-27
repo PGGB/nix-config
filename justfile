@@ -11,6 +11,9 @@ boot:
 update:
   nix flake update --commit-lock-file
 
+hm:
+  home-manager switch --flake .
+
 set-remote:
   git remote set-url --push origin ssh://git@codeberg.org/PGGB/nix-config.git
 
