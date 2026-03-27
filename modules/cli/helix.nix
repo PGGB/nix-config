@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  osConfig,
   lib,
   vars,
   ...
@@ -23,6 +22,7 @@
 
       editor = {
         line-number = "relative";
+        true-color = true;
       };
     };
 
