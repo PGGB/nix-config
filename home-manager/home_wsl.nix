@@ -15,6 +15,7 @@
 
   home.packages = with pkgs; [
     zellij
+    wsl-open
   ];
 
   programs.home-manager.enable = true;
