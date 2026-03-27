@@ -1,15 +1,54 @@
-nix-rebuild := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
+NIX-REBUILD := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
 switch:
-  sudo {{ nix-rebuild }} switch --flake .
+  sudo {{ NIX-REBUILD }} switch --flake .
 
 test:
-  sudo {{ nix-rebuild }} test --flake .
+  sudo {{ NIX-REBUILD }} test --flake .
 
 boot:
-  sudo {{ nix-rebuild }} boot --flake .
+  sudo {{ NIX-REBUILD }} boot --flake .
 
 update:
   nix flake update --commit-lock-file
 
 set-remote:
   git remote set-url --push origin ssh://git@codeberg.org/PGGB/nix-config.git
+
+SSH_OPTIONS := "-o PubkeyAuthentication=no -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
+vm-bootstrap0 vm_ip:
+  ssh {{ SSH_OPTIONS }} root@{{ vm_ip }} " \
+    parted /dev/vda -- mklabel gpt; \
+    parted /dev/vda -- mkpart primary 512MB -8GB; \
+    parted /dev/vda -- mkpart primary linux-swap -8GB 100\%; \
+    parted /dev/vda -- mkpart ESP fat32 1MB 512MB; \
+    parted /dev/vda -- set 3 esp on; \
+    sleep 1; \
+    mkfs.ext4 -L nixos /dev/vda1; \
+    mkswap -L swap /dev/vda2; \
+    mkfs.fat -F 32 -n boot /dev/vda3; \
+    sleep 1; \
+    mount /dev/disk/by-label/nixos /mnt; \
+    mkdir -p /mnt/boot; \
+    mount /dev/disk/by-label/boot /mnt/boot; \
+    nixos-generate-config --root /mnt; \
+    sed --in-place '/system\.stateVersion = .*/a \
+      nix.package = pkgs.nixVersions.latest;\n \
+      nix.extraOptions = \"experimental-features = nix-command flakes\";\n \
+      services.openssh.enable = true;\n \
+      services.openssh.settings.PasswordAuthentication = true;\n \
+      services.openssh.settings.PermitRootLogin = \"yes\";\n \
+      users.users.root.initialPassword = \"root\";\n \
+    ' /mnt/etc/nixos/configuration.nix; \
+    nixos-install --no-root-passwd; \
+    "
+
+vm-bootstrap vm_ip:
+  ssh {{ SSH_OPTIONS }} root@{{ vm_ip }} " \
+    nix-shell -p git --run \" \
+    git clone https://codeberg.org/PGGB/nix-config; \
+    cd nix-config; \
+    nixos-rebuild boot --flake .#nixos-macvm;\" \
+  "
+
+vm-connect vm_ip:
+  ssh {{ SSH_OPTIONS }} root@{{ vm_ip }}
