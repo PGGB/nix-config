@@ -7,6 +7,7 @@
   imports = [
     ../modules/cli.nix
     ../modules/ghostty.nix
+    ../modules/git.nix
     ../modules/nixos/dms.nix
     ../modules/nixos/librewolf.nix
     ../modules/nixos/vicinae.nix

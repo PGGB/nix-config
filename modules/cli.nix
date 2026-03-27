@@ -13,7 +13,6 @@
     # Tools
     ./cli/helix.nix
     ./cli/zoxide.nix
-    ./cli/git.nix
     ./cli/ssh.nix
     ./cli/fzf.nix
     ./cli/television.nix
