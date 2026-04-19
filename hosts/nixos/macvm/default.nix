@@ -15,7 +15,7 @@ delib.host {
   myconfig = {
     niri.enable = true;
     dms.enable = true;
-    services.greetd = true;
+    services.greetd.enable = true;
   };
 
   nixos = {
@@ -63,6 +63,6 @@ delib.host {
     services.polkit-gnome.enable = true;
     systemd.user.startServices = "sd-switch";
 
-    # programs.niri.settings.outputs."Virtual-1".scale = 2;
+    programs.niri.settings.outputs."Virtual-1".scale = 2;
   };
 }
