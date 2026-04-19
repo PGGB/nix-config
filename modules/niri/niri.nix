@@ -1,6 +1,7 @@
 {
   delib,
   pkgs,
+  lib,
   inputs,
   config,
   constants,
@@ -39,9 +40,13 @@ delib.module {
   };
 
   home.ifEnabled =
+    { myconfig, ... }:
     let
-      inherit (constants) username;
-      hm-lib = if moduleSystem == "home" then config.lib else config.home-manager.users.${username}.lib;
+      hm-lib =
+        if moduleSystem == "home" then
+          config.lib
+        else
+          (config.home-manager.users.${constants.username}.lib);
     in
     {
       programs.niri.settings = {
@@ -53,12 +58,18 @@ delib.module {
           default-column-width.proportion = 0.5;
         };
         spawn-at-startup = [
-          {
+          (lib.mkIf myconfig.programs._1password.enable {
             argv = [
               "1password"
               "--silent"
             ];
-          }
+          })
+          (lib.mkIf myconfig.programs.steam.enable {
+            argv = [
+              "steam"
+              "-silent"
+            ];
+          })
         ];
         hotkey-overlay.skip-at-startup = true;
         prefer-no-csd = true;
@@ -88,6 +99,32 @@ delib.module {
               }
             ];
             open-floating = true;
+          }
+          {
+            matches = [ { app-id = "^steam_app_.*"; } ];
+            open-floating = true;
+            variable-refresh-rate = true;
+          }
+          {
+            matches = [ { app-id = "ffxiv_dx11.exe"; } ];
+            open-fullscreen = true;
+            open-floating = true;
+            open-focused = true;
+            variable-refresh-rate = true;
+          }
+          {
+            matches = [
+              {
+                app-id = "steam";
+                title = "^notificationtoasts_\\d+_desktop$";
+              }
+            ];
+            default-floating-position = {
+              x = 10;
+              y = 10;
+              relative-to = "bottom-right";
+            };
+            open-focused = false;
           }
         ];
 

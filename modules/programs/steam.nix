@@ -1,0 +1,32 @@
+{
+  delib,
+  host,
+  pkgs,
+  ...
+}:
+delib.module {
+  name = "programs.steam";
+
+  options = delib.singleEnableOption host.gamesFeatured;
+
+  nixos.ifEnabled = {
+    programs.steam = {
+      enable = true;
+      protontricks.enable = true;
+      remotePlay.openFirewall = true;
+      dedicatedServer.openFirewall = true;
+      localNetworkGameTransfers.openFirewall = true;
+      extraPackages = [ pkgs.libsecret ];
+    };
+
+    programs.gamescope = {
+      enable = true;
+      capSysNice = false;
+    };
+
+    environment.systemPackages = with pkgs; [
+      sgdboop
+      mangohud
+    ];
+  };
+}

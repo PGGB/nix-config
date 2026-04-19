@@ -2,12 +2,26 @@
   delib,
   inputs,
   pkgs,
+  constants,
   ...
 }:
 delib.host {
   name = "nixos";
   system = "x86_64-linux";
   type = "desktop";
+  features = [
+    "cli"
+    "gui"
+    "games"
+  ];
+
+  myconfig = {
+    niri.enable = true;
+    dms.enable = true;
+    dms.greeter.enable = true;
+
+    programs._1password.enable = true;
+  };
 
   nixos = {
     imports = [
@@ -24,45 +38,20 @@ delib.host {
     hardware.wooting.enable = true;
     hardware.keyboard.qmk.enable = true;
 
-    users.users.danieln = {
-      isNormalUser = true;
+    users.users.${constants.username} = {
       extraGroups = [
         "i2c"
         "samba"
-        "wheel"
-        "networkmanager"
       ];
-    };
-
-    programs.steam = {
-      enable = true;
-      protontricks.enable = true;
-      remotePlay.openFirewall = true;
-      dedicatedServer.openFirewall = true;
-      localNetworkGameTransfers.openFirewall = true;
-      extraPackages = [ pkgs.libsecret ];
-    };
-
-    programs.gamescope = {
-      enable = true;
-      capSysNice = false;
     };
 
     environment.systemPackages = with pkgs; [
       easyeffects
       ddcutil
-      sgdboop
-      mangohud
       via
     ];
 
     virtualisation.waydroid.enable = true;
-
-    programs._1password.enable = true;
-    programs._1password-gui = {
-      enable = true;
-      polkitPolicyOwners = [ "danieln" ];
-    };
 
     security.rtkit.enable = true;
     services.pipewire = {
@@ -104,7 +93,6 @@ delib.host {
     home.packages = with pkgs; [
       cider-2
       vesktop
-      zellij
       obsidian
       alacritty
       qbittorrent
@@ -139,57 +127,13 @@ delib.host {
 
     systemd.user.startServices = "sd-switch";
 
-    # programs.niri.settings = {
-    #   outputs."DP-2" = {
-    #     mode.width = 3840;
-    #     mode.height = 1600;
-    #     scale = 1.25;
-    #     variable-refresh-rate = "on-demand";
-    #   };
-
-    #   spawn-at-startup = [
-    #     {
-    #       argv = [
-    #         "steam"
-    #         "-silent"
-    #       ];
-    #     }
-    #     {
-    #       argv = [
-    #         "vesktop"
-    #         "-m"
-    #       ];
-    #     }
-    #   ];
-
-    #   window-rules = [
-    #     {
-    #       matches = [ { app-id = "^steam_app_.*"; } ];
-    #       open-floating = true;
-    #       variable-refresh-rate = true;
-    #     }
-    #     {
-    #       matches = [ { app-id = "ffxiv_dx11.exe"; } ];
-    #       open-fullscreen = true;
-    #       open-floating = true;
-    #       open-focused = true;
-    #       variable-refresh-rate = true;
-    #     }
-    #     {
-    #       matches = [
-    #         {
-    #           app-id = "steam";
-    #           title = "^notificationtoasts_\\d+_desktop$";
-    #         }
-    #       ];
-    #       default-floating-position = {
-    #         x = 10;
-    #         y = 10;
-    #         relative-to = "bottom-right";
-    #       };
-    #       open-focused = false;
-    #     }
-    #   ];
-    # };
+    programs.niri.settings = {
+      outputs."DP-2" = {
+        mode.width = 3840;
+        mode.height = 1600;
+        scale = 1.25;
+        variable-refresh-rate = "on-demand";
+      };
+    };
   };
 }
