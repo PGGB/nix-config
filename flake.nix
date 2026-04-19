@@ -40,167 +40,59 @@
 
     # NixOS-WSL
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
+
+    # Denix
+    denix = {
+      url = "github:yunfachi/denix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+      inputs.nix-darwin.follows = "nix-darwin";
+    };
   };
 
   outputs =
-    {
-      nixpkgs,
-      nixpkgs-unstable,
-      nixpkgs-darwin,
-      home-manager,
-      home-manager-darwin,
-      nix-darwin,
-      ...
-    }@inputs:
-    {
-      # NixOS configuration entrypoint
-      # Available through 'nixos-rebuild --flake .#your-hostname'
-      nixosConfigurations =
-        let
-          user = "danieln";
-          type = "nixosConfigurations";
-        in
-        {
-          nixos = nixpkgs.lib.nixosSystem rec {
-            system = "x86_64-linux";
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import nixpkgs-unstable {
-                inherit system;
-                config.allowUnfree = true;
-              };
-              vars = {
-                inherit user;
-                inherit type;
-                hostname = "nixos";
-              };
-            };
+    { denix, ... }@inputs:
+    let
+      mkConfigurations =
+        moduleSystem:
+        denix.lib.configurations {
+          inherit moduleSystem;
+          homeManagerUser = "danieln";
 
-            modules = [
-              ./nixos/main/configuration.nix
-              home-manager.nixosModules.home-manager
-              {
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.users.${user} = ./home-manager/home_nixos.nix;
-                home-manager.extraSpecialArgs = specialArgs;
-              }
-            ];
-          };
-          nixos-macvm = nixpkgs.lib.nixosSystem rec {
-            system = "aarch64-linux";
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import nixpkgs-unstable {
-                inherit system;
-                config.allowUnfree = true;
-              };
-              vars = {
-                inherit user;
-                inherit type;
-                hostname = "nixos-macvm";
-              };
-            };
+          paths = [
+            ./modules
+          ]
+          ++ {
+            nixos = [ ./hosts/nixos ];
+            darwin = [ ./hosts/darwin ];
+            home = [ ./hosts ];
+          }
+          .${moduleSystem};
 
-            modules = [
-              ./nixos/macvm/configuration.nix
-              home-manager.nixosModules.home-manager
-              {
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.users.${user} = ./home-manager/home_macvm.nix;
-                home-manager.extraSpecialArgs = specialArgs;
-              }
-            ];
-          };
-          nixos-wsl-work = nixpkgs.lib.nixosSystem rec {
-            system = "x86_64-linux";
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import nixpkgs-unstable {
-                inherit system;
-                config.allowUnfree = true;
+          extensions = with denix.lib.extensions; [
+            args
+            (base.withConfig {
+              args.enable = true;
+              rices.enable = false;
+
+              hosts.features = {
+                features = [
+                  "cli"
+                  "gui"
+                  "games"
+                ];
               };
-              vars = {
-                user = user;
-                type = "nixos";
-                hostname = "nixos-wsl-work";
-              };
-            };
-            modules = [
-              ./nixos/wsl-work/configuration.nix
-              home-manager.nixosModules.home-manager
-              {
-                home-manager.useGlobalPkgs = true;
-                home-manager.useUserPackages = true;
-                home-manager.users.${user} = ./home-manager/home_wsl.nix;
-                home-manager.extraSpecialArgs = specialArgs;
-              }
-            ];
+            })
+          ];
+
+          specialArgs = {
+            inherit inputs moduleSystem;
           };
         };
-
-      # Build darwin flake using:
-      # $ darwin-rebuild build --flake .#your-hostname
-      darwinConfigurations =
-        let
-          user = "danielnagel";
-          type = "darwinConfigurations";
-        in
-        {
-          "Daniels-MacBook-Air" = nix-darwin.lib.darwinSystem rec {
-            system = "aarch64-darwin";
-            pkgs = nixpkgs-darwin.legacyPackages.aarch64-darwin;
-            specialArgs = {
-              inherit inputs;
-              pkgs-unstable = import nixpkgs-unstable {
-                inherit system;
-                config.allowUnfree = true;
-              };
-              vars = {
-                inherit user;
-                inherit type;
-                hostname = "Daniels-MacBook-Air";
-              };
-            };
-
-            modules = [
-              ./darwin/configuration.nix
-              home-manager-darwin.darwinModules.home-manager
-              {
-                home-manager.useGlobalPkgs = true;
-                home-manager.users.${user} = ./home-manager/home_darwin.nix;
-                home-manager.extraSpecialArgs = specialArgs;
-              }
-            ];
-          };
-        };
-      homeConfigurations = {
-        "danieln@work-wsl" =
-          let
-            system = "x86_64-linux";
-            user = "danieln";
-            type = "homeConfigurations";
-          in
-          home-manager.lib.homeManagerConfiguration {
-            pkgs = nixpkgs.legacyPackages.x86_64-linux;
-
-            extraSpecialArgs = {
-              inherit inputs;
-
-              pkgs-unstable = import nixpkgs-unstable {
-                inherit system;
-                config.allowUnfree = true;
-              };
-              vars = {
-                inherit user;
-                inherit type;
-                hostname = "danieln@work-wsl";
-              };
-            };
-
-            modules = [ home-manager/home_wsl.nix ];
-          };
-      };
+    in
+    {
+      nixosConfigurations = mkConfigurations "nixos";
+      homeConfigurations = mkConfigurations "home";
+      darwinConfigurations = mkConfigurations "darwin";
     };
 }
