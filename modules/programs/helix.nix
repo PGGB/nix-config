@@ -54,9 +54,9 @@ delib.module {
                   myFlake = ''(builtins.getFlake "${homeDirectory}/nix-config")'';
                   type =
                     {
-                      "nixos" = "nixosConfiguration";
-                      "darwin" = "darwinConfiguration";
-                      "home" = "homeConfiguration";
+                      "nixos" = "nixosConfigurations";
+                      "darwin" = "darwinConfigurations";
+                      "home" = "homeConfigurations";
                     }
                     .${moduleSystem};
                   nixosOpts = "${myFlake}.${type}.${name}.options";
