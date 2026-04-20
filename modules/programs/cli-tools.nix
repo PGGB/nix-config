@@ -13,6 +13,7 @@ delib.module {
     home.packages = with pkgs; [
       just
       fd
+      jq
     ];
 
     programs.lazygit.enable = true;
