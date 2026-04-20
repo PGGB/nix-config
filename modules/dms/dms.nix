@@ -12,11 +12,14 @@ delib.module {
 
   options = delib.singleEnableOption false;
 
-  home.ifEnabled = {
+  home.always = {
     imports = [
       inputs.dms.homeModules.dank-material-shell
       inputs.dms.homeModules.niri
     ];
+  };
+
+  home.ifEnabled = {
     programs.dank-material-shell = {
       enable = true;
       dgop.package = pkgs-unstable.dgop;

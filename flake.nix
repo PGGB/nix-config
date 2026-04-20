@@ -82,6 +82,13 @@
                   "games"
                 ];
               };
+
+              hosts.type.types = [
+                "desktop"
+                "laptop"
+                "server"
+                "wsl"
+              ];
             })
           ];
 

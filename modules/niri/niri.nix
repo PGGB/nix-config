@@ -39,6 +39,10 @@ delib.module {
     };
   };
 
+  home.always = {
+    imports = if moduleSystem == "home" then [ inputs.niri.homeModules.niri ] else [ ];
+  };
+
   home.ifEnabled =
     { myconfig, ... }:
     let

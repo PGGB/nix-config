@@ -2,10 +2,13 @@
   delib,
   lib,
   pkgs,
+  config,
   ...
 }:
 delib.module {
   name = "programs.ssh";
+
+  options = delib.singleEnableOption config.myconfig.programs._1password.enable;
 
   home.always = {
     programs.ssh = {

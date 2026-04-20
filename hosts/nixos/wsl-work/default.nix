@@ -22,9 +22,10 @@ let
       '';
 in
 delib.host {
-  name = "nixos-wsl-work";
+  name = "work-wsl";
   system = "x86_64-linux";
-  type = "server";
+  type = "wsl";
+  features = [ "cli" ];
 
   nixos = {
     imports = [
@@ -32,7 +33,7 @@ delib.host {
     ];
 
     wsl.enable = true;
-    wsl.wslConf.network.hostname = "nixos-wsl-work";
+    wsl.wslConf.network.hostname = "work-wsl";
 
     networking.proxy = {
       default = "http://localhost:3128";
@@ -41,17 +42,11 @@ delib.host {
 
     security.pki.certificateFiles = map toPem workCertDefs;
 
-    users.users.danieln = {
-      isNormalUser = true;
-      extraGroups = [ "wheel" ];
-    };
-
     system.stateVersion = "25.11";
   };
 
   home = {
     home.packages = with pkgs; [
-      zellij
       wsl-open
     ];
     programs.home-manager.enable = true;
