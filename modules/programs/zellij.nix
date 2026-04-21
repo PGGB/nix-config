@@ -1,4 +1,9 @@
-{ delib, host, ... }:
+{
+  delib,
+  host,
+  pkgs-unstable,
+  ...
+}:
 delib.module {
   name = "programs.zellij";
 
@@ -7,6 +12,7 @@ delib.module {
   home.ifEnabled = {
     programs.zellij = {
       enable = true;
+      package = pkgs-unstable.zellij;
       settings = {
         default_shell = "nu";
         theme = "catppuccin-frappe";

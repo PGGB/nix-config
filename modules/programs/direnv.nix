@@ -1,4 +1,9 @@
-{ delib, host, ... }:
+{
+  delib,
+  host,
+  pkgs-unstable,
+  ...
+}:
 delib.module {
   name = "programs.direnv";
 
@@ -7,6 +12,7 @@ delib.module {
   home.ifEnabled = {
     programs.direnv = {
       enable = true;
+      package = pkgs-unstable.direnv;
       enableNushellIntegration = true;
       enableZshIntegration = true;
 
