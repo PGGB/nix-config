@@ -2,6 +2,8 @@
   delib,
   inputs,
   pkgs,
+  lib,
+  moduleSystem,
   ...
 }:
 let
@@ -13,7 +15,8 @@ delib.module {
   options = delib.singleEnableOption false;
 
   home.always = {
-    imports = [
+    # workaround to build darwinConfigurations
+    imports = lib.optionals (moduleSystem != "darwin") [
       inputs.dms.homeModules.dank-material-shell
       inputs.dms.homeModules.niri
     ];

@@ -40,6 +40,7 @@ delib.module {
   };
 
   home.always = {
+    # workaround to allow home-manager-only configurations to build
     imports = if moduleSystem == "home" then [ inputs.niri.homeModules.niri ] else [ ];
   };
 
