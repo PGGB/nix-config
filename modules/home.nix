@@ -1,20 +1,33 @@
 {
   delib,
   pkgs,
+  config,
   lib,
+  constants,
+  moduleSystem,
+  homeManagerUser,
   ...
 }:
 delib.module {
-  name = "home";
+  name = "home-manager";
+
+  myconfig.always.args.shared.homeconfig =
+    if moduleSystem == "home" then config else config.home-manager.users.${homeManagerUser};
+
+  nixos.always = {
+    home-manager = {
+      useUserPackages = true;
+      useGlobalPkgs = true;
+    };
+  };
 
   home.always =
-    { myconfig, ... }:
     let
-      inherit (myconfig.constants) username;
+      inherit (constants) username;
     in
     {
       home = {
-        username = lib.mkForce username;
+        inherit username;
         homeDirectory =
           if pkgs.stdenv.isDarwin then lib.mkForce "/Users/${username}" else "/home/${username}";
         stateVersion = "25.11";

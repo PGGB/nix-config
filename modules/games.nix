@@ -1,16 +1,10 @@
 {
   delib,
   pkgs,
-  config,
+  homeconfig,
   host,
-  constants,
-  moduleSystem,
   ...
 }:
-let
-  inherit (constants) username;
-  hm-lib = if moduleSystem == "home" then config.lib else config.home-manager.users.${username}.lib;
-in
 delib.module {
   name = "games";
 
@@ -25,7 +19,8 @@ delib.module {
       xivlauncher
     ];
 
-    xdg.configFile."Ryujinx".source = hm-lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
+    xdg.configFile."Ryujinx".source =
+      homeconfig.lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
 
     programs.lutris.enable = true;
   };

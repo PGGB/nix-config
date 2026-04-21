@@ -1,9 +1,8 @@
 {
   delib,
   pkgs,
-  config,
+  homeconfig,
   lib,
-  constants,
   host,
   moduleSystem,
   ...
@@ -15,10 +14,6 @@ delib.module {
 
   home.ifEnabled =
     { name, ... }:
-    let
-      inherit (constants) username;
-      hm-config = if moduleSystem == "home" then config else config.home-manager.users.${username};
-    in
     {
       home.sessionVariables = {
         EDITOR = "hx";
@@ -50,7 +45,7 @@ delib.module {
               args = [ "--semantic-tokens=true" ];
               config.nixd =
                 let
-                  homeDirectory = hm-config.home.homeDirectory;
+                  homeDirectory = homeconfig.home.homeDirectory;
                   myFlake = ''(builtins.getFlake "${homeDirectory}/nix-config")'';
                   type =
                     {

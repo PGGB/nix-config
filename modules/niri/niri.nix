@@ -3,8 +3,7 @@
   pkgs,
   lib,
   inputs,
-  config,
-  constants,
+  homeconfig,
   moduleSystem,
   ...
 }:
@@ -46,13 +45,6 @@ delib.module {
 
   home.ifEnabled =
     { myconfig, ... }:
-    let
-      hm-lib =
-        if moduleSystem == "home" then
-          config.lib
-        else
-          (config.home-manager.users.${constants.username}.lib);
-    in
     {
       programs.niri.settings = {
         input.keyboard.numlock = true;
@@ -133,7 +125,7 @@ delib.module {
           }
         ];
 
-        binds = with hm-lib.niri.actions; {
+        binds = with homeconfig.lib.niri.actions; {
           "Mod+Space".action.spawn = [
             "vicinae"
             "open"
