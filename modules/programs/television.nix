@@ -1,14 +1,10 @@
 {
   delib,
   homeconfig,
-  pkgs,
-  inputs,
+  pkgs-unstable,
   host,
   ...
 }:
-let
-  pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-in
 delib.module {
   name = "programs.television";
 

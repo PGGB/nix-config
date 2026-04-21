@@ -1,14 +1,11 @@
 {
   delib,
   inputs,
-  pkgs,
+  pkgs-unstable,
   lib,
   moduleSystem,
   ...
 }:
-let
-  pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-in
 delib.module {
   name = "dms";
 
