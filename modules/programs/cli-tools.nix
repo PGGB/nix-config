@@ -14,6 +14,7 @@ delib.module {
       just
       fd
       jq
+      ripgrep
     ];
 
     programs.lazygit.enable = true;
