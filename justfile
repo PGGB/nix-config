@@ -1,18 +1,18 @@
 NIX-REBUILD := if os() == "macos" { "darwin-rebuild" } else { "nixos-rebuild" }
-switch:
-  sudo {{ NIX-REBUILD }} switch --flake .
+switch *args:
+  sudo {{ NIX-REBUILD }} switch --flake . {{ args }}
 
-test:
-  sudo {{ NIX-REBUILD }} test --flake .
+test *args:
+  sudo {{ NIX-REBUILD }} test --flake . {{ args }}
 
-boot:
-  sudo {{ NIX-REBUILD }} boot --flake .
+boot *args:
+  sudo {{ NIX-REBUILD }} boot --flake . {{ args }}
 
-update:
-  nix flake update --commit-lock-file
+update *args:
+  nix flake update --commit-lock-file {{ args }}
 
-hm:
-  home-manager switch --flake .
+hm *args:
+  home-manager switch --flake . {{ args }}
 
 set-remote:
   git remote set-url --push origin ssh://git@codeberg.org/PGGB/nix-config.git
