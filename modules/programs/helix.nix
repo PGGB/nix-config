@@ -17,6 +17,7 @@ delib.module {
     {
       home.sessionVariables = {
         EDITOR = "hx";
+        VISUAL = "hx";
       };
 
       programs.helix = {
