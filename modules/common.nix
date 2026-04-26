@@ -66,10 +66,7 @@ delib.module {
       nushell
       home-manager
     ];
-    fonts.packages = with pkgs; [
-      noto-fonts
-      uiua386
-    ];
+
     services.gnome.gnome-keyring.enable = true;
   };
 
