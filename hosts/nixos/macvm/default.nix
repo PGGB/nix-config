@@ -16,6 +16,8 @@ delib.host {
     niri.enable = true;
     dms.enable = true;
     services.greetd.enable = true;
+
+    programs._1password.enable = true;
   };
 
   nixos = {
@@ -26,12 +28,6 @@ delib.host {
     networking.hostName = "nixos-macvm";
     services.xserver.videoDrivers = [ "vmware" ];
     virtualisation.vmware.guest.enable = true;
-
-    programs._1password.enable = true;
-    programs._1password-gui = {
-      enable = true;
-      polkitPolicyOwners = [ "danieln" ];
-    };
 
     system.stateVersion = "25.11";
   };
