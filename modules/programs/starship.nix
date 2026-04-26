@@ -6,7 +6,7 @@
   ...
 }:
 delib.module {
-  name = "starship";
+  name = "programs.starship";
 
   options = delib.singleEnableOption host.cliFeatured;
 

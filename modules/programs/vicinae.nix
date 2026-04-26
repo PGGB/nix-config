@@ -5,7 +5,7 @@
   ...
 }:
 delib.module {
-  name = "vicinae";
+  name = "programs.vicinae";
 
   options = delib.singleEnableOption (host.guiFeatured && moduleSystem == "nixos");
 

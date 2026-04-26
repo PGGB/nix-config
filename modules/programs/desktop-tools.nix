@@ -5,7 +5,7 @@
   ...
 }:
 delib.module {
-  name = "desktop-tools";
+  name = "programs.desktop-tools";
 
   options = delib.singleEnableOption host.guiFeatured;
 

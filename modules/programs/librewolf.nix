@@ -1,6 +1,6 @@
 { delib, host, ... }:
 delib.module {
-  name = "librewolf";
+  name = "programs.librewolf";
 
   options = delib.singleEnableOption host.guiFeatured;
 

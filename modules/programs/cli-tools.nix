@@ -5,7 +5,7 @@
   ...
 }:
 delib.module {
-  name = "cli-tools";
+  name = "programs.cli-tools";
 
   options = delib.singleEnableOption host.cliFeatured;
 
