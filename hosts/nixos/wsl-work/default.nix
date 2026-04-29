@@ -27,6 +27,10 @@ delib.host {
   type = "wsl";
   features = [ "cli" ];
 
+  myconfig = {
+    programs.npm.enable = true;
+  };
+
   nixos = {
     imports = [
       inputs.nixos-wsl.nixosModules.default
