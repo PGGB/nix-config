@@ -8,7 +8,11 @@ delib.host {
   name = "Daniels-MacBook-Air";
   system = "aarch64-darwin";
   type = "laptop";
-  features = [ "cli" ];
+
+  features = [
+    "cli"
+    "gui"
+  ];
 
   darwin = {
     environment.systemPackages = [ pkgs.nushell ];
