@@ -5,7 +5,7 @@
   ...
 }:
 let
-  fonts = {
+  shared.fonts = {
     packages = with pkgs; [
       noto-fonts
       noto-fonts-cjk-sans
@@ -20,6 +20,6 @@ delib.module {
 
   options = delib.singleEnableOption host.guiFeatured;
 
-  nixos.ifEnabled = { inherit fonts; };
-  darwin.ifEnabled = { inherit fonts; };
+  nixos.ifEnabled = shared;
+  darwin.ifEnabled = shared;
 }
