@@ -21,6 +21,8 @@ delib.host {
     dms.greeter.enable = true;
 
     programs._1password.enable = true;
+
+    services.easyeffects.enable = true;
   };
 
   nixos = {
@@ -46,7 +48,6 @@ delib.host {
     };
 
     environment.systemPackages = with pkgs; [
-      easyeffects
       ddcutil
       via
     ];
