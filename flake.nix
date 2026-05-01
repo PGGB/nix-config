@@ -96,6 +96,12 @@
       inputs.nix-darwin.follows = "nix-darwin";
     };
 
+    # nix-index-database
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
   };
 }
