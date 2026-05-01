@@ -8,8 +8,11 @@ let
   fonts = {
     packages = with pkgs; [
       noto-fonts
+      noto-fonts-cjk-sans
       uiua386
     ];
+
+    enableDefaultPackages = true;
   };
 in
 delib.module {
