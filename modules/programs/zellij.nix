@@ -14,7 +14,6 @@ delib.module {
       enable = true;
       package = pkgs-unstable.zellij;
       settings = {
-        default_shell = "nu";
         theme = "catppuccin-frappe";
         simplified_ui = true;
         default_mode = "locked";

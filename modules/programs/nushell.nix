@@ -12,9 +12,13 @@ delib.module {
       };
     };
 
-    programs.nix-your-shell = {
+    programs.bash = {
       enable = true;
-      enableNushellIntegration = true;
+      initExtra = ''
+        if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
+          exec nu
+        fi
+      '';
     };
   };
 }

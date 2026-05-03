@@ -25,7 +25,6 @@ delib.module {
 
   nixos.ifEnabled = {
     home-manager.users.${constants.username}.programs.ghostty.settings = {
-      command = lib.getExe pkgs.nushell;
       font-family = "Uiua386";
       font-size = 14;
       window-decoration = false;
