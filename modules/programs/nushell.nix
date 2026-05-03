@@ -20,5 +20,10 @@ delib.module {
         fi
       '';
     };
+
+    programs.nix-your-shell = {
+      enable = true;
+      enableNushellIntegration = true;
+    };
   };
 }
