@@ -5,21 +5,22 @@
   ...
 }:
 let
-  shared.fonts = {
-    packages = with pkgs; [
-      noto-fonts
-      noto-fonts-cjk-sans
-      uiua386
-    ];
-
-    enableDefaultPackages = true;
-  };
+  packages = with pkgs; [
+    noto-fonts
+    noto-fonts-cjk-sans
+    uiua386
+  ];
 in
 delib.module {
   name = "fonts";
 
   options = delib.singleEnableOption host.guiFeatured;
 
-  nixos.ifEnabled = shared;
-  darwin.ifEnabled = shared;
+  nixos.ifEnabled = {
+    fonts = {
+      inherit packages;
+      enableDefaultPackages = true;
+    };
+  };
+  darwin.ifEnabled.fonts = { inherit packages; };
 }
