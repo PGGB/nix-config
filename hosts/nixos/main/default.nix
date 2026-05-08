@@ -23,6 +23,7 @@ delib.host {
     programs._1password.enable = true;
 
     services.easyeffects.enable = true;
+    services.samba.enable = true;
   };
 
   nixos = {
