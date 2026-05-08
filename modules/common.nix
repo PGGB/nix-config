@@ -32,6 +32,7 @@ delib.module {
           experimental-features = "nix-command flakes";
           flake-registry = "";
           nix-path = config.nix.nixPath;
+          warn-dirty = false;
         };
         channel.enable = false;
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
