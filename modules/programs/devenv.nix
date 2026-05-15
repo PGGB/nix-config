@@ -11,5 +11,11 @@ delib.module {
 
   home.ifEnabled = {
     home.packages = [ pkgs-unstable.devenv ];
+
+    home.file.".cache/devenv/hook.nu".text = builtins.readFile (
+      pkgs-unstable.runCommandLocal "devenvhook" {
+        nativeBuildInputs = [ pkgs-unstable.devenv ];
+      } "devenv hook nu > $out"
+    );
   };
 }
