@@ -24,6 +24,16 @@ delib.host {
 
     services.easyeffects.enable = true;
     services.samba.enable = true;
+
+    services.syncthing = {
+      enable = true;
+      folders = {
+        "/mnt/crucial/Switch/Ryujinx/bis" = {
+          id = "switch_data";
+          devices = [ "tower" ];
+        };
+      };
+    };
   };
 
   nixos = {
