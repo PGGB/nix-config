@@ -96,6 +96,7 @@ delib.host {
       packages = with pkgs; [ via ];
       extraRules = ''
         SUBSYSTEMS=="usb", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="3003", TAG+="uaccess"
+        ACTION=="add|change", SUBSYSTEM=="input", ATTRS{idVendor}=="36b0", ATTRS{idProduct}=="3003", ENV{ID_INPUT_JOYSTICK}="0"
       '';
     };
 
