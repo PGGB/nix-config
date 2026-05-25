@@ -40,6 +40,11 @@ delib.host {
       ];
     };
 
+    fileSystems."/mnt/extra" = {
+      device = "/dev/disk/by-uuid/f112812a-3ca1-4c5f-8643-5b18d88df15e";
+      fsType = "ext4";
+    };
+
     fileSystems."/mnt/sandisk" = {
       device = "/dev/disk/by-uuid/54461a2e-4143-4349-a612-0f325c901aa1";
       fsType = "btrfs";
