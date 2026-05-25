@@ -21,6 +21,7 @@ delib.host {
     dms.greeter.enable = true;
 
     programs._1password.enable = true;
+    programs.rclone.enable = true;
 
     services.easyeffects.enable = true;
     services.samba.enable = true;
