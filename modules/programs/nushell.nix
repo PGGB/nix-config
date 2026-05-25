@@ -21,19 +21,5 @@ delib.module {
           source "~/.cache/devenv/hook.nu"
         '';
       };
-
-      programs.bash = {
-        enable = true;
-        initExtra = ''
-          if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
-            exec nu
-          fi
-        '';
-      };
-
-      programs.nix-your-shell = {
-        enable = true;
-        enableNushellIntegration = true;
-      };
     };
 }

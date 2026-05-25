@@ -69,7 +69,6 @@ delib.module {
 
     environment.systemPackages = with pkgs; [
       helix
-      nushell
       home-manager
     ];
 

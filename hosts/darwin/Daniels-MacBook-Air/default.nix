@@ -1,6 +1,5 @@
 {
   delib,
-  pkgs,
   inputs,
   ...
 }:
@@ -15,7 +14,6 @@ delib.host {
   ];
 
   darwin = {
-    environment.systemPackages = [ pkgs.nushell ];
     programs.zsh.enable = true;
     homebrew.enable = true;
     networking.hostName = "Daniels-MacBook-Air";

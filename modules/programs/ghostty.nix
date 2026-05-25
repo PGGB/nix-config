@@ -1,7 +1,6 @@
 {
   delib,
   pkgs,
-  lib,
   host,
   constants,
   ...
@@ -45,7 +44,6 @@ delib.module {
     home-manager.users.${constants.username}.programs.ghostty = {
       package = pkgs.ghostty-bin;
       settings = {
-        command = "zsh -cl 'exec ${lib.getExe pkgs.nushell}'";
         font-family = "Uiua386";
         font-size = 18;
         macos-titlebar-style = "hidden";
