@@ -3,7 +3,7 @@ delib.module {
   name = "services.syncthing";
 
   options.services.syncthing = with delib; {
-    enable = boolOption true;
+    enable = boolOption false;
     folders = attrsOption null;
   };
 
