@@ -18,6 +18,7 @@ delib.module {
       enableZshIntegration = true;
       settings = {
         theme = "Catppuccin Macchiato";
+        command = "zsh";
       };
     };
   };

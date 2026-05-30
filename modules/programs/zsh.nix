@@ -26,15 +26,6 @@ delib.module {
       };
     };
 
-    programs.bash = {
-      enable = true;
-      initExtra = ''
-        if ! [ "$TERM" = "dumb" ] && [ -z "$BASH_EXECUTION_STRING" ]; then
-          exec zsh
-        fi
-      '';
-    };
-
     programs.nix-your-shell = {
       enable = true;
       enableZshIntegration = true;

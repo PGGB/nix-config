@@ -17,5 +17,7 @@ delib.module {
         nativeBuildInputs = [ pkgs-unstable.devenv ];
       } "devenv hook nu > $out"
     );
+
+    programs.zsh.initContent = "eval \"$(devenv hook zsh)\"";
   };
 }
