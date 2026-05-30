@@ -18,6 +18,9 @@ delib.module {
       } "devenv hook nu > $out"
     );
 
-    programs.zsh.initContent = "eval \"$(devenv hook zsh)\"";
+    programs.zsh = {
+      initContent = "eval \"$(devenv hook zsh)\"";
+      sessionVariables.DEVENV_SHELL_TYPE = "zsh";
+    };
   };
 }
