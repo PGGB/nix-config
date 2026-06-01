@@ -15,6 +15,8 @@ delib.module {
       fd
       jq
       ripgrep
+      gcc
+      gnumake
     ];
 
     programs.lazygit.enable = true;
