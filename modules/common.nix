@@ -9,6 +9,7 @@
 delib.module {
   name = "common";
   nixos.always = {
+    boot.loader.systemd-boot.configurationLimit = 10;
     nixpkgs = {
       overlays = [
         (final: prev: {
