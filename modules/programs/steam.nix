@@ -17,6 +17,7 @@ delib.module {
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
       extraPackages = [ pkgs.libsecret ];
+      extest.enable = true;
     };
 
     programs.gamescope = {
