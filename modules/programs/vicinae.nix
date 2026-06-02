@@ -14,7 +14,8 @@ delib.module {
       enable = true;
       systemd.enable = true;
       settings = {
-        theme.name = "catppuccin-macchiato";
+        theme.light.name = "catppuccin-latte";
+        theme.dark.name = "catppuccin-macchiato";
       };
     };
   };
