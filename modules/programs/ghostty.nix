@@ -47,7 +47,6 @@ delib.module {
       settings = {
         font-family = "Uiua386";
         font-size = 18;
-        macos-titlebar-style = "hidden";
         window-padding-x = 10;
         window-padding-y = 10;
       };
