@@ -9,14 +9,19 @@ delib.module {
 
   options = delib.singleEnableOption host.cliFeatured;
 
+  nixos.ifEnabled = {
+    environment.systemPackages = with pkgs; [
+      gcc
+      gnumake
+    ];
+  };
+
   home.ifEnabled = {
     home.packages = with pkgs; [
       just
       fd
       jq
       ripgrep
-      gcc
-      gnumake
     ];
 
     programs.lazygit.enable = true;
