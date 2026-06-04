@@ -26,6 +26,7 @@ delib.host {
     services.easyeffects.enable = true;
     services.samba.enable = true;
     services.flatpak.enable = true;
+    services.sunshine.enable = true;
 
     services.syncthing = {
       enable = true;
