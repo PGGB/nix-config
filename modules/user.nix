@@ -17,6 +17,7 @@ delib.module {
           "wheel"
           "video"
           "audio"
+          "input"
         ];
       };
     };
