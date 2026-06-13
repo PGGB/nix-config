@@ -25,7 +25,7 @@ delib.module {
       };
       policies = {
         SearchEngines = {
-          Default = "Startpage";
+          Default = "DuckDuckGo";
         };
       };
     };
