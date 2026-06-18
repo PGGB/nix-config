@@ -13,7 +13,6 @@ delib.module {
 
       shellAliases = {
         ".." = "cd ..";
-        "cat" = "bat";
         "ls" = "eza";
       };
 
