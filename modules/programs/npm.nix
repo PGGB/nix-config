@@ -17,7 +17,7 @@ delib.module {
         };
       };
 
-      sessionPath = [ "$HOME/.local/share/npm/global" ];
+      sessionPath = [ "$HOME/.local/share/npm/global/bin" ];
     };
   };
 }
