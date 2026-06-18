@@ -29,6 +29,7 @@ delib.host {
 
   myconfig = {
     programs.npm.enable = true;
+    programs.git.enable = false;
   };
 
   nixos = {
@@ -53,6 +54,5 @@ delib.host {
     home.packages = with pkgs; [
       wsl-open
     ];
-    programs.home-manager.enable = true;
   };
 }
