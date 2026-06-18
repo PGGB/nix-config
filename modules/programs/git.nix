@@ -4,10 +4,9 @@ delib.module {
 
   options = delib.singleEnableOption true;
 
-  home.always.programs.git.enable = true;
-
   home.ifEnabled = {
     programs.git = {
+      enable = true;
       settings = {
         user = {
           name = "Daniel Nagel";
