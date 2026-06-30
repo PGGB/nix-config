@@ -10,7 +10,7 @@ delib.module {
 
   options = delib.singleEnableOption config.myconfig.programs._1password.enable;
 
-  home.always = {
+  home.ifEnabled = {
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
