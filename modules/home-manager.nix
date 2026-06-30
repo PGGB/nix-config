@@ -31,6 +31,11 @@ delib.module {
         homeDirectory =
           if pkgs.stdenv.isDarwin then lib.mkForce "/Users/${username}" else "/home/${username}";
         stateVersion = "25.11";
+
+        sessionPath = [ "$HOME/.local/bin" ];
+        sessionVariables = {
+          COLORTERM = true;
+        };
       };
 
       programs.home-manager.enable = true;
