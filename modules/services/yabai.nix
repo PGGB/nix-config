@@ -41,6 +41,12 @@ delib.module {
         yabai -m signal --add event=window_destroyed action='sketchybar --trigger yabai_window_destroyed YABAI_WINDOW_ID=$YABAI_WINDOW_ID'
         yabai -m signal --add event=window_minimized action='sketchybar --trigger yabai_window_minimized YABAI_WINDOW_ID=$YABAI_WINDOW_ID'
         yabai -m signal --add event=window_deminimized action='sketchybar --trigger yabai_window_deminimized YABAI_WINDOW_ID=$YABAI_WINDOW_ID'
+
+        # Window rules
+        yabai -m rule --add app="^Finder$" manage=off
+        yabai -m rule --add app="^System Settings$" manage=off
+        yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --layout bsp'
+        yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --layout bsp
       '';
 
     };
