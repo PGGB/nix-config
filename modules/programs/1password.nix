@@ -11,4 +11,9 @@ delib.module {
       polkitPolicyOwners = [ constants.username ];
     };
   };
+
+  darwin.ifEnabled = {
+    programs._1password.enable = true;
+    programs._1password-gui.enable = true;
+  };
 }

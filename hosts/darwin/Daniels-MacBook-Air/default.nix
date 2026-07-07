@@ -13,6 +13,10 @@ delib.host {
     "gui"
   ];
 
+  myconfig = {
+    programs._1password.enable = true;
+  };
+
   darwin = {
     programs.zsh.enable = true;
     homebrew.enable = true;
