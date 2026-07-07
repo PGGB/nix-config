@@ -24,18 +24,6 @@ delib.module {
     };
   };
 
-  darwin.ifEnabled = {
-    programs.nh = {
-      enable = true;
-      flake = darwinFlakePath;
-      clean = {
-        enable = true;
-        dates = "weekly";
-        extraArgs = "--optimise";
-      };
-    };
-  };
-
   home.ifEnabled = {
     programs.nh = {
       enable = true;
