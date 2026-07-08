@@ -34,7 +34,7 @@ delib.module {
 
         sessionPath = [ "$HOME/.local/bin" ];
         sessionVariables = {
-          COLORTERM = true;
+          COLORTERM = "truecolor";
         };
       };
 
