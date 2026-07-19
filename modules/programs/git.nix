@@ -13,6 +13,7 @@ delib.module {
           email = "grizzlyschaf@gmail.com";
         };
         pull.rebase = true;
+        init.defaultBranch = "main";
       };
     };
   };
