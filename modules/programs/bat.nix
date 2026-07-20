@@ -7,9 +7,6 @@ delib.module {
   home.ifEnabled = {
     programs.bat = {
       enable = true;
-      config = {
-        theme = "Catppuccin Macchiato";
-      };
     };
   };
 }

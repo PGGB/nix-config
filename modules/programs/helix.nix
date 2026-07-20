@@ -23,7 +23,6 @@ delib.module {
       programs.helix = {
         enable = true;
         settings = {
-          theme = "catppuccin_macchiato";
           keys.insert = {
             "C-[" = "normal_mode";
           };

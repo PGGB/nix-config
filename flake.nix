@@ -79,12 +79,6 @@
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
 
-    # solaar
-    solaar = {
-      url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # NixOS-WSL
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
@@ -94,6 +88,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
       inputs.nix-darwin.follows = "nix-darwin";
+    };
+
+    # catppuccin
+    catppuccin.url = "github:catppuccin/nix/release-26.05";
+
+    # solaar
+    solaar = {
+      url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # nix-index-database

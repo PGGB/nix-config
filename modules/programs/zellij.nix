@@ -15,7 +15,6 @@ delib.module {
       package = pkgs-unstable.zellij;
       settings = {
         default_shell = "zsh";
-        theme = "catppuccin-frappe";
         simplified_ui = true;
         default_mode = "locked";
         default_layout = "compact";

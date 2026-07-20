@@ -13,10 +13,6 @@ delib.module {
     programs.vicinae = {
       enable = true;
       systemd.enable = true;
-      settings = {
-        theme.light.name = "catppuccin-latte";
-        theme.dark.name = "catppuccin-macchiato";
-      };
     };
   };
 }
