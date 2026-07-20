@@ -18,6 +18,7 @@ delib.module {
       ryubing
       cemu
       xivlauncher
+      olympus
     ];
 
     xdg.configFile."Ryujinx".source =
