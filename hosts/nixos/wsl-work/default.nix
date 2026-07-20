@@ -30,6 +30,7 @@ delib.host {
   myconfig = {
     programs.npm.enable = true;
     programs.git.enable = false;
+    services.podman.enable = true;
   };
 
   nixos = {
