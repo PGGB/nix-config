@@ -29,15 +29,6 @@ delib.module {
       font-size = 14;
       window-decoration = false;
       right-click-action = "paste";
-      keybind = [
-        "ctrl+shift+n=unbind"
-        "ctrl+shift+h=unbind"
-        "ctrl+shift+j=unbind"
-        "ctrl+shift+k=unbind"
-        "ctrl+shift+l=unbind"
-        "ctrl+shift+i=unbind"
-        "ctrl+shift+o=unbind"
-      ];
     };
   };
 
