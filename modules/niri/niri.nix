@@ -103,6 +103,13 @@ delib.module {
             variable-refresh-rate = true;
           }
           {
+            matches = [ { app-id = "com.libretro.RetroArch"; } ];
+            open-fullscreen = true;
+            open-floating = true;
+            open-focused = true;
+            variable-refresh-rate = true;
+          }
+          {
             matches = [ { app-id = "ffxiv_dx11.exe"; } ];
             open-fullscreen = true;
             open-floating = true;
