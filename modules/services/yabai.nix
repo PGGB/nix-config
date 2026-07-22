@@ -42,7 +42,7 @@ delib.module {
         yabai -m signal --add event=window_minimized action='sketchybar --trigger yabai_window_minimized YABAI_WINDOW_ID=$YABAI_WINDOW_ID'
         yabai -m signal --add event=window_deminimized action='sketchybar --trigger yabai_window_deminimized YABAI_WINDOW_ID=$YABAI_WINDOW_ID'
         yabai -m signal --add app='^Ghostty$' event=window_created action='yabai -m space --layout bsp'
-        yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --layout bsp
+        yabai -m signal --add app='^Ghostty$' event=window_destroyed action='yabai -m space --layout bsp'
 
         # Window rules
         yabai -m rule --add app="^Finder$" manage=off
