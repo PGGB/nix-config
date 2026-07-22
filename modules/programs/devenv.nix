@@ -10,7 +10,10 @@ delib.module {
   options = delib.singleEnableOption host.cliFeatured;
 
   home.ifEnabled = {
-    home.packages = [ pkgs-unstable.devenv ];
+    home.packages = with pkgs-unstable; [
+      devenv
+      secretspec
+    ];
 
     home.file.".cache/devenv/hook.nu".text = builtins.readFile (
       pkgs-unstable.runCommandLocal "devenvhook" {
