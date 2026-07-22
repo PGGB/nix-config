@@ -22,7 +22,6 @@ delib.module {
     catppuccin = {
       enable = true;
       inherit flavor;
-      cache.enable = true;
     };
   };
 }
