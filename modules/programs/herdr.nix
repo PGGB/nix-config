@@ -14,6 +14,9 @@ delib.module {
     xdg.configFile."herdr/config.toml".text = ''
       onboarding = false
 
+      [terminal]
+      default_shell = "zsh"
+
       [keys]
       focus_pane_left = "ctrl+shift+h"
       focus_pane_down = "ctrl+shift+j"
@@ -22,6 +25,12 @@ delib.module {
 
       [ui]
       prompt_new_tab_name = false
+
+      [ui.toast]
+      delivery = "herdr"
+
+      [ui.sound]
+      enabled = false
     '';
   };
 }
