@@ -10,7 +10,7 @@ delib.module {
   options = delib.singleEnableOption false;
 
   nixos.always = {
-    imports = [ inputs.dms.nixosModules.greeter ];
+    imports = [ inputs.dms-greeter.nixosModules.default ];
   };
 
   nixos.ifEnabled =
@@ -18,7 +18,7 @@ delib.module {
       inherit (constants) username;
     in
     {
-      programs.dank-material-shell.greeter = {
+      programs.dms-greeter = {
         enable = true;
         compositor.name = "niri";
         configHome = "/home/${username}";

@@ -66,6 +66,7 @@
       url = "github:AvengeMedia/DankMaterialShell/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    dms-greeter.url = "github:AvengeMedia/dank-greeter/master";
 
     # Home Manager
     home-manager.url = "github:nix-community/home-manager/release-26.05";
