@@ -252,6 +252,24 @@
         "type": "github"
       }
     },
+    "littlesnitch": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_3"
+      },
+      "locked": {
+        "lastModified": 1783951778,
+        "narHash": "sha256-WbLv9cZDTdyjfo4dmRI6HQI6giH+3iRZ5UESirM87Vk=",
+        "owner": "noblepayne",
+        "repo": "littlesnitch-linux-flake",
+        "rev": "d337d3f5b6f992bc70a273011ed1d8ba4c256580",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noblepayne",
+        "repo": "littlesnitch-linux-flake",
+        "type": "github"
+      }
+    },
     "niri": {
       "inputs": {
         "niri-stable": "niri-stable",
@@ -484,6 +502,25 @@
         "lastModified": 1784356753,
         "narHash": "sha256-12KrbMiWLcf8m7pCvAtZh1ZrgF85ZXDXvfR/fWTKy84=",
         "owner": "nixos",
+        "lastModified": 1784497964,
+        "narHash": "sha256-vlHUuqAcbcH2RKmHbPiuQzbv1pnzzavXnI62RD0bqCU=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "241313f4e8e508cb9b13278c2b0fa25b9ca27163",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1783224372,
+        "narHash": "sha256-8i/87eeoqiGE4yOTjwSA3Eh/ziJRQEmd/unYU+K27sk=",
+        "owner": "NixOS",
         "repo": "nixpkgs",
         "rev": "61b7c44c4073f0b827768aff0049561b5110ea5a",
         "type": "github"
@@ -495,7 +532,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_4": {
+    "nixpkgs_5": {
       "locked": {
         "lastModified": 1784497964,
         "narHash": "sha256-vlHUuqAcbcH2RKmHbPiuQzbv1pnzzavXnI62RD0bqCU=",
@@ -511,7 +548,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_5": {
+    "nixpkgs_6": {
       "locked": {
         "lastModified": 1783776592,
         "narHash": "sha256-UgCQzxeWI75XM8G+hPrPh+MKzEPjG3SpAj7dtqSbksA=",
@@ -587,6 +624,7 @@
         "dms-greeter": "dms-greeter",
         "home-manager": "home-manager",
         "home-manager-darwin": "home-manager-darwin",
+        "littlesnitch": "littlesnitch",
         "niri": "niri",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",

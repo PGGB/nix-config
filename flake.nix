@@ -71,19 +71,22 @@
     # Home Manager
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Home Manager
     home-manager-darwin.url = "github:nix-community/home-manager/release-26.05";
     home-manager-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
 
-    # nix-darwin
     nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs-darwin";
 
-    # NixOS-WSL
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
-    # Denix
+    catppuccin.url = "github:catppuccin/nix/release-26.05";
+    littlesnitch = {
+      url = "github:noblepayne/littlesnitch-linux-flake";
+      # inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
+    niri.url = "github:sodiboo/niri-flake";
+
     denix = {
       url = "github:yunfachi/denix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -91,21 +94,19 @@
       inputs.nix-darwin.follows = "nix-darwin";
     };
 
-    # catppuccin
-    catppuccin.url = "github:catppuccin/nix/release-26.05";
-
-    # solaar
     solaar = {
       url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # nix-index-database
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
+    dms = {
+      url = "github:AvengeMedia/DankMaterialShell/master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 }
