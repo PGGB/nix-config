@@ -58,16 +58,6 @@
     nixpkgs-darwin.url = "github:nixos/nixpkgs/nixpkgs-26.05-darwin";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    # Niri
-    niri.url = "github:sodiboo/niri-flake";
-
-    # dms
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/master";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    dms-greeter.url = "github:AvengeMedia/dank-greeter/master";
-
     # Home Manager
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
@@ -80,12 +70,15 @@
     nixos-wsl.url = "github:nix-community/NixOS-WSL/main";
 
     catppuccin.url = "github:catppuccin/nix/release-26.05";
-    littlesnitch = {
-      url = "github:noblepayne/littlesnitch-linux-flake";
-      # inputs.nixpkgs.follows = "nixpkgs";
-    };
+    littlesnitch.url = "github:noblepayne/littlesnitch-linux-flake";
     nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
     niri.url = "github:sodiboo/niri-flake";
+
+    dms = {
+      url = "github:AvengeMedia/DankMaterialShell/master";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+    dms-greeter.url = "github:AvengeMedia/dank-greeter/master";
 
     denix = {
       url = "github:yunfachi/denix";
@@ -102,11 +95,6 @@
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/master";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
   };
 }
