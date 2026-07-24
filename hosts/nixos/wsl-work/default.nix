@@ -30,6 +30,7 @@ delib.host {
   myconfig = {
     programs.npm.enable = true;
     programs.git.enable = false;
+    programs.kubernetes.enable = true;
     services.podman.enable = true;
   };
 
