@@ -2,6 +2,7 @@
   delib,
   inputs,
   pkgs,
+  pkgs-unstable,
   constants,
   ...
 }:
@@ -107,7 +108,7 @@ delib.host {
 
   home = {
     home.packages = with pkgs; [
-      cider-2
+      pkgs-unstable.cider-2
       vesktop
       obsidian
       alacritty
