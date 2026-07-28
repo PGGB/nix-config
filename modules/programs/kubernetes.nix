@@ -7,13 +7,15 @@ delib.module {
   home.ifEnabled = {
     home.packages = with pkgs; [
       kubectl
-      k9s
       (wrapHelm kubernetes-helm {
         plugins = with pkgs.kubernetes-helmPlugins; [
           helm-secrets
           helm-diff
         ];
       })
+      sops
     ];
+
+    programs.k9s.enable = true;
   };
 }
