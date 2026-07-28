@@ -23,6 +23,9 @@ delib.module {
       focus_pane_up = "ctrl+shift+k"
       focus_pane_right = "ctrl+shift+l"
 
+      navigate_workspace_up = "k"
+      navigate_workspace_down = "j"
+
       [ui]
       prompt_new_tab_name = false
 
