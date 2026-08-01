@@ -18,6 +18,7 @@ delib.module {
       enable = true;
       settings = {
         command = lib.getExe pkgs.fish;
+        adjust-cursor-thickness = "200%";
       };
     };
   };
