@@ -1,6 +1,7 @@
 {
   delib,
   pkgs,
+  lib,
   host,
   constants,
   ...
@@ -16,7 +17,7 @@ delib.module {
     programs.ghostty = {
       enable = true;
       settings = {
-        command = "fish";
+        command = lib.getExe pkgs.fish;
       };
     };
   };
