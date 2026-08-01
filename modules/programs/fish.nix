@@ -21,8 +21,8 @@ delib.module {
             name = plugin.pname;
           })
           [
-            hydro
-            # pure
+            # hydro
+            pure
             # tide
 
             autopair
@@ -37,5 +37,13 @@ delib.module {
     };
 
     programs.nix-your-shell.enable = true;
+  };
+
+  nixos.ifEnabled = {
+    programs.fish.enable = true;
+  };
+
+  darwin.ifEnabled = {
+    programs.fish.enable = true;
   };
 }
