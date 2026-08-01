@@ -7,7 +7,6 @@ delib.module {
   home.ifEnabled = {
     programs.opam = {
       enable = true;
-      enableZshIntegration = true;
     };
   };
 }

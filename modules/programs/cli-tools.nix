@@ -26,9 +26,6 @@ delib.module {
 
     programs.lazygit.enable = true;
     programs.btop.enable = true;
-    programs.eza = {
-      enable = true;
-      enableZshIntegration = true;
-    };
+    programs.eza.enable = true;
   };
 }

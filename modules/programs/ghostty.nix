@@ -15,9 +15,8 @@ delib.module {
 
     programs.ghostty = {
       enable = true;
-      enableZshIntegration = true;
       settings = {
-        command = "zsh";
+        command = "fish";
       };
     };
   };

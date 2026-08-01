@@ -7,8 +7,6 @@ delib.module {
   home.ifEnabled = {
     programs.carapace = {
       enable = true;
-      enableZshIntegration = true;
-      enableNushellIntegration = true;
     };
   };
 }

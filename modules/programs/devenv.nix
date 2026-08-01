@@ -25,5 +25,12 @@ delib.module {
       initContent = "eval \"$(devenv hook zsh)\"";
       sessionVariables.DEVENV_SHELL_TYPE = "zsh";
     };
+
+    programs.fish = {
+      shellInit = ''
+        devenv hook fish | source
+        set -gx DEVENV_SHELL_TYPE fish
+      '';
+    };
   };
 }

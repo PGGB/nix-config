@@ -13,8 +13,6 @@ delib.module {
     programs.direnv = {
       enable = true;
       package = pkgs-unstable.direnv;
-      enableNushellIntegration = true;
-      enableZshIntegration = true;
 
       nix-direnv.enable = true;
 

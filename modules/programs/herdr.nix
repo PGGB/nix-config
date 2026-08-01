@@ -15,7 +15,7 @@ delib.module {
       onboarding = false
 
       [terminal]
-      default_shell = "zsh"
+      default_shell = "fish"
 
       [keys]
       focus_pane_left = "ctrl+shift+h"

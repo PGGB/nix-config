@@ -13,8 +13,7 @@ delib.module {
   home.ifEnabled = {
     programs.starship = {
       enable = true;
-      enableZshIntegration = true;
-      enableNushellIntegration = true;
+      enableFishIntegration = false;
 
       settings = lib.mkMerge [
         (fromTOML (builtins.readFile "${pkgs.starship}/share/starship/presets/pure-preset.toml"))

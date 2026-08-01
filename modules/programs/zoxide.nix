@@ -7,9 +7,6 @@ delib.module {
   home.ifEnabled = {
     programs.zoxide = {
       enable = true;
-      enableNushellIntegration = true;
-      enableZshIntegration = true;
-      enableBashIntegration = true;
     };
   };
 }
