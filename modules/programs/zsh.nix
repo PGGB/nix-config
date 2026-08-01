@@ -7,20 +7,25 @@ delib.module {
   home.ifEnabled = {
     programs.zsh = {
       enable = true;
-      autosuggestion.enable = true;
-      syntaxHighlighting.enable = true;
+      # completion enabled via antidote
+      enableCompletion = false;
 
       shellAliases = {
         ".." = "cd ..";
-        "ls" = "eza";
       };
+
+      initContent = ''
+        unsetopt path_dirs
+      '';
 
       antidote = {
         enable = true;
         plugins = [
+          "mattmc3/ez-compinit"
+
           "mattmc3/zephyr path:plugins/color"
-          "mattmc3/zephyr path:plugins/completion"
-          "mattmc3/zephyr path:plugins/compstyle"
+          # "mattmc3/zephyr path:plugins/completion"
+          # "mattmc3/zephyr path:plugins/compstyle"
           # "mattmc3/zephyr path:plugins/confd"
           "mattmc3/zephyr path:plugins/directory"
           "mattmc3/zephyr path:plugins/editor"
@@ -31,6 +36,9 @@ delib.module {
           # "mattmc3/zephyr path:plugins/prompt"
           "mattmc3/zephyr path:plugins/utility"
           "mattmc3/zephyr path:plugins/zfunctions "
+
+          "zdharma-continuum/fast-syntax-highlighting"
+          "zsh-users/zsh-autosuggestions"
         ];
       };
     };
