@@ -2,6 +2,7 @@
   delib,
   host,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -26,7 +27,7 @@ delib.module {
     };
 
     environment.systemPackages = with pkgs; [
-      sgdboop
+      pkgs-unstable.sgdboop
       mangohud
     ];
   };
