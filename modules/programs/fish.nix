@@ -28,7 +28,6 @@ delib.module {
             autopair
             bass
             fish-bd
-            sponge
           ];
 
       interactiveShellInit = ''
