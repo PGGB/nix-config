@@ -1,7 +1,6 @@
 {
   delib,
   inputs,
-  pkgs-unstable,
   lib,
   moduleSystem,
   ...
@@ -22,7 +21,6 @@ delib.module {
   home.ifEnabled = {
     programs.dank-material-shell = {
       enable = true;
-      dgop.package = pkgs-unstable.dgop;
       systemd = {
         enable = true;
         restartIfChanged = true;

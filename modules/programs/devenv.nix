@@ -12,7 +12,6 @@ delib.module {
   home.ifEnabled = {
     home.packages = with pkgs-unstable; [
       devenv
-      secretspec
     ];
 
     home.file.".cache/devenv/hook.nu".text = builtins.readFile (
