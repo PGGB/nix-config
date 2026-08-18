@@ -19,6 +19,7 @@ delib.module {
       cemu
       xivlauncher
       olympus
+      bolt-launcher
     ];
 
     xdg.configFile."Ryujinx".source =
