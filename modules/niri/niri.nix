@@ -1,7 +1,6 @@
 {
   delib,
   pkgs,
-  lib,
   inputs,
   homeconfig,
   moduleSystem,
@@ -55,18 +54,18 @@ delib.module {
           default-column-width.proportion = 0.5;
         };
         spawn-at-startup = [
-          (lib.mkIf myconfig.programs._1password.enable {
-            argv = [
-              "1password"
-              "--silent"
-            ];
-          })
-          (lib.mkIf myconfig.programs.steam.enable {
-            argv = [
-              "steam"
-              "-silent"
-            ];
-          })
+          # (lib.mkIf myconfig.programs._1password.enable {
+          #   argv = [
+          #     "1password"
+          #     "--silent"
+          #   ];
+          # })
+          # (lib.mkIf myconfig.programs.steam.enable {
+          #   argv = [
+          #     "steam"
+          #     "-silent"
+          #   ];
+          # })
         ];
         hotkey-overlay.skip-at-startup = true;
         prefer-no-csd = true;
