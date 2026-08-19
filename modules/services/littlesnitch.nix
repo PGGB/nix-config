@@ -8,7 +8,7 @@
 delib.module {
   name = "services.littlesnitch";
 
-  options = delib.singleEnableOption host.guiFeatured;
+  options = delib.singleEnableOption false;
 
   nixos.always = {
     imports = [ (inputs.littlesnitch + "/modules/littlesnitch.nix") ];
