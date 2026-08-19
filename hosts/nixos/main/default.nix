@@ -139,9 +139,6 @@ delib.host {
       };
     };
 
-    services.polkit-gnome.enable = true;
-    services.swayidle.enable = true;
-
     systemd.user.startServices = "sd-switch";
 
     programs.niri.settings = {
