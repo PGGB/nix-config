@@ -109,7 +109,6 @@ delib.host {
   home = {
     home.packages = with pkgs; [
       pkgs-unstable.cider-2
-      vesktop
       obsidian
       alacritty
       qbittorrent
