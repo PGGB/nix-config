@@ -137,8 +137,7 @@ delib.module {
             "open"
           ];
           "Mod+T".action.spawn = [
-            "ghostty"
-            "+new-window"
+            "monstar"
           ];
           "Mod+O" = {
             action = toggle-overview;

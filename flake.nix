@@ -73,6 +73,7 @@
     littlesnitch.url = "github:noblepayne/littlesnitch-linux-flake";
     nixpkgs-firefox-darwin.url = "github:bandithedoge/nixpkgs-firefox-darwin";
     niri.url = "github:sodiboo/niri-flake";
+    monstar.url = "github:rockorager/monstar";
 
     dms = {
       url = "github:AvengeMedia/DankMaterialShell/master";
