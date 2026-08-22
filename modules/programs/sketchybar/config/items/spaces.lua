@@ -6,17 +6,17 @@ local space_settings = {
   background = {
     border_color = colors.white,
     corner_radius = 16,
-    height = 24,
+    height = 30,
   },
   icon = {
-    padding_left = 7,
-    padding_right = 7,
+    padding_left = 9,
+    padding_right = 9,
     y_offset = -1,
     color = colors.white,
   },
   label = {
     font = "sketchybar-app-font:Regular:16.0",
-    padding_right = 7,
+    padding_right = 9,
     y_offset = -1,
     color = colors.white,
   },

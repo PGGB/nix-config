@@ -25,9 +25,9 @@ local surface0 = 0xff363a4f
 local base = 0xff24273a
 local mantle = 0xff1e2030
 local crust = 0xff181926
-
+local bar = 0x8824273a
 return {
-  bar_bg = base,
+  bar_bg = bar,
   white = text,
   text = text,
   accent = lavender,

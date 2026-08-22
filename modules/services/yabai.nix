@@ -11,7 +11,7 @@ delib.module {
     services.yabai = {
       enable = true;
       config = {
-        external_bar = "all:34:0";
+        external_bar = "all:50:0";
         insert_feedback_color = "0xffcad3f5";
         left_padding = 12;
         right_padding = 12;

@@ -41,6 +41,10 @@ delib.module {
         macos-titlebar-style = "hidden";
         window-padding-x = 10;
         window-padding-y = 10;
+
+        background-opacity = 0.7;
+        background-blur = "macos-glass-regular";
+        background-opacity-cells = true;
       };
     };
   };

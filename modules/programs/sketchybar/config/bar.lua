@@ -2,10 +2,7 @@ local colors = require("colors")
 
 sbar.bar({
   position = "top",
-  height = 28,
-  blur_radius = 30,
-  corner_radius = 30,
-  y_offset = 3,
-  margin = 30,
+  height = 38,
+  blur_radius = 20,
   color = colors.bar_bg,
 })

@@ -26,7 +26,7 @@ sbar.default({
     font = {
       family = "SF Mono",
       style = "Regular",
-      size = 14.0,
+      size = 16.0,
     },
     padding_left = 3,
     padding_right = 3,
