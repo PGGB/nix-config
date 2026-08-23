@@ -75,12 +75,6 @@
     niri.url = "github:sodiboo/niri-flake";
     monstar.url = "github:rockorager/monstar";
 
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/master";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
-    dms-greeter.url = "github:AvengeMedia/dank-greeter/master";
-
     denix = {
       url = "github:yunfachi/denix";
       inputs.nixpkgs.follows = "nixpkgs";

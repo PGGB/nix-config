@@ -18,7 +18,8 @@ delib.host {
 
   myconfig = {
     niri.enable = true;
-    dms.enable = true;
+    # dms.enable = true;
+    noctalia.enable = true;
     dms.greeter.enable = true;
 
     programs._1password.enable = true;

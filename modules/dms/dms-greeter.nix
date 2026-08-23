@@ -1,7 +1,7 @@
 {
   delib,
-  inputs,
   constants,
+  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -9,17 +9,14 @@ delib.module {
 
   options = delib.singleEnableOption false;
 
-  nixos.always = {
-    imports = [ inputs.dms-greeter.nixosModules.default ];
-  };
-
   nixos.ifEnabled =
     let
       inherit (constants) username;
     in
     {
-      programs.dms-greeter = {
+      services.displayManager.dms-greeter = {
         enable = true;
+        package = pkgs-unstable.dms-shell;
         compositor.name = "niri";
         configHome = "/home/${username}";
       };
