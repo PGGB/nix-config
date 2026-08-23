@@ -85,7 +85,7 @@ delib.module {
         shift + alt - w : yabai -m window --resize top:0:-40
         shift + alt - d : yabai -m window --resize right:40:0
 
-        alt - return : osascript -e 'if running of application "Ghostty" then' -e 'tell application "System Events" to tell process "Ghostty" to click menu item "New Window" of menu "File" of menu bar 1' -e 'else' -e 'tell application "Ghostty" to activate' -e 'end if'
+        alt - return : kitty -1 -d ~ fish --login
         ctrl + alt + shift - r : yabai --restart-service
       '';
     };
