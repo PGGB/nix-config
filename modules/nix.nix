@@ -4,13 +4,16 @@
   config,
   pkgs,
   inputs,
+  constants,
   ...
 }:
+let
+  inherit (constants) username;
+in
 delib.module {
   name = "nix";
 
   nixos.always = {
-
     nix =
       let
         flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
@@ -21,6 +24,8 @@ delib.module {
           flake-registry = "";
           nix-path = config.nix.nixPath;
           warn-dirty = false;
+
+          trusted-users = [ username ];
         };
         channel.enable = false;
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
