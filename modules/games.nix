@@ -20,6 +20,7 @@ delib.module {
       xivlauncher
       olympus
       bolt-launcher
+      bs-manager
     ];
 
     xdg.configFile."Ryujinx".source =
