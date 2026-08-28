@@ -1,5 +1,6 @@
 {
   delib,
+  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -10,6 +11,7 @@ delib.module {
   nixos.ifEnabled = {
     programs.dms-shell = {
       enable = true;
+      package = pkgs-unstable.dms-shell;
       systemd = {
         enable = true;
         restartIfChanged = true;
