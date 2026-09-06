@@ -29,6 +29,7 @@
                   "cli"
                   "gui"
                   "games"
+                  "work"
                 ];
               };
 
