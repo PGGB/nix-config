@@ -17,10 +17,10 @@ delib.module {
       mcpelauncher-ui-qt
       ryubing
       cemu
-      xivlauncher
       olympus
       bolt-launcher
       bs-manager
+      ironwail
     ];
 
     xdg.configFile."Ryujinx".source =
