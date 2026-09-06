@@ -29,11 +29,6 @@ delib.module {
       enable = true;
       flake = flakePath;
       darwinFlake = darwinFlakePath;
-      clean = {
-        enable = true;
-        dates = "weekly";
-        extraArgs = "--optimise";
-      };
     };
   };
 }
