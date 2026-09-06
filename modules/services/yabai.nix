@@ -1,15 +1,15 @@
-{ delib, host, ... }:
+{ delib, ... }:
 delib.module {
   name = "services.yabai";
 
   options.services.yabai = with delib; {
-    enable = boolOption host.guiFeatured;
+    enable = boolOption false;
     sipDisabled = boolOption false;
   };
 
   darwin.ifEnabled = { cfg, ... }: {
     services.yabai = {
-      enable = true;
+      enable = cfg.enable;
       config = {
         external_bar = "all:50:0";
         insert_feedback_color = "0xffcad3f5";

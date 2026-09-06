@@ -17,7 +17,7 @@ delib.module {
         font_size = 18;
         background_opacity = 0.9;
         background_blur = 8;
-        hide_window_decorations = "titlebar-only";
+        # hide_window_decorations = "titlebar-only";
         window_padding_width = 2;
         pixel_scroll = "no";
       };

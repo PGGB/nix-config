@@ -1,8 +1,8 @@
-{ delib, host, ... }:
+{ delib, ... }:
 delib.module {
   name = "services.jankyborders";
 
-  options = delib.singleEnableOption host.guiFeatured;
+  options = delib.singleEnableOption false;
 
   darwin.ifEnabled = {
     services.jankyborders = {

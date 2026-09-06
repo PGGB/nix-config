@@ -1,14 +1,13 @@
 {
   delib,
   pkgs,
-  host,
   constants,
   ...
 }:
 delib.module {
   name = "programs.sketchybar";
 
-  options = delib.singleEnableOption host.guiFeatured;
+  options = delib.singleEnableOption false;
 
   darwin.ifEnabled = {
     # Add to systemPackages so yabai can send sketchybar signals
