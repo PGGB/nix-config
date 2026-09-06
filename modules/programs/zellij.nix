@@ -1,13 +1,12 @@
 {
   delib,
-  host,
   pkgs-unstable,
   ...
 }:
 delib.module {
   name = "programs.zellij";
 
-  options = delib.singleEnableOption host.cliFeatured;
+  options = delib.singleEnableOption false;
 
   home.ifEnabled = {
     programs.zellij = {
