@@ -3,7 +3,7 @@
   inputs,
   pkgs,
   pkgs-unstable,
-  constants,
+  homeManagerUser,
   ...
 }:
 delib.host {
@@ -55,7 +55,7 @@ delib.host {
     hardware.wooting.enable = true;
     hardware.keyboard.qmk.enable = true;
 
-    users.users.${constants.username} = {
+    users.users.${homeManagerUser} = {
       extraGroups = [
         "i2c"
         "samba"

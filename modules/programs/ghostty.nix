@@ -3,7 +3,7 @@
   pkgs,
   lib,
   host,
-  constants,
+  homeManagerUser,
   ...
 }:
 delib.module {
@@ -24,7 +24,7 @@ delib.module {
   };
 
   nixos.ifEnabled = {
-    home-manager.users.${constants.username}.programs.ghostty.settings = {
+    home-manager.users.${homeManagerUser}.programs.ghostty.settings = {
       font-family = "Uiua386";
       font-size = 14;
       window-decoration = false;
@@ -33,7 +33,7 @@ delib.module {
   };
 
   darwin.ifEnabled = {
-    home-manager.users.${constants.username}.programs.ghostty = {
+    home-manager.users.${homeManagerUser}.programs.ghostty = {
       package = pkgs.ghostty-bin;
       settings = {
         font-family = "Uiua386";

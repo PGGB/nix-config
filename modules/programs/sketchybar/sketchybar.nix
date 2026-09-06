@@ -1,7 +1,7 @@
 {
   delib,
   pkgs,
-  constants,
+  homeManagerUser,
   ...
 }:
 delib.module {
@@ -12,7 +12,7 @@ delib.module {
   darwin.ifEnabled = {
     # Add to systemPackages so yabai can send sketchybar signals
     environment.systemPackages = [ pkgs.sketchybar ];
-    home-manager.users.${constants.username} = {
+    home-manager.users.${homeManagerUser} = {
       programs.sketchybar = {
         enable = true;
         configType = "lua";

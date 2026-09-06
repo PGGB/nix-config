@@ -1,11 +1,11 @@
 {
   delib,
-  constants,
+  homeManagerUser,
   ...
 }:
 let
-  flakePath = "/home/${constants.username}/nix-config";
-  darwinFlakePath = "/Users/${constants.username}/nix-config";
+  flakePath = "/home/${homeManagerUser}/nix-config";
+  darwinFlakePath = "/Users/${homeManagerUser}/nix-config";
 in
 delib.module {
   name = "programs.nh";

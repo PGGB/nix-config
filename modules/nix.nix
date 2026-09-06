@@ -4,12 +4,9 @@
   config,
   pkgs,
   inputs,
-  constants,
+  homeManagerUser,
   ...
 }:
-let
-  inherit (constants) username;
-in
 delib.module {
   name = "nix";
 
@@ -25,7 +22,7 @@ delib.module {
           nix-path = config.nix.nixPath;
           warn-dirty = false;
 
-          trusted-users = [ username ];
+          trusted-users = [ homeManagerUser ];
         };
         channel.enable = false;
         registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;

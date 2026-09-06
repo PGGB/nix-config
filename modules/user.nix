@@ -1,15 +1,12 @@
-{ delib, constants, ... }:
-let
-  inherit (constants) username;
-in
+{ delib, homeManagerUser, ... }:
 delib.module {
   name = "user";
 
   nixos.always = {
     users = {
-      groups.${username} = { };
+      groups.${homeManagerUser} = { };
 
-      users.${username} = {
+      users.${homeManagerUser} = {
         isNormalUser = true;
         initialPassword = "ChangeMe";
         extraGroups = [
@@ -24,11 +21,11 @@ delib.module {
   };
 
   darwin.always = {
-    users.users.${username} = {
-      name = username;
-      home = "/Users/${username}";
+    users.users.${homeManagerUser} = {
+      name = homeManagerUser;
+      home = "/Users/${homeManagerUser}";
     };
 
-    system.primaryUser = username;
+    system.primaryUser = homeManagerUser;
   };
 }

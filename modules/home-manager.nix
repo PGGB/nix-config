@@ -3,7 +3,6 @@
   pkgs,
   config,
   lib,
-  constants,
   moduleSystem,
   homeManagerUser,
   ...
@@ -23,7 +22,7 @@ delib.module {
 
   home.always =
     let
-      inherit (constants) username;
+      username = homeManagerUser;
     in
     {
       home = {
