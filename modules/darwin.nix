@@ -4,17 +4,58 @@ delib.module {
 
   darwin.always = {
     programs.zsh.enable = true;
-    homebrew.enable = true;
 
-    system.defaults.CustomUserPreferences = {
-      "com.apple.desktopservices" = {
-        DSDontWriteNetworkStores = true;
-        DSDontWriteUSBStores = true;
-      };
+    homebrew = {
+      enable = true;
+      enableFishIntegration = true;
+      enableZshIntegration = true;
     };
 
-    # Stage Manager
-    system.defaults.WindowManager.GloballyEnabled = true;
+    system.defaults = {
+      CustomUserPreferences = {
+        "com.apple.desktopservices" = {
+          DSDontWriteNetworkStores = true;
+          DSDontWriteUSBStores = true;
+        };
+
+        "com.apple.finder" = {
+          StandardViewSettings = {
+            IconViewSettings = {
+              arrangeBy = "name";
+            };
+          };
+        };
+      };
+
+      controlcenter.BatteryShowPercentage = true;
+
+      dock = {
+        static-only = true;
+        wvous-tl-corner = 2;
+      };
+
+      finder = {
+        AppleShowAllExtensions = true;
+        AppleShowAllFiles = true;
+        FXDefaultSearchScope = "SCcf";
+        ShowStatusBar = true;
+        _FXSortFoldersFirst = true;
+      };
+
+      trackpad.Clicking = true;
+
+      universalaccess = {
+        mouseDriverCursorSize = 2.0;
+        reduceMotion = true;
+      };
+
+      WindowManager.GloballyEnabled = true; # Stage Manager
+    };
+
+    system.keyboard = {
+      enableKeyMapping = true;
+      remapCapsLockToControl = true;
+    };
 
     system.configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
     security.pam.services.sudo_local.touchIdAuth = true;
