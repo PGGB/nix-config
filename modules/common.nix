@@ -7,19 +7,6 @@ delib.module {
   name = "common";
   nixos.always = {
     boot.loader.systemd-boot.configurationLimit = 20;
-    nixpkgs = {
-      overlays = [
-        (final: prev: {
-          inherit (prev.lixPackageSets.stable)
-            nixpkgs-review
-            nix-eval-jobs
-            nix-fast-build
-            colmena
-            ;
-        })
-      ];
-      config.allowUnfree = true;
-    };
 
     networking.networkmanager.enable = true;
     time.timeZone = "Europe/Berlin";
@@ -54,10 +41,5 @@ delib.module {
     ];
 
     services.gnome.gnome-keyring.enable = true;
-  };
-
-  darwin.always = {
-    nixpkgs.config.allowUnfree = true;
-    nix.settings.experimental-features = "nix-command flakes";
   };
 }
