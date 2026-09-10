@@ -9,6 +9,10 @@ delib.module {
       enable = true;
       enableFishIntegration = true;
       enableZshIntegration = true;
+
+      casks = [
+        "space-rabbit"
+      ];
     };
 
     system.defaults = {
