@@ -1,0 +1,10 @@
+{ delib, host, ... }:
+delib.module {
+  name = "programs.awscli";
+
+  options = delib.singleEnableOption host.workFeatured;
+
+  home.ifEnabled = {
+    programs.awscli.enable = true;
+  };
+}
