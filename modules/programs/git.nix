@@ -1,8 +1,8 @@
-{ delib, ... }:
+{ delib, host, ... }:
 delib.module {
   name = "programs.git";
 
-  options = delib.singleEnableOption true;
+  options = delib.singleEnableOption (!host.workFeatured);
 
   home.ifEnabled = {
     programs.git = {

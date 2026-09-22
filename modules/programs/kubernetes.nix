@@ -1,8 +1,13 @@
-{ delib, pkgs, ... }:
+{
+  delib,
+  pkgs,
+  host,
+  ...
+}:
 delib.module {
   name = "programs.kubernetes";
 
-  options = delib.singleEnableOption false;
+  options = delib.singleEnableOption host.workFeatured;
 
   home.ifEnabled = {
     home.packages = with pkgs; [

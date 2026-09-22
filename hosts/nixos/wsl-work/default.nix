@@ -25,13 +25,13 @@ delib.host {
   name = "work-wsl";
   system = "x86_64-linux";
   type = "wsl";
-  features = [ "cli" ];
+  features = [
+    "cli"
+    "work"
+  ];
 
   myconfig = {
     programs.npm.enable = true;
-    programs.git.enable = false;
-    programs.kubernetes.enable = true;
-    services.podman.enable = true;
   };
 
   nixos = {
