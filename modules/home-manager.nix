@@ -20,6 +20,13 @@ delib.module {
     };
   };
 
+  darwin.always = {
+    home-manager = {
+      useUserPackages = true;
+      useGlobalPkgs = true;
+    };
+  };
+
   home.always =
     let
       username = homeManagerUser;
