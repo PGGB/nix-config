@@ -10,6 +10,10 @@ delib.module {
       enableFishIntegration = true;
       enableZshIntegration = true;
 
+      brews = [
+        "terminal-notifier"
+      ];
+
       casks = [
         "space-rabbit"
       ];

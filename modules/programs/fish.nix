@@ -27,7 +27,10 @@ delib.module {
 
             autopair
             bass
-            fish-bd
+            done
+            aws
+            fish-you-should-use
+            forgit
           ];
 
       interactiveShellInit = ''
