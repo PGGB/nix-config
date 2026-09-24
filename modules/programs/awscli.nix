@@ -1,4 +1,9 @@
-{ delib, host, ... }:
+{
+  delib,
+  pkgs,
+  host,
+  ...
+}:
 delib.module {
   name = "programs.awscli";
 
@@ -6,5 +11,12 @@ delib.module {
 
   home.ifEnabled = {
     programs.awscli.enable = true;
+
+    programs.fish.plugins = [
+      {
+        name = "aws";
+        src = pkgs.fishPlugins.aws;
+      }
+    ];
   };
 }
