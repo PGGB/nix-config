@@ -1,4 +1,10 @@
-{ delib, inputs, ... }:
+{
+  delib,
+  lib,
+  inputs,
+  host,
+  ...
+}:
 delib.module {
   name = "darwin";
 
@@ -53,8 +59,11 @@ delib.module {
       trackpad.Clicking = true;
 
       universalaccess = {
-        mouseDriverCursorSize = 2.0;
         reduceMotion = true;
+      }
+      # Unable to set this on work machines
+      // lib.optionalAttrs (!host.workFeatured) {
+        mouseDriverCursorSize = 2.0;
       };
 
       WindowManager.GloballyEnabled = true; # Stage Manager
