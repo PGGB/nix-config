@@ -12,6 +12,7 @@ delib.module {
     programs.dms-shell = {
       enable = true;
       package = pkgs-unstable.dms-shell;
+      quickshell.package = pkgs-unstable.quickshell;
       systemd = {
         enable = true;
         restartIfChanged = true;
