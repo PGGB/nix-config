@@ -6,7 +6,7 @@
 delib.module {
   name = "programs.kitty";
 
-  options = delib.singleEnableOption host.guiFeatured;
+  options = delib.singleEnableOption false;
 
   home.ifEnabled = {
     programs.kitty = {

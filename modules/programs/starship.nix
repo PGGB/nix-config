@@ -8,7 +8,7 @@
 delib.module {
   name = "programs.starship";
 
-  options = delib.singleEnableOption host.cliFeatured;
+  options = delib.singleEnableOption false;
 
   home.ifEnabled = {
     programs.starship = {

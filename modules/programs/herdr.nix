@@ -7,7 +7,7 @@
 delib.module {
   name = "programs.herdr";
 
-  options = delib.singleEnableOption host.cliFeatured;
+  options = delib.singleEnableOption false;
 
   home.ifEnabled = {
     home.packages = [ pkgs-unstable.herdr ];

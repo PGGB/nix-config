@@ -7,7 +7,7 @@
 delib.module {
   name = "programs.nushell";
 
-  options = delib.singleEnableOption host.cliFeatured;
+  options = delib.singleEnableOption false;
 
   home.ifEnabled =
     { myconfig, ... }:
