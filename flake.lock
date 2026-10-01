@@ -348,11 +348,11 @@
         "nixpkgs": "nixpkgs_8"
       },
       "locked": {
-        "lastModified": 1790738606,
-        "narHash": "sha256-mTMJepu6hxBFXQbAWrBWc5tmUA6Plz6h/j/lkJTvsjQ=",
+        "lastModified": 1790825374,
+        "narHash": "sha256-0AxuyM7zZqb9yBJizOljlgDGy8k+hdyg3xYQFZkXiT8=",
         "owner": "bandithedoge",
         "repo": "nixpkgs-firefox-darwin",
-        "rev": "de4bcccd7036159288f56acc6bcd15e831fde808",
+        "rev": "45f143d8aa9efc4b0873d5f9c81328d057129d2f",
         "type": "github"
       },
       "original": {

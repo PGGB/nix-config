@@ -22,6 +22,7 @@ delib.module {
       settings = {
         "identity.fxaccounts.enabled" = true;
         "browser.startup.page" = 3;
+        "app.update.auto" = false;
       };
       policies = {
         SearchEngines = {
