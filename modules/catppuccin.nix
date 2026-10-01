@@ -1,4 +1,9 @@
-{ delib, inputs, ... }:
+{
+  delib,
+  pkgs,
+  inputs,
+  ...
+}:
 let
   flavor = "macchiato";
 in
@@ -15,6 +20,12 @@ delib.module {
       enable = true;
       inherit flavor;
       cache.enable = true;
+
+      sources = inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.overrideScope (
+        _: _: {
+          whiskers = pkgs.catppuccin-whiskers;
+        }
+      );
     };
   };
 
@@ -22,6 +33,13 @@ delib.module {
     catppuccin = {
       enable = true;
       inherit flavor;
+      cache.enable = true;
+
+      sources = inputs.catppuccin.packages.${pkgs.stdenv.hostPlatform.system}.overrideScope (
+        _: _: {
+          whiskers = pkgs.catppuccin-whiskers;
+        }
+      );
     };
   };
 }
