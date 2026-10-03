@@ -26,7 +26,6 @@ delib.module {
             # tide
 
             autopair
-            done
             fish-you-should-use
             forgit
 

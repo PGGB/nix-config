@@ -19,6 +19,9 @@ delib.module {
       settings = {
         command = lib.getExe pkgs.fish;
         adjust-cursor-thickness = "200%";
+        notify-on-command-finish = "unfocused";
+        notify-on-command-finish-action = "bell,notify";
+        bell-features = "audio";
       };
     };
   };
