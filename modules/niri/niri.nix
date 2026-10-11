@@ -1,6 +1,7 @@
 {
   delib,
   pkgs,
+  pkgs-unstable,
   inputs,
   homeconfig,
   moduleSystem,
@@ -18,7 +19,7 @@ delib.module {
   nixos.ifEnabled = {
     programs.niri.enable = true;
     nixpkgs.overlays = [ inputs.niri.overlays.niri ];
-    programs.niri.package = pkgs.niri-unstable;
+    programs.niri.package = pkgs-unstable.niri;
     environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
     environment.systemPackages = with pkgs; [
