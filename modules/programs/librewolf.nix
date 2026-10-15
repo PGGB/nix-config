@@ -28,6 +28,8 @@ delib.module {
         SearchEngines = {
           Default = "DuckDuckGo";
         };
+
+        DisableAppUpdate = true;
       };
     };
   };
