@@ -52,7 +52,6 @@ delib.host {
     };
     hardware.graphics.enable32Bit = true;
     hardware.enableRedistributableFirmware = true;
-    hardware.wooting.enable = true;
     hardware.keyboard.qmk.enable = true;
 
     users.users.${homeManagerUser} = {

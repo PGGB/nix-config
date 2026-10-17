@@ -14,7 +14,7 @@ delib.module {
     home.packages = with pkgs; [
       prismlauncher
       openjdk
-      mcpelauncher-ui-qt
+      # mcpelauncher-ui-qt
       ryubing
       cemu
       olympus
