@@ -25,6 +25,8 @@ delib.module {
       background-opacity-cells = true
       window-padding-x = 8
       window-padding-y = 6
+      notify-on-command-finish = unfocused
+      notify-on-command-finish-action = bell,notify
     '';
   };
 }
