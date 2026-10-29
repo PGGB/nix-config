@@ -18,8 +18,8 @@ delib.host {
 
   myconfig = {
     niri.enable = true;
-    dms.enable = true;
-    dms.greeter.enable = true;
+    dux.enable = true;
+    dux.greeter.enable = true;
 
     programs._1password.enable = true;
     programs.rclone.enable = true;

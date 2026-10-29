@@ -14,7 +14,7 @@ delib.host {
 
   myconfig = {
     niri.enable = true;
-    dms.enable = true;
+    dux.enable = true;
     services.greetd.enable = true;
 
     programs._1password.enable = true;

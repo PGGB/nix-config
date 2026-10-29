@@ -5,7 +5,7 @@ delib.module {
   home.ifEnabled =
     { myconfig, ... }:
     {
-      programs.niri.settings = lib.mkIf myconfig.dms.enable {
+      programs.niri.settings = lib.mkIf myconfig.dux.enable {
         layer-rules = [
           {
             matches = [ { namespace = "dms:blurwallpaper"; } ];
