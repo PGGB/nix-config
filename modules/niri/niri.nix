@@ -49,6 +49,7 @@ delib.module {
       programs.niri.settings = {
         input.keyboard.numlock = true;
         input.mouse.accel-profile = "flat";
+        input.power-key-handling.enable = false;
         cursor.size = 48;
         layout = {
           focus-ring.width = 2;

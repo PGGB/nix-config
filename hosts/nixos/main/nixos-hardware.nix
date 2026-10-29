@@ -25,6 +25,10 @@ delib.host {
     ];
     boot.kernelModules = [ "kvm-amd" ];
     boot.extraModulePackages = [ ];
+    # tiny_power_button grabs the ACPI power button and sends SIGRTMIN+4 to
+    # PID 1 directly, bypassing logind, inhibitors and the desktop entirely.
+    # Blacklisting it lets the regular `button` driver handle the key.
+    boot.blacklistedKernelModules = [ "tiny_power_button" ];
 
     fileSystems."/" = {
       device = "/dev/disk/by-uuid/543e3a07-e1dd-49b7-99d0-13aa767592a1";

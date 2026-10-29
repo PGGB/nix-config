@@ -41,5 +41,7 @@ delib.module {
     ];
 
     services.gnome.gnome-keyring.enable = true;
+
+    services.logind.settings.Login.HandlePowerKey = "ignore";
   };
 }
