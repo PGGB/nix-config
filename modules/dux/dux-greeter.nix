@@ -3,12 +3,13 @@
   inputs,
   pkgs-unstable,
   homeManagerUser,
+  config,
   ...
 }:
 delib.module {
   name = "dux.greeter";
 
-  options = delib.singleEnableOption false;
+  options = delib.singleEnableOption config.myconfig.dux.enable;
 
   nixos.always = {
     disabledModules = [ "services/display-managers/dms-greeter.nix" ];
