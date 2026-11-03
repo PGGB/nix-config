@@ -1,7 +1,6 @@
 {
   delib,
   host,
-  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -12,8 +11,6 @@ delib.module {
   home.ifEnabled = {
     programs.direnv = {
       enable = true;
-      package = pkgs-unstable.direnv;
-
       nix-direnv.enable = true;
 
       stdlib = ''

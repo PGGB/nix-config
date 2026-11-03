@@ -1,6 +1,5 @@
 {
   delib,
-  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -11,7 +10,6 @@ delib.module {
   home.ifEnabled = {
     programs.zellij = {
       enable = true;
-      package = pkgs-unstable.zellij;
       settings = {
         default_shell = "zsh";
         simplified_ui = true;

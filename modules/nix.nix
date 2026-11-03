@@ -9,17 +9,25 @@
 }:
 let
   flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
-  shared = {
-    settings = {
-      experimental-features = "nix-command flakes";
-      flake-registry = "";
-      nix-path = config.nix.nixPath;
-      warn-dirty = false;
 
+  nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+
+  settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    flake-registry = "";
+    nix-path = config.nix.nixPath;
+    warn-dirty = false;
+  };
+
+  shared = {
+    settings = settings // {
       trusted-users = [ homeManagerUser ];
     };
     channel.enable = false;
-    nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+    inherit nixPath;
     package = pkgs.lixPackageSets.stable.lix;
   };
 
@@ -45,5 +53,12 @@ delib.module {
         registry = lib.mapAttrs (_: flake: { inherit flake; }) registryInputs;
       }
       // shared;
+  };
+
+  home.always = {
+    nix = {
+      inherit settings nixPath;
+      package = lib.mkDefault shared.package;
+    };
   };
 }

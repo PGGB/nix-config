@@ -1,7 +1,6 @@
 {
   delib,
-  pkgs-unstable,
-  host,
+  pkgs,
   ...
 }:
 delib.module {
@@ -10,7 +9,7 @@ delib.module {
   options = delib.singleEnableOption false;
 
   home.ifEnabled = {
-    home.packages = [ pkgs-unstable.herdr ];
+    home.packages = [ pkgs.herdr ];
     xdg.configFile."herdr/config.toml".text = ''
       onboarding = false
 

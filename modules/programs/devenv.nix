@@ -1,7 +1,7 @@
 {
   delib,
+  pkgs,
   host,
-  pkgs-unstable,
   ...
 }:
 delib.module {
@@ -10,13 +10,13 @@ delib.module {
   options = delib.singleEnableOption host.cliFeatured;
 
   home.ifEnabled = {
-    home.packages = with pkgs-unstable; [
+    home.packages = with pkgs; [
       devenv
     ];
 
     home.file.".cache/devenv/hook.nu".text = builtins.readFile (
-      pkgs-unstable.runCommandLocal "devenvhook" {
-        nativeBuildInputs = [ pkgs-unstable.devenv ];
+      pkgs.runCommandLocal "devenvhook" {
+        nativeBuildInputs = [ pkgs.devenv ];
       } "devenv hook nu > $out"
     );
 

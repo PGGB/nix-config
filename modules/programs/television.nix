@@ -1,8 +1,6 @@
 {
   delib,
   homeconfig,
-  pkgs-unstable,
-  host,
   ...
 }:
 delib.module {
@@ -13,7 +11,6 @@ delib.module {
   home.ifEnabled = {
     programs.television = {
       enable = true;
-      package = pkgs-unstable.television;
     };
 
     programs.nushell = {

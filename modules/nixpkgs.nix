@@ -22,11 +22,6 @@ in
 delib.module {
   name = "nixpkgs";
 
-  myconfig.always.args.shared.pkgs-unstable = import inputs.nixpkgs-unstable {
-    system = pkgs.stdenv.hostPlatform.system;
-    inherit (pkgs) config;
-  };
-
   nixos.always = { inherit nixpkgs; };
   darwin.always = { inherit nixpkgs; };
 }

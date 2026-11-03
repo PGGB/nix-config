@@ -31,6 +31,7 @@ delib.module {
 
         DisableAppUpdate = true;
       };
+      darwinDefaultsId = "net.librewolf.librewolf.plist";
     };
   };
 }

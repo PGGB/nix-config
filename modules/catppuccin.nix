@@ -18,6 +18,7 @@ delib.module {
   nixos.ifEnabled = {
     catppuccin = {
       enable = true;
+      autoEnable = true;
       inherit flavor;
       cache.enable = true;
 

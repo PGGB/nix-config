@@ -35,7 +35,7 @@ delib.module {
       home = {
         inherit username;
         homeDirectory =
-          if pkgs.stdenv.isDarwin then lib.mkForce "/Users/${username}" else "/home/${username}";
+          if pkgs.stdenv.hostPlatform.isDarwin then lib.mkForce "/Users/${username}" else "/home/${username}";
         stateVersion = "25.11";
 
         sessionPath = [ "$HOME/.local/bin" ];

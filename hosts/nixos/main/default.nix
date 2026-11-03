@@ -1,8 +1,6 @@
 {
   delib,
-  inputs,
   pkgs,
-  pkgs-unstable,
   homeManagerUser,
   ...
 }:
@@ -40,10 +38,6 @@ delib.host {
   };
 
   nixos = {
-    imports = [
-      inputs.solaar.nixosModules.default
-    ];
-
     hardware.i2c.enable = true;
     hardware.bluetooth = {
       enable = true;
@@ -83,7 +77,11 @@ delib.host {
 
     services.resolved.enable = true;
     services.upower.enable = true;
-    services.solaar.enable = true;
+
+    programs.solaar = {
+      enable = true;
+      userService.enable = true;
+    };
 
     networking.hostName = "nixos";
     networking.firewall.enable = true;
@@ -106,7 +104,7 @@ delib.host {
 
   home = {
     home.packages = with pkgs; [
-      pkgs-unstable.cider-2
+      cider-2
       alacritty
       qbittorrent
       prusa-slicer
