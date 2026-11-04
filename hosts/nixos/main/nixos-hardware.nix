@@ -73,7 +73,6 @@ delib.host {
       "zswap.shrinker_enabled=1" # whether to shrink the pool proactively on high memory pressure
     ];
     boot.initrd.kernelModules = [ "lz4" ];
-    boot.initrd.systemd.enable = true;
 
     hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   };

@@ -25,7 +25,5 @@ delib.module {
 
     xdg.configFile."Ryujinx".source =
       homeconfig.lib.file.mkOutOfStoreSymlink "/mnt/crucial/Switch/Ryujinx";
-
-    programs.lutris.enable = true;
   };
 }
