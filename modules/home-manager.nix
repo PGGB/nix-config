@@ -17,6 +17,8 @@ delib.module {
     home-manager = {
       useUserPackages = true;
       useGlobalPkgs = true;
+      backupFileExtension = "hm-backup";
+      overwriteBackup = true;
     };
   };
 
@@ -24,6 +26,8 @@ delib.module {
     home-manager = {
       useUserPackages = true;
       useGlobalPkgs = true;
+      backupFileExtension = "hm-backup";
+      overwriteBackup = true;
     };
   };
 
