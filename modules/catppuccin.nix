@@ -33,6 +33,7 @@ delib.module {
   home.ifEnabled = {
     catppuccin = {
       enable = true;
+      autoEnable = true;
       inherit flavor;
       cache.enable = true;
 
