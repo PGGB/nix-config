@@ -6,7 +6,7 @@
 delib.module {
   name = "niri.dux";
 
-  options = delib.singleEnableOption config.myconfig.dux.enable;
+  options = delib.singleEnableOption (config.myconfig.niri.enable && config.myconfig.dux.enable);
 
   home.ifEnabled = {
     programs.niri.settings = {
