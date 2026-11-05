@@ -25,6 +25,7 @@ delib.module {
 
         brightness.enable_ddcutil = true;
         location.auto_locate = true;
+        osd.background_opacity = 0.7;
         shell.greeter_sync.auto_sync = true;
       };
     };
