@@ -9,7 +9,7 @@
 delib.module {
   name = "programs.librewolf";
 
-  options = delib.singleEnableOption host.guiFeatured;
+  options = delib.singleEnableOption (host.guiFeatured && !host.workFeatured);
 
   darwin.ifEnabled = {
     nixpkgs.overlays = [ inputs.nixpkgs-firefox-darwin.overlay ];
