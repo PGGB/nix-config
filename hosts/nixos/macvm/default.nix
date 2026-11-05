@@ -59,6 +59,13 @@ delib.host {
     services.polkit-gnome.enable = true;
     systemd.user.startServices = "sd-switch";
 
-    programs.niri.settings.outputs."Virtual-1".scale = 2;
+    wayland.windowManager.niri.settings._children = [
+      {
+        output = {
+          _args = [ "Virtual-1" ];
+          scale = 2.0;
+        };
+      }
+    ];
   };
 }

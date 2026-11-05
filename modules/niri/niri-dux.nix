@@ -9,21 +9,31 @@ delib.module {
   options = delib.singleEnableOption (config.myconfig.niri.enable && config.myconfig.dux.enable);
 
   home.ifEnabled = {
-    programs.niri.settings = {
-      layer-rules = [
+    wayland.windowManager.niri.settings = {
+      _children = [
         {
-          matches = [ { namespace = "dms:blurwallpaper"; } ];
-          place-within-backdrop = true;
+          layer-rule._children = [
+            {
+              match._props = {
+                namespace = "dms:blurwallpaper";
+              };
+            }
+            { place-within-backdrop = true; }
+          ];
         }
-      ];
-      window-rules = [
         {
-          matches = [ { app-id = "org.quickshell$"; } ];
-          open-floating = true;
+          window-rule._children = [
+            {
+              match._props = {
+                app-id = "org.quickshell$";
+              };
+            }
+            { open-floating = true; }
+          ];
         }
       ];
       binds = {
-        "Mod+Alt+L".action.spawn = [
+        "Mod+Alt+L".spawn = [
           "dms"
           "ipc"
           "call"
@@ -31,8 +41,8 @@ delib.module {
           "lock"
         ];
         "XF86AudioRaiseVolume" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -42,8 +52,8 @@ delib.module {
           ];
         };
         "XF86AudioLowerVolume" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -53,8 +63,8 @@ delib.module {
           ];
         };
         "XF86AudioMute" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -63,8 +73,8 @@ delib.module {
           ];
         };
         "XF86AudioMicMute" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -73,8 +83,8 @@ delib.module {
           ];
         };
         "XF86AudioPlay" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -83,8 +93,8 @@ delib.module {
           ];
         };
         "XF86AudioStop" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -93,8 +103,8 @@ delib.module {
           ];
         };
         "XF86AudioPrev" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -103,8 +113,8 @@ delib.module {
           ];
         };
         "XF86AudioNext" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -113,8 +123,8 @@ delib.module {
           ];
         };
         "XF86MonBrightnessUp" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"
@@ -124,8 +134,8 @@ delib.module {
           ];
         };
         "XF86MonBrightnessDown" = {
-          allow-when-locked = true;
-          action.spawn = [
+          _props.allow-when-locked = true;
+          spawn = [
             "dms"
             "ipc"
             "call"

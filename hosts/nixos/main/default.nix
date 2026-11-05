@@ -16,7 +16,7 @@ delib.host {
 
   myconfig = {
     niri.enable = true;
-    dux.enable = true;
+    noctalia.enable = true;
 
     programs._1password.enable = true;
     programs.rclone.enable = true;
@@ -135,13 +135,15 @@ delib.host {
 
     systemd.user.startServices = "sd-switch";
 
-    programs.niri.settings = {
-      outputs."DP-2" = {
-        mode.width = 3840;
-        mode.height = 1600;
-        scale = 1.25;
-        variable-refresh-rate = "on-demand";
-      };
-    };
+    wayland.windowManager.niri.settings._children = [
+      {
+        output = {
+          _args = [ "DP-2" ];
+          mode = "3840x1600";
+          scale = 1.25;
+          variable-refresh-rate._props.on-demand = true;
+        };
+      }
+    ];
   };
 }
