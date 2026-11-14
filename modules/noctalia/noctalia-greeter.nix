@@ -15,6 +15,10 @@ delib.module {
       enable = true;
       passwordlessSyncUsers = [ homeManagerUser ];
 
+      settings = {
+        cursor.size = 48;
+      };
+
       cursorTheme = {
         package = pkgs.rose-pine-cursor;
         name = "BreezeX-RosePine-Linux";
