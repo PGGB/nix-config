@@ -56,5 +56,9 @@ delib.host {
     home.packages = with pkgs; [
       wsl-open
     ];
+
+    nix.package = pkgs.nix;
+
+    manual.manpages.enable = false;
   };
 }
