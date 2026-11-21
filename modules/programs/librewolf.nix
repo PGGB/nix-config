@@ -18,7 +18,11 @@ delib.module {
   home.ifEnabled = {
     programs.librewolf = {
       enable = true;
-      package = lib.makeOverridable (_: pkgs.librewolf) { };
+      package =
+        if pkgs.stdenv.hostPlatform.isLinux then
+          pkgs.librewolf-bin
+        else
+          lib.makeOverridable (_: pkgs.librewolf) { };
       settings = {
         "identity.fxaccounts.enabled" = true;
         "browser.startup.page" = 3;
@@ -26,7 +30,18 @@ delib.module {
       };
       policies = {
         SearchEngines = {
-          Default = "DuckDuckGo";
+          Default = "Google";
+          Add = [
+            {
+              Name = "Google";
+              URLTemplate = "https://www.google.com/search?q={searchTerms}";
+              Method = "GET";
+              IconURL = "https://www.google.com/favicon.ico";
+              Alias = "g";
+              Description = "Google Search";
+              SuggestURLTemplate = "https://www.google.com/complete/search?client=firefox&q={searchTerms}";
+            }
+          ];
         };
 
         DisableAppUpdate = true;
