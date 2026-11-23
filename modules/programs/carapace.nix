@@ -8,5 +8,8 @@ delib.module {
     programs.carapace = {
       enable = true;
     };
+
+    # Let the native completion handle ansible commands instead of carapace's bridge.
+    home.sessionVariables.CARAPACE_EXCLUDES = "ansible,ansible-playbook,ansible-vault,ansible-galaxy,ansible-doc,ansible-inventory,ansible-config,ansible-console";
   };
 }
