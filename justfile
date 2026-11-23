@@ -55,3 +55,8 @@ vm-bootstrap vm_ip:
 
 vm-connect vm_ip:
   ssh {{ SSH_OPTIONS }} root@{{ vm_ip }}
+
+unlock-secrets:
+  op document get "nix-config git-crypt key" --output /tmp/nix-config-git-crypt.key
+  nix shell nixpkgs#git-crypt -c git-crypt unlock /tmp/nix-config-git-crypt.key
+  rm -f /tmp/nix-config-git-crypt.key

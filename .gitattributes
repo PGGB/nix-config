@@ -1,0 +1,2 @@
+# Encrypt mail secrets so addresses are not crawlable in the public repo.
+secrets/mail-secrets.json filter=git-crypt diff=git-crypt
