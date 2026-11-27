@@ -57,6 +57,13 @@ vm-connect vm_ip:
   ssh {{ SSH_OPTIONS }} root@{{ vm_ip }}
 
 unlock-secrets:
-  op document get "nix-config git-crypt key" --output /tmp/nix-config-git-crypt.key
-  nix shell nixpkgs#git-crypt -c git-crypt unlock /tmp/nix-config-git-crypt.key
-  rm -f /tmp/nix-config-git-crypt.key
+  #!/usr/bin/env bash
+  set -euo pipefail
+  if ! command -v git-crypt >/dev/null 2>&1; then
+    echo "git-crypt is not in PATH; install it before unlocking secrets" >&2
+    exit 1
+  fi
+  key_file=/tmp/nix-config-git-crypt.key
+  trap 'rm -f "$key_file"' EXIT
+  op document get "nix-config git-crypt key" --output "$key_file"
+  git-crypt unlock "$key_file"
