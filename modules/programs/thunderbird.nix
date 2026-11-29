@@ -23,7 +23,7 @@ in
 delib.module {
   name = "programs.thunderbird";
 
-  options = delib.singleEnableOption (moduleSystem == "nixosConfiguration" && !host.workFeatured);
+  options = delib.singleEnableOption (moduleSystem == "nixos" && !host.workFeatured);
 
   home.ifEnabled = {
     programs.thunderbird = {
