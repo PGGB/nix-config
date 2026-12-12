@@ -59,8 +59,6 @@ delib.host {
       via
     ];
 
-    virtualisation.waydroid.enable = true;
-
     security.rtkit.enable = true;
     services.pipewire = {
       enable = true;
