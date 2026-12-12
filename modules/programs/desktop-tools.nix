@@ -19,12 +19,13 @@ delib.module {
       file-roller
       gnome-calculator
       loupe
-      nautilus
+      # nautilus
       papers
       resources
       showtime
       simple-scan
       gnome-disk-utility
+      luciole
     ];
 
     services.gvfs.enable = true;
@@ -35,9 +36,9 @@ delib.module {
     };
 
     xdg.mime = {
-      defaultApplications = {
-        "inode/directory" = "org.gnome.Nautilus.desktop";
-      };
+      # defaultApplications = {
+      #   "inode/directory" = "org.gnome.Nautilus.desktop";
+      # };
       removedAssociations = {
         "inode/directory" = "io.bassi.Amberol.desktop";
       };
