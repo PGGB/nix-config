@@ -1,4 +1,4 @@
-{ delib, pkgs }:
+{ delib, pkgs, ... }:
 let
   tomlFormat = pkgs.formats.toml { };
 in
