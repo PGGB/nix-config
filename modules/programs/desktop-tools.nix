@@ -19,7 +19,6 @@ delib.module {
       file-roller
       gnome-calculator
       loupe
-      # nautilus
       papers
       resources
       showtime
@@ -36,9 +35,6 @@ delib.module {
     };
 
     xdg.mime = {
-      # defaultApplications = {
-      #   "inode/directory" = "org.gnome.Nautilus.desktop";
-      # };
       removedAssociations = {
         "inode/directory" = "io.bassi.Amberol.desktop";
       };

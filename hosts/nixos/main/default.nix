@@ -15,8 +15,20 @@ delib.host {
   ];
 
   myconfig = {
-    niri.enable = true;
     noctalia.enable = true;
+
+    umbriel = {
+      enable = true;
+      settings = {
+        output."DP-2" = {
+          mode = "3840x1600@144";
+          scale = 1.25;
+          vrr = "fullscreen";
+          tearing = true;
+          direct_scanout = false;
+        };
+      };
+    };
 
     programs._1password.enable = true;
     programs.rclone.enable = true;

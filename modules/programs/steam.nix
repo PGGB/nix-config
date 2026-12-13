@@ -17,7 +17,8 @@ delib.module {
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
       extraPackages = [ pkgs.libsecret ];
-      extest.enable = true;
+      # we don't need it with Umbriel
+      # extest.enable = true;
     };
 
     programs.gamescope = {
