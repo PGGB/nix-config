@@ -47,7 +47,7 @@ delib.module {
           COLORTERM = "truecolor";
         };
 
-        pointerCursor = {
+        pointerCursor = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
           enable = true;
           package = pkgs.rose-pine-cursor;
           name = "BreezeX-RosePine-Linux";
@@ -59,7 +59,7 @@ delib.module {
 
       programs.home-manager.enable = true;
 
-      xdg = {
+      xdg = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         mimeApps = {
           enable = true;
           defaultApplicationPackages = with pkgs; [
