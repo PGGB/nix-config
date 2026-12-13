@@ -36,28 +36,8 @@ delib.host {
     home.packages = with pkgs; [
       alacritty
     ];
-    home.pointerCursor = {
-      enable = true;
-      package = pkgs.rose-pine-cursor;
-      name = "BreezeX-RosePine-Linux";
-      size = 48;
-      gtk.enable = true;
-      x11.enable = true;
-    };
-
-    xdg = {
-      mimeApps = {
-        enable = true;
-        defaultApplicationPackages = with pkgs; [
-          librewolf
-          file-roller
-        ];
-      };
-      configFile."nixpkgs/config.nix".text = "{ allowUnfree = true; }";
-    };
 
     services.polkit-gnome.enable = true;
-    systemd.user.startServices = "sd-switch";
 
     wayland.windowManager.niri.settings._children = [
       {

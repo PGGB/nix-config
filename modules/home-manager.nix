@@ -46,8 +46,32 @@ delib.module {
         sessionVariables = {
           COLORTERM = "truecolor";
         };
+
+        pointerCursor = {
+          enable = true;
+          package = pkgs.rose-pine-cursor;
+          name = "BreezeX-RosePine-Linux";
+          size = 48;
+          gtk.enable = true;
+          x11.enable = true;
+        };
       };
 
       programs.home-manager.enable = true;
+
+      xdg = {
+        mimeApps = {
+          enable = true;
+          defaultApplicationPackages = with pkgs; [
+            librewolf
+            luciole
+          ];
+        };
+        configFile = {
+          "nixpkgs/config.nix".text = "{ allowUnfree = true; }";
+        };
+      };
+
+      systemd.user.startServices = "sd-switch";
     };
 }
