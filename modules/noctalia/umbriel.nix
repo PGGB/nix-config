@@ -153,7 +153,7 @@ delib.module {
           "Mod+Ctrl+Comma" = "window-consume-from-left";
           "Mod+Ctrl+Period" = "window-consume-from-right";
           # Needs layout.mode = "dwindle".
-          # "Mod+Alt+T" = "layout-toggle-split";
+          "Mod+Alt+T" = "layout-toggle-split";
           "Mod+W" = {
             action = "column-toggle-tabbed";
             repeat = false;
@@ -169,24 +169,8 @@ delib.module {
             action = "overview-toggle";
             repeat = false;
           };
-          # Optional live window overview, independent of the workspace overview.
-          # "Mod+Shift+O" = { action = "overview-toggle spread"; repeat = false; };
 
           # Workspaces
-          # Default binds use positional `--index` slots on the current output (for dynamic workspaces).
-          # For global named workspaces, drop `--index`:
-          # "Mod+1" = "workspace-switch 1"; # jump to named workspace "1" on whichever output holds it
-          # "Mod+1" = "workspace-switch 1 --create"; # or create "1" on demand if not declared
-          # "Mod+Ctrl+1" = "workspace-switch 1 --pull"; # move "1" onto this output, wherever it is
-          # Move the whole workspace, retaining its name, layout, and windows.
-          # "Mod+Ctrl+Page_Down" = "workspace-move-to-output-next";
-          # "Mod+Ctrl+Page_Up" = "workspace-move-to-output-previous";
-          # "Mod+Ctrl+W" = "workspace-move-to-output current WEB";
-          # Return a moved workspace (or all moved workspaces) to its home output.
-          # "Mod+Ctrl+H" = "workspace-return-home";
-          # "Mod+Ctrl+Shift+H" = "workspace-return-home --all";
-          # Swap the active workspace's windows with position 3, keeping their layout. Names stay in place.
-          # "Mod+Ctrl+3" = "workspace-swap --index 3";
           "Mod+1" = "workspace-switch --index 1";
           "Mod+2" = "workspace-switch --index 2";
           "Mod+3" = "workspace-switch --index 3";
@@ -219,60 +203,6 @@ delib.module {
             repeat = false;
           };
           "Mod+Tab" = "scratchpad-focus-next";
-        };
-
-        # ======================================================================
-        # Layout
-        # New scrolling-layout windows start at half the output width. Without this
-        # setting, each application chooses its starting width. Stacked columns retain
-        # their most recently focused row when focus leaves and later returns.
-        # https://docs.noctalia.dev/umbriel/layout/
-        layout = {
-          # mode = "scrolling"; # "scrolling", "dwindle", "master", or "stacking".
-          extent_presets = [
-            0.333
-            0.5
-            0.667
-          ];
-
-          # What a tiled or stacking window's own maximize button does: "column" uses
-          # normal layout maximize; "edges" fills the usable area without struts, gaps,
-          # or borders. The window-toggle-maximize action is unaffected.
-          # client_maximize = "column";
-
-          stacking = {
-            # drop_zones = false; # Disable edge and corner drop zones when dragging in the stacking layout.
-            # What each drop zone does with a window dropped on it: "region" puts it in the
-            # zone's half or quarter, "maximize" maximizes it instead, and "none" leaves
-            # the zone empty. The keys are the region names window-set-region uses.
-            # drop_zone_actions.top = "maximize";
-          };
-
-          scrolling = {
-            default_extent_fraction = 0.5;
-            # Center the window picked in the overview, as column-center would.
-            # center_on_overview_select = true;
-          };
-
-          # A tab group shows one window at a time below a bar of titles, and stacks and
-          # resizes like any row of its column. Mod+W tabs the focused window with the
-          # windows stacked beside it; Mod+Shift+J/K move a tab out of its group or a
-          # window into one. Click, scroll, or drag a title to switch, reorder, or pull it out.
-          # tabs = {
-          #   default_display = "normal";
-          #   new_tab_position = "after_active";
-          #   middle_click_closes = true;
-          # };
-          # appearance.tab_bar = {
-          #   style = "titles"; # "indicator" draws thin slots without titles.
-          #   height = 24;
-          #   gap = -1; # Space between bar and window; -1 follows layout.gap.
-          #   font = "sans 10";
-          #   visible = true; # false hides every bar; tabs keep working.
-          #   hide_when_single = false;
-          #   max_tabs = 6; # Show at most 6 slots; more tabs scroll.
-          #   overflow = "scroll"; # or "shrink" to fit every tab.
-          # };
         };
 
         # ======================================================================
@@ -313,16 +243,13 @@ delib.module {
           {
             match.title = "^(Picture-in-Picture|Picture in picture)$";
             default_floating = true;
+            default_pinned = true;
             default_maximize = false;
             default_position = {
               x = 20;
               y = 20;
               anchor = "bottom_right";
             };
-            # Uncomment both to keep focus on your current window when Picture-in-Picture
-            # opens or requests activation.
-            # default_focused = false;
-            # focus_on_activate = false;
           }
           {
             match.title = "^notificationtoasts_.+_desktop";
@@ -359,34 +286,6 @@ delib.module {
             match.app_id = "^1password$";
             block_capture = true;
           }
-          # Named scratchpads can launch an application when toggled while empty.
-          # scratchpad = [
-          #   {
-          #     name = "music";
-          #     spawn_when_empty = "spotify";
-          #     # Hide the scratchpad when its last window closes, so the next toggle relaunches.
-          #     hide_when_empty = true;
-          #     # Preserve each window's current size proportions when moving between monitors.
-          #     proportional_size = true;
-          #     # A shown scratchpad hides when you click or focus a window behind it.
-          #     modal = false;
-          #     # A shown scratchpad hides when you switch workspace.
-          #     sticky = true;
-          #     # Applications launched while the scratchpad is shown join it.
-          #     capture_launches = false;
-          #     # Tile the scratchpad's windows instead of floating them; takes layout keys.
-          #     layout.mode = "dwindle";
-          #   }
-          # ];
-          # {
-          #   match.app_id = "^spotify$";
-          #   default_scratchpad = "music";
-          # }
-          # Keep Firefox's fullscreen video inside its tile or floating window.
-          # {
-          #   match.app_id = "^firefox$";
-          #   windowed_fullscreen = true;
-          # }
           # Give scratchpad windows their own border colors.
           {
             match.is_scratchpad = true;
@@ -394,11 +293,11 @@ delib.module {
             border_color_unfocused = "#5C4A2AFF";
           }
           # Frame the window being screencast; viewers never see the frame.
-          # {
-          #   match.is_cast_target = true;
-          #   border_color_focused = "#40C057FF";
-          #   border_color_unfocused = "#40C057FF";
-          # }
+          {
+            match.is_cast_target = true;
+            border_color_focused = "#40C057FF";
+            border_color_unfocused = "#40C057FF";
+          }
         ];
 
         # ======================================================================
@@ -433,53 +332,11 @@ delib.module {
           }
         ];
 
-        # ======================================================================
-        # Overview
-        # Built-in overview and animation values are used. The top-left hot corner opens
-        # the overview after a short delay.
-        # Overview: https://docs.noctalia.dev/umbriel/workspaces-overview/
-        # Spread: https://docs.noctalia.dev/umbriel/spread-overview/
-        # Animation: https://docs.noctalia.dev/umbriel/animation/
-        # overview = {
-        #   titles = true; # Window title along the bottom of each card.
-        #   close_buttons = true; # Close button on each card.
-        # };
-        # Optional window overview preferences. all_outputs = true gathers windows on
-        # the invoking screen; false keeps each monitor's windows on their own screen.
-        # overview.spread = {
-        #   all_workspaces = true;
-        #   all_outputs = true;
-        #   workspace_strip = true; # Live workspace miniatures: click to switch, drop a card to move it.
-        # };
         hot_corners.top_left = {
           enabled = true;
           delay_ms = 150;
           action = "overview-open";
         };
-
-        # A minimizing floating window fades out while it shrinks toward the bottom
-        # center of its output; a restore plays the same timeline back.
-        # animation.windows_minimize = {
-        #   enabled = true;
-        #   curve = "spring:1,1200";
-        #   scale = 0.5; # 1.0 fades without shrinking.
-        # };
-
-        # Optional live workspace reveal (see docs/user/animation.md).
-        # Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
-        # animation.workspaces = {
-        #   style = "reveal"; # Default: "slide"
-        #   effect = "workspace_wipe";
-        #   duration_ms = 300;
-        #   curve = "easeout";
-        # };
-
-        # Shade over a window while a modal dialog is attached to it.
-        # animation.dialogs.dim = 0.3;
-
-        # Darken unfocused windows. For translucent unfocused windows, use a window rule
-        # with match.is_focused = false and opacity instead.
-        # animation.dim_unfocused.dim = 0.2;
       }
       // cfg.settings;
 
