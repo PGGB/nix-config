@@ -30,7 +30,12 @@ delib.module {
         input = {
           mouse.accel_profile = "flat";
           cursor.size = 48;
+          # skip prompt for X11 desktop input (Steam controller)
+          x11_input_allow = true;
         };
+
+        # Set the default window width in scrolling layout to half monitor
+        layout.scrolling.default_extent_fraction = 0.5;
 
         # ======================================================================
         # Keybinds
@@ -269,11 +274,18 @@ delib.module {
             default_floating = true;
           }
           {
-            match.app_id = "^steam_app_.*$";
+            match.app_id = "^steam$";
+            match.title = "[Bb]ig [Pp]icture";
+            default_output = "sunshine";
+            default_fullscreen = true;
+          }
+          {
+            match.app_id = "^steam_app_";
             vrr = "always";
             tearing = true;
             default_floating = true;
             confine_pointer = true;
+            default_output = "sunshine";
           }
           {
             match.content_type = "game";
