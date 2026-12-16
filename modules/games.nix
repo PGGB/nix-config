@@ -13,8 +13,6 @@ delib.module {
   home.ifEnabled = {
     home.packages = with pkgs; [
       prismlauncher
-      openjdk
-      # mcpelauncher-ui-qt
       ryubing
       cemu
       olympus
