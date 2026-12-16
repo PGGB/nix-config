@@ -73,11 +73,7 @@ follows = { nixpkgs = "nixpkgs" }
 
 [inputs.denix]
 url = "github:yunfachi/denix"
-follows = {
-  home-manager = "home-manager",
-  nix-darwin = "nix-darwin",
-  nixpkgs = "nixpkgs"
-}
+follows = { home-manager = "home-manager", nix-darwin = "nix-darwin", nixpkgs = "nixpkgs" }
 
 [inputs.nix-index-database]
 url = "github:nix-community/nix-index-database"
