@@ -9,7 +9,15 @@ boot *args:
   sudo {{ NIX-REBUILD }} boot --flake . {{ args }}
 
 update *args:
-  nix flake update --commit-lock-file {{ args }}
+  #!/usr/bin/env bash
+  set -euo pipefail
+  tack update {{ args }}
+  git add -A -- .tack
+  if git diff --cached --quiet -- .tack; then
+    echo "tack: no changes to commit"
+  else
+    git commit -m "tack: Update pins" -- .tack
+  fi
 
 hm *args:
   home-manager switch --flake . {{ args }}
