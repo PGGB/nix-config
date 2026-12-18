@@ -19,7 +19,7 @@ delib.module {
       clean = {
         enable = true;
         dates = "weekly";
-        extraArgs = "--keep 10 --keep-since 30d --optimise";
+        extraArgs = "--keep 10 --keep-since 30d --keep-one --optimise";
       };
     };
   };
