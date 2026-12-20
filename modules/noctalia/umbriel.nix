@@ -117,6 +117,7 @@ delib.module {
           "Mod+Shift+J" = "window-move-down";
           "Mod+Shift+K" = "window-move-up";
           "Mod+Shift+L" = "column-move-right";
+          "Mod+C" = "column-center";
 
           # Window state and layout
           "Mod+T" = {
@@ -271,7 +272,6 @@ delib.module {
             border_width = 0;
             corner_radius = 0;
             shadow = false;
-            default_floating = true;
           }
           {
             match.app_id = "^steam$";
@@ -283,16 +283,12 @@ delib.module {
             match.app_id = "^steam_app_";
             vrr = "always";
             tearing = true;
-            default_floating = true;
-            confine_pointer = true;
             default_output = "sunshine";
           }
           {
             match.content_type = "game";
             vrr = "always";
             tearing = true;
-            default_floating = true;
-            confine_pointer = true;
           }
           {
             match.app_id = "^1password$";
