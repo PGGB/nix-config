@@ -24,9 +24,10 @@ delib.module {
         else
           lib.makeOverridable (_: pkgs.librewolf) { };
       settings = {
-        "identity.fxaccounts.enabled" = true;
-        "browser.startup.page" = 3;
         "app.update.auto" = false;
+        "browser.startup.page" = 3; # restore previous session
+        "browser.tabs.insertAfterCurrent" = true;
+        "identity.fxaccounts.enabled" = true;
       };
       policies = {
         SearchEngines = {
