@@ -49,7 +49,7 @@ delib.module {
             action = "spawn monstar";
             repeat = false;
           };
-          "Mod" = "spawn vicinae toggle";
+          # "Mod" = "spawn noctalia msg panel-toggle launcher";
           "Mod+Q" = {
             action = "window-close";
             repeat = false;
@@ -171,7 +171,7 @@ delib.module {
           # Magnify the output under the pointer, following it.
           "Mod+Ctrl+WheelUp" = "zoom-in";
           "Mod+Ctrl+WheelDown" = "zoom-out";
-          "Mod+O" = {
+          "Mod" = {
             action = "overview-toggle";
             repeat = false;
           };
@@ -209,6 +209,14 @@ delib.module {
             repeat = false;
           };
           "Mod+Tab" = "scratchpad-focus-next";
+
+          # Window switcher
+          "Alt+Tab" = "spawn noctalia msg window-switcher hold";
+          "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse";
+
+          # Screenshots
+          "Mod+S" = "spawn noctalia msg screenshot-region";
+          "Mod+Shift+S" = "spawn noctalia msg screenshot-window";
         };
 
         # ======================================================================

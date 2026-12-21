@@ -23,7 +23,7 @@ delib.host {
         output."DP-2" = {
           mode = "3840x1600@144";
           scale = 1.25;
-          vrr = "fullscreen";
+          # vrr = "fullscreen";
           tearing = true;
           direct_scanout = false;
         };
