@@ -16,6 +16,8 @@ delib.module {
           name = "Daniel Nagel";
           email = "grizzlyschaf@gmail.com";
         };
+
+        ui.default-command = "log";
       };
     };
   };
