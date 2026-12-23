@@ -17,6 +17,7 @@ delib.module {
       dedicatedServer.openFirewall = true;
       localNetworkGameTransfers.openFirewall = true;
       extraPackages = [ pkgs.libsecret ];
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
       # we don't need it with Umbriel
       # extest.enable = true;
     };
@@ -29,6 +30,7 @@ delib.module {
     environment.systemPackages = with pkgs; [
       sgdboop
       mangohud
+      wl-clipboard-x11
     ];
   };
 }
