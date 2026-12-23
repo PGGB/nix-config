@@ -16,6 +16,7 @@ delib.module {
 
         bar.default = {
           background_opacity = 0.7;
+          font_weight = 400;
           scale = 1.25;
           widget_spacing = 10;
           dead_zone.actions = {
@@ -48,7 +49,9 @@ delib.module {
         brightness.enable_ddcutil = true;
         location.auto_locate = true;
         osd.background_opacity = 0.7;
+
         shell = {
+          font_family = "Ubuntu Sans";
           greeter_sync.auto_sync = true;
           umbriel_overview_close_on_launch_enabled = true;
           umbriel_overview_type_to_launch_enabled = true;

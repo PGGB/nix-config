@@ -8,6 +8,7 @@ let
   packages = with pkgs; [
     noto-fonts
     noto-fonts-cjk-sans
+    ubuntu-sans
     uiua386
   ];
 in
