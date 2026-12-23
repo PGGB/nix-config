@@ -18,9 +18,11 @@ delib.module {
 
   home.ifEnabled = {
     home.packages = with pkgs; [
-      just
       fd
+      gh
       jq
+      jujutsu
+      just
       ripgrep
     ];
 
