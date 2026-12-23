@@ -34,6 +34,10 @@ delib.module {
           x11_input_allow = true;
         };
 
+        animation = {
+          overview.curve = "spring:1,2000";
+        };
+
         # Set the default window width in scrolling layout to half monitor
         layout.scrolling.default_extent_fraction = 0.5;
 
@@ -197,6 +201,8 @@ delib.module {
           "Mod+Shift+9" = "window-move-to-workspace --index 9";
           "Mod+U" = "workspace-next";
           "Mod+I" = "workspace-previous";
+          "Mod+Shift+U" = "window-move-to-workspace-next";
+          "Mod+Shift+I" = "window-move-to-workspace-previous";
 
           # Scratchpad
           "Mod+Shift+Space" = {
