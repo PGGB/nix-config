@@ -19,15 +19,14 @@ delib.module {
   home.ifEnabled = {
     home.packages = with pkgs; [
       fd
-      gh
       jq
-      jujutsu
       just
       ripgrep
     ];
 
-    programs.lazygit.enable = true;
     programs.btop.enable = true;
     programs.eza.enable = true;
+    programs.gh.enable = true;
+    programs.lazygit.enable = true;
   };
 }
