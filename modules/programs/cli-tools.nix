@@ -27,6 +27,5 @@ delib.module {
     programs.btop.enable = true;
     programs.eza.enable = true;
     programs.gh.enable = true;
-    programs.lazygit.enable = true;
   };
 }
