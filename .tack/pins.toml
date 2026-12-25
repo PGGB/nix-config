@@ -93,3 +93,6 @@ url = "github:nix-community/NixOS-WSL/main"
 
 [inputs.nixpkgs-firefox-darwin]
 url = "github:bandithedoge/nixpkgs-firefox-darwin"
+
+[inputs.rex]
+url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"

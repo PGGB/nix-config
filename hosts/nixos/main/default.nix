@@ -30,6 +30,8 @@ delib.host {
       };
     };
 
+    rex.enable = true;
+
     programs._1password.enable = true;
     programs.rclone.enable = true;
 

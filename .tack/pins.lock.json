@@ -10,7 +10,8 @@
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nixpkgs-darwin": "github:nixos/nixpkgs/nixpkgs-unstable",
-    "nixpkgs-firefox-darwin": "github:bandithedoge/nixpkgs-firefox-darwin"
+    "nixpkgs-firefox-darwin": "github:bandithedoge/nixpkgs-firefox-darwin",
+    "rex": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
   },
   "catppuccin": {
     "type": "github",
@@ -110,5 +111,11 @@
     "narHash": "sha256-i8LROrCNIbNBuNphDufC3wPWxdAa3ud53KDhVv7q1kQ=",
     "lastModified": 1797735975,
     "public": true
+  },
+  "rex": {
+    "type": "tarball",
+    "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz",
+    "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+    "lastModified": 1796316660
   }
 }

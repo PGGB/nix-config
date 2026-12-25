@@ -16,6 +16,7 @@ delib.module {
           "audio"
           "input"
         ];
+        linger = true;
       };
     };
   };
