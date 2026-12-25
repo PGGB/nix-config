@@ -16,6 +16,7 @@ delib.module {
       passwordlessSyncUsers = [ homeManagerUser ];
 
       settings = {
+        appearance.hide_logo = true;
         cursor.size = 48;
       };
 
