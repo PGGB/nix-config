@@ -1,4 +1,4 @@
-{ delib, ... }:
+{ delib, lib, ... }:
 delib.module {
   name = "services.greetd";
 
@@ -9,7 +9,7 @@ delib.module {
       enable = true;
       settings = rec {
         initial_session = {
-          command = "niri-session";
+          command = lib.mkDefault "niri-session";
           user = "danieln";
         };
         default_session = initial_session;
