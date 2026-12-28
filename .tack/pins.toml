@@ -58,8 +58,7 @@ recomposable = true
 #                   asset that isn't a release download
 
 [inputs.nixpkgs]
-url = "github:nixos/nixpkgs/nixos-unstable"
-patches = ["https://github.com/NixOS/nixpkgs/pull/607650", "https://github.com/NixOS/nixpkgs/pull/607160", "https://github.com/NixOS/nixpkgs/pull/607502"]
+url = "github:nixos/nixpkgs/master"
 
 [inputs.nixpkgs-darwin]
 url = "github:nixos/nixpkgs/nixpkgs-unstable"

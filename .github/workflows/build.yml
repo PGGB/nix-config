@@ -1,0 +1,40 @@
+name: Build profiles
+
+on:
+  push:
+    branches:
+      - main
+      - ci-cachix
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  linux:
+    name: Linux (x86_64-linux)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: cachix/install-nix-action@v32.1.1
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            accept-flake-config = true
+
+      - uses: cachix/cachix-action@v18.0.0
+        with:
+          name: pggb-nix-config
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+          skipPush: ${{ github.event_name == 'pull_request' }}
+
+      - name: Build NixOS profiles
+        run: |
+          nix build -L --no-link \
+            .#nixosConfigurations.nixos.config.system.build.toplevel \
+            .#nixosConfigurations.work-wsl.config.system.build.toplevel \
+            .#nixosConfigurations.macvm.config.system.build.toplevel

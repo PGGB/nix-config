@@ -20,6 +20,12 @@ let
     flake-registry = "";
     nix-path = config.nix.nixPath;
     warn-dirty = false;
+    extra-substituters = [
+      "https://pggb-nix-config.cachix.org?priority=30"
+    ];
+    extra-trusted-public-keys = [
+      "pggb-nix-config.cachix.org-1:47++4npKawkI3Cjci3VnEHvqkxwBQ5Lk12O6380EzRg="
+    ];
   };
 
   shared = {
