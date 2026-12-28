@@ -10,7 +10,7 @@ delib.module {
       settings = rec {
         initial_session = {
           command = lib.mkDefault "niri-session";
-          user = "danieln";
+          user = lib.mkDefault "danieln";
         };
         default_session = initial_session;
       };
