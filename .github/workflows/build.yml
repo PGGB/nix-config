@@ -14,8 +14,18 @@ concurrency:
 
 jobs:
   linux:
-    name: Linux (x86_64-linux)
-    runs-on: ubuntu-latest
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: x86_64-linux
+            runner: ubuntu-latest
+            profiles: "nixos work-wsl"
+          - name: aarch64-linux
+            runner: ubuntu-24.04-arm
+            profiles: "macvm"
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7.0.1
@@ -43,7 +53,8 @@ jobs:
 
       - name: Build NixOS profiles
         run: |
-          nix build -L --no-link \
-            .#nixosConfigurations.nixos.config.system.build.toplevel \
-            .#nixosConfigurations.work-wsl.config.system.build.toplevel \
-            .#nixosConfigurations.macvm.config.system.build.toplevel
+          targets=()
+          for profile in ${{ matrix.profiles }}; do
+            targets+=(".#nixosConfigurations.$profile.config.system.build.toplevel")
+          done
+          nix build -L --no-link "${targets[@]}"

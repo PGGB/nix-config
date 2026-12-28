@@ -1,5 +1,6 @@
 {
   delib,
+  lib,
   pkgs,
   inputs,
   ...
@@ -57,7 +58,7 @@ delib.host {
       wsl-open
     ];
 
-    nix.package = pkgs.nix;
+    nix.package = lib.mkForce pkgs.nix;
 
     manual.manpages.enable = false;
   };
