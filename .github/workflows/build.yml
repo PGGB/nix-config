@@ -18,7 +18,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
+
+      - name: Neutralize encrypted secrets
+        # Sealed git-crypt files are binary and make builtins.readFile fail.
+        # CI has no git-crypt key, so replace encrypted JSON with an empty object.
+        run: |
+          while IFS= read -r path; do
+            echo "Replacing encrypted secret $path with {}"
+            printf '{}\n' > "$path"
+          done < <(git check-attr filter -- $(git ls-files) | awk -F': ' '$3 == "git-crypt" { print $1 }')
 
       - uses: cachix/install-nix-action@v32.1.1
         with:
