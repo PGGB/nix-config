@@ -23,7 +23,7 @@ jobs:
             runner: ubuntu-latest
             system: x86_64-linux
           - name: aarch64-darwin
-            runner: xcode-27
+            runner: macos-15
             system: aarch64-darwin
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
