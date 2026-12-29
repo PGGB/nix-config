@@ -48,6 +48,11 @@ jobs:
             # during heavy Rust builds (devenv, cachix, nixd).
             max-jobs = 2
 
+      - name: Materialize patched tack pins
+        # tack's pure evaluator requires patched source trees to exist in the
+        # local Nix store before the flake can be evaluated.
+        run: nix-build .tack -A _patched --no-out-link
+
       - uses: cachix/cachix-action@v18.0.0
         with:
           name: pggb-nix-config
