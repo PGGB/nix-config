@@ -16,6 +16,9 @@ delib.module {
 
     programs.ghostty = {
       enable = true;
+      # On macOS, Home Manager's default `pkgs.ghostty` is Linux-only;
+      # use the prebuilt macOS app in standalone home configs too.
+      package = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin pkgs.ghostty-bin;
       settings = {
         command = lib.getExe pkgs.fish;
         adjust-cursor-thickness = "200%";
