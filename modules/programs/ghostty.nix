@@ -40,7 +40,7 @@ delib.module {
 
   darwin.ifEnabled = {
     home-manager.users.${homeManagerUser}.programs.ghostty = {
-      package = pkgs.ghostty-bin;
+      package = lib.mkDefault pkgs.ghostty-bin;
       settings = {
         font-family = "Uiua386";
         font-size = 18;
