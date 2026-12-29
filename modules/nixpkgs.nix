@@ -1,5 +1,7 @@
 {
   delib,
+  lib,
+  moduleSystem,
   inputs,
   pkgs,
   ...
@@ -24,4 +26,8 @@ delib.module {
 
   nixos.always = { inherit nixpkgs; };
   darwin.always = { inherit nixpkgs; };
+  # Standalone Home Manager configs need `allowUnfree` too, but NixOS/darwin
+  # integrate Home Manager with `useGlobalPkgs = true`, which forbids setting
+  # `nixpkgs` options in the user profile.
+  home.always = lib.mkIf (moduleSystem == "home") { inherit nixpkgs; };
 }

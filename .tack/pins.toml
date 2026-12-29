@@ -65,7 +65,7 @@ url = "github:nixos/nixpkgs/nixpkgs-unstable"
 
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin/master"
-follows = { nixpkgs = "nixpkgs-unstable" }
+follows = { nixpkgs = "nixpkgs" }
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
