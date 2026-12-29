@@ -10,7 +10,15 @@
 let
   flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
 
-  nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+  # The system is built from `inputs.nixpkgs` (master), but ad-hoc commands
+  # like `nix run nixpkgs#...`, `nix-shell -p`, and `comma` resolve `nixpkgs`
+  # through NIX_PATH / the flake registry. Point those at the Hydra-cached
+  # unstable pin to avoid compiling master revisions for one-off tools.
+  adHocNixpkgs = "nixpkgs-unstable";
+
+  nixPath = lib.mapAttrsToList (
+    n: _: "${n}=flake:${if n == "nixpkgs" then adHocNixpkgs else n}"
+  ) flakeInputs;
 
   settings = {
     experimental-features = [
@@ -42,8 +50,17 @@ delib.module {
   name = "nix";
 
   nixos.always = {
+    # NixOS's flake-built config otherwise pins `nixpkgs=flake:nixpkgs` in
+    # NIX_PATH and `/etc/nix/registry.json` to the system's nixpkgs (master).
+    # Disable that so our ad-hoc unstable mapping below is the only one.
+    nixpkgs.flake = {
+      setNixPath = false;
+      setFlakeRegistry = false;
+    };
     nix = {
-      registry = lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs;
+      registry = (lib.mapAttrs (_: flake: { inherit flake; }) flakeInputs) // {
+        nixpkgs.flake = inputs.${adHocNixpkgs};
+      };
     }
     // shared;
   };
@@ -51,7 +68,7 @@ delib.module {
   darwin.always = {
     nix =
       let
-        # nix-darwin pins `nixpkgs` to the nixpkgs-darwin the system is built
+        # nix-darwin pins `nixpkgs` to the nixpkgs-unstable the system is built
         # with; let it own that entry instead of conflicting with ours.
         registryInputs = lib.filterAttrs (n: _: n != "nixpkgs") flakeInputs;
       in

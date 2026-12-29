@@ -60,12 +60,12 @@ recomposable = true
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/master"
 
-[inputs.nixpkgs-darwin]
+[inputs.nixpkgs-unstable]
 url = "github:nixos/nixpkgs/nixpkgs-unstable"
 
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin/master"
-follows = { nixpkgs = "nixpkgs-darwin" }
+follows = { nixpkgs = "nixpkgs-unstable" }
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"
