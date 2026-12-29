@@ -34,6 +34,9 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
             accept-flake-config = true
+            # Hosted runners have 16 GiB RAM; limit parallel derivations to
+            # avoid OOM during heavy Rust builds (devenv, cachix, nixd).
+            max-jobs = 2
 
       - uses: cachix/cachix-action@v18.0.0
         with:
@@ -47,6 +50,7 @@ jobs:
       - name: Build NixOS profiles
         run: |
           nix run nixpkgs#nix-fast-build -- \
+            -j 1 \
             --skip-cached \
             --flake '.#nixosConfigurations' \
             --select 'configs: builtins.mapAttrs (_: cfg: cfg.config.system.build.toplevel) (builtins.removeAttrs configs [ "macvm" ])'
