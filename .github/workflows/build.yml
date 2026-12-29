@@ -46,6 +46,7 @@ jobs:
 
       - name: Build NixOS profiles
         run: |
-          nix build -L --no-link \
-            .#nixosConfigurations.nixos.config.system.build.toplevel \
-            .#nixosConfigurations.work-wsl.config.system.build.toplevel
+          nix run nixpkgs#nix-fast-build -- \
+            --skip-cached \
+            --flake '.#nixosConfigurations' \
+            --select 'configs: builtins.mapAttrs (_: cfg: cfg.config.system.build.toplevel) (builtins.removeAttrs configs [ "macvm" ])'
