@@ -1,0 +1,52 @@
+name: Promote nightly pins
+
+on:
+  workflow_run:
+    workflows: ["Build profiles"]
+    branches:
+      - nightly/update
+    types:
+      - completed
+
+permissions:
+  contents: write
+
+jobs:
+  promote:
+    name: Cherry-pick to main
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Cherry-pick verified pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          git fetch origin nightly/update
+          branch_sha=$(git rev-parse FETCH_HEAD)
+          if [ "$branch_sha" != "$HEAD_SHA" ]; then
+            echo "nightly/update moved since the successful build ($branch_sha != $HEAD_SHA); skipping promotion"
+            exit 0
+          fi
+
+          # Guard against promoting anything other than a tack-only pin bump.
+          changed=$(git diff-tree --no-commit-id --name-only -r "$HEAD_SHA")
+          if [ -n "$(printf '%s\n' "$changed" | grep -v '^\.tack/')" ]; then
+            echo "Unexpected files in $HEAD_SHA; skipping promotion"
+            exit 1
+          fi
+
+          git cherry-pick "$HEAD_SHA"
+          git push origin main
+          git push origin --delete nightly/update
