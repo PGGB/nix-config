@@ -1,17 +1,15 @@
 {
   delib,
+  inputs,
   pkgs,
   host,
   ...
 }:
 let
   pname = "es-de";
-  version = "3.5.0";
+  version = inputs._meta.es-de.version;
 
-  src = pkgs.fetchurl {
-    url = "https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/packages/generic/ES-DE_Stable/${version}/ES-DE_x64.AppImage";
-    hash = "sha256-q8KZmhI4X4V3W9P5hvqJHHa2nfN5H3wS5MeDzzw2MPU=";
-  };
+  src = inputs.es-de;
 
   appimageContents = pkgs.appimageTools.extract { inherit pname version src; };
   program = pkgs.appimageTools.wrapType2 {

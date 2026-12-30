@@ -101,3 +101,9 @@ url = "github:bandithedoge/nixpkgs-firefox-darwin"
 
 [inputs.rex]
 url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
+
+[inputs.es-de]
+url = "https://packages.es-de.org/release/{version}/ES-DE_x64.AppImage"
+type = "fixed"
+tag = "v{version}"
+tags_from = "https://git.es-de.org/application/es-de-frontend/releases"

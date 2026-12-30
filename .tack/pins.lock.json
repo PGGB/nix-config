@@ -2,6 +2,7 @@
   "$declared": {
     "catppuccin": "github:catppuccin/nix",
     "denix": "github:yunfachi/denix",
+    "es-de": "https://packages.es-de.org/release/{version}/ES-DE_x64.AppImage",
     "home-manager": "github:nix-community/home-manager",
     "littlesnitch": "github:noblepayne/littlesnitch-linux-flake",
     "monstar": "github:rockorager/monstar",
@@ -31,6 +32,14 @@
     "narHash": "sha256-WcQJkU630mgDjtSrnx5ni1nNKOUOaKmcVk6gOToJCuY=",
     "lastModified": 1784653206,
     "public": true
+  },
+  "es-de": {
+    "type": "fixed",
+    "url": "https://packages.es-de.org/release/3.5.0/ES-DE_x64.AppImage",
+    "sha256": "sha256-q8KZmhI4X4V3W9P5hvqJHHa2nfN5H3wS5MeDzzw2MPU=",
+    "unpack": "file",
+    "tag": "v3.5.0",
+    "version": "3.5.0"
   },
   "home-manager": {
     "type": "github",
