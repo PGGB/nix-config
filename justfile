@@ -8,22 +8,22 @@ test *args:
 boot *args:
   sudo {{ NIX-REBUILD }} boot --flake . {{ args }}
 
-update *args:
-  #!/usr/bin/env bash
-  set -euo pipefail
-  tack update {{ args }}
-  git add -A -- .tack
-  if git diff --cached --quiet -- .tack; then
-    echo "tack: no changes to commit"
-  else
-    git commit -m "tack: Update pins" -- .tack
-  fi
+# update *args:
+#   #!/usr/bin/env bash
+#   set -euo pipefail
+#   tack update {{ args }}
+#   git add -A -- .tack
+#   if git diff --cached --quiet -- .tack; then
+#     echo "tack: no changes to commit"
+#   else
+#     git commit -m "tack: Update pins" -- .tack
+#   fi
 
 hm *args:
   home-manager switch --flake . {{ args }}
 
 set-remote:
-  git remote set-url --push origin ssh://git@codeberg.org/PGGB/nix-config.git
+  git remote set-url --push origin git@github.com:PGGB/nix-config.git
 
 SSH_OPTIONS := "-o PubkeyAuthentication=no -o UserKnownHostsFile=/dev/null -o StrictHostKeyChecking=no"
 vm-bootstrap0 vm_ip:
