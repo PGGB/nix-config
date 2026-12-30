@@ -66,6 +66,7 @@ url = "github:nixos/nixpkgs/nixpkgs-unstable"
 
 [inputs.nixpkgs-darwin]
 url = "github:nixos/nixpkgs/nixpkgs-unstable"
+patches = ["https://github.com/NixOS/nixpkgs/pull/607718"]
 
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin/master"

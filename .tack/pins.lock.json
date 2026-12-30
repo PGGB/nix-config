@@ -116,7 +116,22 @@
     "rev": "6c59ec34264d197018d9025e28ee7dbfca99c74b",
     "narHash": "sha256-L3FzVy5Ykkx7hHbhPXbuKmeta08R90UNctUd+XT9ass=",
     "lastModified": 1798555731,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/ymk1q8i8ridsl42ljwk1wpbaqxrm3qjg-source",
+      "narHash": "sha256-aboquTZW/ZHaFp4zOOAhFMw7ZQqdX7trUFmowUPPGfs=",
+      "lastModified": 1798555731,
+      "patches": [
+        {
+          "source": "https://github.com/NixOS/nixpkgs/pull/607718",
+          "url": "https://github.com/NixOS/nixpkgs/pull/607718",
+          "file": "patches/nixpkgs-darwin/pr-607718.patch",
+          "sha256": "5d0af2387343c1ee76278034592ea97f6ea8bad1085ce50ea1d573c146f90f04",
+          "head": "4e7604256f346c5a5a8e9f95880cb50ddf7b5226"
+        }
+      ],
+      "diff": "1ce865424af0d873b8af78c0e853929bfb72d1c8104473a73ae521c6b1c8bf8f"
+    }
   },
   "nixpkgs-firefox-darwin": {
     "type": "github",
