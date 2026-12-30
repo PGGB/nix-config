@@ -22,61 +22,22 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
-    name: ${{ matrix.name }}
-    if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == matrix.platform
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: x86_64-linux
-            runner: ubuntu-latest
-            system: x86_64-linux
-            platform: linux
-          - name: aarch64-darwin
-            runner: macos-latest
-            system: aarch64-darwin
-            platform: darwin
-    runs-on: ${{ matrix.runner }}
-    steps:
-      - uses: actions/checkout@v7.0.1
+  x86_64-linux:
+    if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == 'linux'
+    uses: ./.github/workflows/build-platform.yml
+    with:
+      name: x86_64-linux
+      runner: ubuntu-latest
+      system: x86_64-linux
+      skip_push: ${{ github.event_name == 'pull_request' }}
+    secrets: inherit
 
-      - name: Neutralize encrypted secrets
-        # Sealed git-crypt files are binary and make builtins.readFile fail.
-        # CI has no git-crypt key, so replace encrypted JSON with an empty object.
-        run: |
-          while IFS= read -r path; do
-            echo "Replacing encrypted secret $path with {}"
-            printf '{}\n' > "$path"
-          done < <(git check-attr filter -- $(git ls-files) | awk -F': ' '$3 == "git-crypt" { print $1 }')
-
-      - uses: cachix/install-nix-action@v32.1.1
-        with:
-          extra_nix_config: |
-            experimental-features = nix-command flakes
-            accept-flake-config = true
-            # Limit parallel derivations to avoid OOM on hosted runners
-            # during heavy Rust builds (devenv, cachix, nixd).
-            max-jobs = 2
-
-      - name: Materialize patched tack pins
-        # tack's pure evaluator requires patched source trees to exist in the
-        # local Nix store before the flake can be evaluated.
-        run: nix-build .tack -A _patched --no-out-link
-
-      - uses: cachix/cachix-action@v18.0.0
-        with:
-          name: pggb-nix-config
-          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
-          skipPush: ${{ github.event_name == 'pull_request' }}
-          # Avoid storing debug/dev/doc/man/test outputs and source tarballs;
-          # only runtime closures are needed for fast rebuilds.
-          pushFilter: '(-(debug|dev|doc|man|tests|test-support|checks)(-[0-9].*)?$|-tests-run$|-source$)'
-
-      - name: Build checks
-        timeout-minutes: 300
-        run: |
-          nix run nixpkgs#nix-fast-build -- \
-            -j 1 \
-            --skip-cached \
-            --flake '.#checks.${{ matrix.system }}'
+  aarch64-darwin:
+    if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == 'darwin'
+    uses: ./.github/workflows/build-platform.yml
+    with:
+      name: aarch64-darwin
+      runner: macos-latest
+      system: aarch64-darwin
+      skip_push: ${{ github.event_name == 'pull_request' }}
+    secrets: inherit
