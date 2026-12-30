@@ -13,7 +13,7 @@ jobs:
   retry:
     # Only retry when GitHub could not acquire a hosted runner (job cancelled
     # with no steps), never for legitimate Nix build/eval failures.
-    if: github.event.workflow_run.run_attempt < 3
+    if: github.event.workflow_run.run_attempt < 7
     runs-on: ubuntu-latest
     steps:
       - name: Check for runner acquisition failure and retry
@@ -29,5 +29,5 @@ jobs:
             echo "No runner acquisition failure; not retrying."
             exit 0
           fi
-          sleep 300
+          sleep 1800
           gh run rerun "$RUN_ID" --failed --repo "$REPO"

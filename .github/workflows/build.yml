@@ -34,7 +34,7 @@ jobs:
             system: x86_64-linux
             platform: linux
           - name: aarch64-darwin
-            runner: macos-15
+            runner: macos-latest
             system: aarch64-darwin
             platform: darwin
     runs-on: ${{ matrix.runner }}
