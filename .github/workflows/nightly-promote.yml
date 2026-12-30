@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: ["Build profiles"]
     types: [completed]
+    branches: [nightly/linux, nightly/darwin]
 
 permissions:
   contents: write
@@ -84,6 +85,7 @@ jobs:
   darwin-update:
     name: Update Darwin pins
     needs: promote-linux
+    # `always()` lets it run even if Linux promotion failed.
     if: always()
     runs-on: ubuntu-latest
     steps:
