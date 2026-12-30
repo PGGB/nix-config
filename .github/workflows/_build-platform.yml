@@ -31,7 +31,7 @@ jobs:
           while IFS= read -r path; do
             echo "Replacing encrypted secret $path with {}"
             printf '{}\n' > "$path"
-          done < <(git check-attr filter -- $(git ls-files) | awk -F': ' '$3 == "git-crypt" { print $1 }')
+          done < <(git ls-files -z | xargs -0 git check-attr filter -- | awk -F': ' '$3 == "git-crypt" { print $1 }')
 
       - uses: cachix/install-nix-action@v32.1.1
         with:

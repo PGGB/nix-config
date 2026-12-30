@@ -24,7 +24,7 @@ concurrency:
 jobs:
   x86_64-linux:
     if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == 'linux'
-    uses: ./.github/workflows/build-platform.yml
+    uses: ./.github/workflows/_build-platform.yml
     with:
       name: x86_64-linux
       runner: ubuntu-latest
@@ -34,7 +34,7 @@ jobs:
 
   aarch64-darwin:
     if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == 'darwin'
-    uses: ./.github/workflows/build-platform.yml
+    uses: ./.github/workflows/_build-platform.yml
     with:
       name: aarch64-darwin
       runner: macos-latest

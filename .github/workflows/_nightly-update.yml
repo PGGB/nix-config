@@ -1,22 +1,28 @@
-name: Nightly Linux pins
+name: Nightly tack update
 
 on:
-  schedule:
-    - cron: '20 0 * * *'
-      timezone: Europe/Berlin
-  workflow_dispatch:
+  workflow_call:
+    inputs:
+      branch:
+        required: true
+        type: string
+      commit_message:
+        required: true
+        type: string
+      tack_args:
+        required: true
+        type: string
+      platform:
+        required: true
+        type: string
 
 permissions:
   contents: write
   actions: write
 
-concurrency:
-  group: nightly-pins
-  cancel-in-progress: false
-
 jobs:
-  linux-update:
-    name: Update Linux pins
+  update:
+    name: Update ${{ inputs.platform }} pins
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -34,9 +40,10 @@ jobs:
       - name: Update tack pins
         env:
           GH_TOKEN: ${{ github.token }}
+          TACK_ARGS: ${{ inputs.tack_args }}
         run: |
-          nix shell nixpkgs#tack --command tack update \
-            --exclude=nix-darwin,nixpkgs-darwin,nixpkgs-firefox-darwin
+          # shellcheck disable=SC2086
+          nix shell nixpkgs#tack --command tack update $TACK_ARGS
           if git diff --quiet -- .tack; then
             echo "No pin changes"
             echo "changed=false" >>"$GITHUB_ENV"
@@ -44,14 +51,17 @@ jobs:
             echo "changed=true" >>"$GITHUB_ENV"
           fi
 
-      - name: Push nightly/linux branch
+      - name: Push nightly branch
         if: env.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ inputs.branch }}
+          MESSAGE: ${{ inputs.commit_message }}
+          PLATFORM: ${{ inputs.platform }}
         run: |
           git add -A -- .tack
-          git commit -m "tack: Update Linux pins"
+          git commit -m "$MESSAGE"
           # Keep the branch at exactly one commit ahead of main so cherry-picking
           # onto main stays clean; previous workflow runs/logs are unaffected.
-          git push --force origin HEAD:refs/heads/nightly/linux
-          gh workflow run build.yml --ref nightly/linux -f platform=linux
+          git push --force origin HEAD:"refs/heads/$BRANCH"
+          gh workflow run build.yml --ref "$BRANCH" -f "platform=$PLATFORM"

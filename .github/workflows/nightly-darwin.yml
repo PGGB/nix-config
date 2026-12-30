@@ -1,0 +1,20 @@
+name: Nightly Darwin pins
+
+on:
+  workflow_run:
+    workflows: ["Promote Linux pins"]
+    types: [completed]
+
+concurrency:
+  group: nightly-pins
+  cancel-in-progress: false
+
+jobs:
+  update:
+    uses: ./.github/workflows/_nightly-update.yml
+    with:
+      branch: nightly/darwin
+      commit_message: 'tack: Update darwin pins'
+      tack_args: 'nix-darwin nixpkgs-darwin nixpkgs-firefox-darwin'
+      platform: darwin
+    secrets: inherit

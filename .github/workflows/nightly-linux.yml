@@ -1,0 +1,21 @@
+name: Nightly Linux pins
+
+on:
+  schedule:
+    - cron: '20 0 * * *'
+      timezone: Europe/Berlin
+  workflow_dispatch:
+
+concurrency:
+  group: nightly-pins
+  cancel-in-progress: false
+
+jobs:
+  update:
+    uses: ./.github/workflows/_nightly-update.yml
+    with:
+      branch: nightly/linux
+      commit_message: 'tack: Update Linux pins'
+      tack_args: '--exclude=nix-darwin,nixpkgs-darwin,nixpkgs-firefox-darwin'
+      platform: linux
+    secrets: inherit
