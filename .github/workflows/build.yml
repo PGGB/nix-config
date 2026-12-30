@@ -4,7 +4,11 @@ on:
   push:
     branches:
       - main
-      - ci-cachix
+    paths:
+      - 'modules/**'
+      - 'hosts/**'
+      - '.tack/**'
+      - 'flake.nix'
   pull_request:
   workflow_dispatch:
     inputs:
