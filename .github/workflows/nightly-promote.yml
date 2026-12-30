@@ -3,18 +3,88 @@ name: Promote nightly pins
 on:
   workflow_run:
     workflows: ["Build profiles"]
-    branches:
-      - nightly/update
-    types:
-      - completed
+    types: [completed]
 
 permissions:
   contents: write
+  actions: write
+
+concurrency:
+  group: nightly-pins
+  cancel-in-progress: false
 
 jobs:
-  promote:
-    name: Cherry-pick to main
-    if: github.event.workflow_run.conclusion == 'success'
+  promote-linux:
+    name: Promote Linux pins
+    if: github.event.workflow_run.head_branch == 'nightly/linux'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Linux build
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[]')
+          linux_ok=$(echo "$jobs" | jq -r 'select(.name == "x86_64-linux") | .conclusion')
+          if [ "$linux_ok" != "success" ]; then
+            echo "Linux build did not succeed ($linux_ok); not promoting."
+            echo "promote=false" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A cancelled job with no steps means GitHub failed to acquire a
+          # hosted runner (capacity), not a Nix build failure.
+          bad=$(echo "$jobs" | jq -r '
+            select(.conclusion != "success"
+                   and (((.conclusion == "cancelled") and (.steps | length) == 0)) == false)
+            | .name' || true)
+          if [ -n "$bad" ]; then
+            echo "Real build failure(s): $bad; not promoting."
+            echo "promote=false" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "promote=true" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7.0.1
+        if: steps.verify.outputs.promote == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git
+        if: steps.verify.outputs.promote == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Cherry-pick verified Linux pins
+        if: steps.verify.outputs.promote == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          git fetch origin nightly/linux
+          branch_sha=$(git rev-parse FETCH_HEAD)
+          if [ "$branch_sha" != "$HEAD_SHA" ]; then
+            echo "nightly/linux moved since the successful build; skipping promotion"
+            exit 0
+          fi
+          changed=$(git diff-tree --no-commit-id --name-only -r "$HEAD_SHA")
+          if [ -n "$(printf '%s\n' "$changed" | grep -v '^\.tack/')" ]; then
+            echo "Unexpected files in $HEAD_SHA; skipping promotion"
+            exit 1
+          fi
+          git cherry-pick "$HEAD_SHA"
+          git push origin main
+          git push origin --delete nightly/linux
+
+  darwin-update:
+    name: Update Darwin pins
+    needs: promote-linux
+    if: always()
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -22,31 +92,97 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - uses: cachix/install-nix-action@v32.1.1
+
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Cherry-pick verified pins
+      - name: Update Darwin tack pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          nix shell nixpkgs#tack --command tack update \
+            nix-darwin nixpkgs-darwin nixpkgs-firefox-darwin
+          if git diff --quiet -- .tack; then
+            echo "No pin changes"
+            echo "changed=false" >>"$GITHUB_ENV"
+          else
+            echo "changed=true" >>"$GITHUB_ENV"
+          fi
+
+      - name: Push nightly/darwin branch
+        if: env.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- .tack
+          git commit -m "tack: Update darwin pins"
+          git push --force origin HEAD:refs/heads/nightly/darwin
+          gh workflow run build.yml --ref nightly/darwin -f platform=darwin
+
+  promote-darwin:
+    name: Promote Darwin pins
+    if: github.event.workflow_run.head_branch == 'nightly/darwin'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Darwin build
+        id: verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[]')
+          darwin_ok=$(echo "$jobs" | jq -r 'select(.name == "aarch64-darwin") | .conclusion')
+          if [ "$darwin_ok" != "success" ]; then
+            echo "Darwin build did not succeed ($darwin_ok); not promoting."
+            echo "promote=false" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          bad=$(echo "$jobs" | jq -r '
+            select(.conclusion != "success"
+                   and (((.conclusion == "cancelled") and (.steps | length) == 0)) == false)
+            | .name' || true)
+          if [ -n "$bad" ]; then
+            echo "Real build failure(s): $bad; not promoting."
+            echo "promote=false" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "promote=true" >>"$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7.0.1
+        if: steps.verify.outputs.promote == 'true'
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configure git
+        if: steps.verify.outputs.promote == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Cherry-pick verified Darwin pins
+        if: steps.verify.outputs.promote == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -euo pipefail
-          git fetch origin nightly/update
+          git fetch origin nightly/darwin
           branch_sha=$(git rev-parse FETCH_HEAD)
           if [ "$branch_sha" != "$HEAD_SHA" ]; then
-            echo "nightly/update moved since the successful build ($branch_sha != $HEAD_SHA); skipping promotion"
+            echo "nightly/darwin moved since the successful build; skipping promotion"
             exit 0
           fi
-
-          # Guard against promoting anything other than a tack-only pin bump.
           changed=$(git diff-tree --no-commit-id --name-only -r "$HEAD_SHA")
           if [ -n "$(printf '%s\n' "$changed" | grep -v '^\.tack/')" ]; then
             echo "Unexpected files in $HEAD_SHA; skipping promotion"
             exit 1
           fi
-
           git cherry-pick "$HEAD_SHA"
           git push origin main
-          git push origin --delete nightly/update
+          git push origin --delete nightly/darwin

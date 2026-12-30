@@ -9,6 +9,7 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-wsl": "github:nix-community/NixOS-WSL/main",
     "nixpkgs": "github:nixos/nixpkgs/master",
+    "nixpkgs-darwin": "github:nixos/nixpkgs/nixpkgs-unstable",
     "nixpkgs-firefox-darwin": "github:bandithedoge/nixpkgs-firefox-darwin",
     "nixpkgs-unstable": "github:nixos/nixpkgs/nixpkgs-unstable",
     "rex": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
@@ -107,6 +108,15 @@
       ],
       "diff": "1ce865424af0d873b8af78c0e853929bfb72d1c8104473a73ae521c6b1c8bf8f"
     }
+  },
+  "nixpkgs-darwin": {
+    "type": "github",
+    "owner": "nixos",
+    "repo": "nixpkgs",
+    "rev": "6c59ec34264d197018d9025e28ee7dbfca99c74b",
+    "narHash": "sha256-L3FzVy5Ykkx7hHbhPXbuKmeta08R90UNctUd+XT9ass=",
+    "lastModified": 1798555731,
+    "public": true
   },
   "nixpkgs-firefox-darwin": {
     "type": "github",

@@ -7,6 +7,15 @@ on:
       - ci-cachix
   pull_request:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Limit to one platform (nightly pipelines dispatch per-platform)
+        type: choice
+        default: all
+        options:
+          - all
+          - linux
+          - darwin
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,6 +24,7 @@ concurrency:
 jobs:
   build:
     name: ${{ matrix.name }}
+    if: inputs.platform == null || inputs.platform == 'all' || inputs.platform == matrix.platform
     strategy:
       fail-fast: false
       matrix:
@@ -22,11 +32,12 @@ jobs:
           - name: x86_64-linux
             runner: ubuntu-latest
             system: x86_64-linux
+            platform: linux
           - name: aarch64-darwin
             runner: macos-15
             system: aarch64-darwin
+            platform: darwin
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v7.0.1
 
@@ -63,6 +74,7 @@ jobs:
           pushFilter: '(-(debug|dev|doc|man|tests|test-support|checks)(-[0-9].*)?$|-tests-run$|-source$)'
 
       - name: Build checks
+        timeout-minutes: 300
         run: |
           nix run nixpkgs#nix-fast-build -- \
             -j 1 \

@@ -64,9 +64,12 @@ patches = ["https://github.com/NixOS/nixpkgs/pull/607718"]
 [inputs.nixpkgs-unstable]
 url = "github:nixos/nixpkgs/nixpkgs-unstable"
 
+[inputs.nixpkgs-darwin]
+url = "github:nixos/nixpkgs/nixpkgs-unstable"
+
 [inputs.nix-darwin]
 url = "github:nix-darwin/nix-darwin/master"
-follows = { nixpkgs = "nixpkgs-unstable" }
+follows = { nixpkgs = "nixpkgs-darwin" }
 
 [inputs.home-manager]
 url = "github:nix-community/home-manager"

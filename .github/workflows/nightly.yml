@@ -1,8 +1,8 @@
-name: Nightly pin update
+name: Nightly Linux pins
 
 on:
   schedule:
-    - cron: '0 0 * * *'
+    - cron: '20 0 * * *'
       timezone: Europe/Berlin
   workflow_dispatch:
 
@@ -11,12 +11,12 @@ permissions:
   actions: write
 
 concurrency:
-  group: nightly-pin-update
+  group: nightly-pins
   cancel-in-progress: false
 
 jobs:
-  update:
-    name: Update pins
+  linux-update:
+    name: Update Linux pins
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -35,7 +35,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          nix shell nixpkgs#tack --command tack update
+          nix shell nixpkgs#tack --command tack update \
+            --exclude=nix-darwin,nixpkgs-darwin,nixpkgs-firefox-darwin
           if git diff --quiet -- .tack; then
             echo "No pin changes"
             echo "changed=false" >>"$GITHUB_ENV"
@@ -43,14 +44,14 @@ jobs:
             echo "changed=true" >>"$GITHUB_ENV"
           fi
 
-      - name: Push nightly/update branch
+      - name: Push nightly/linux branch
         if: env.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git add -A -- .tack
-          git commit -m "tack: Update pins"
+          git commit -m "tack: Update Linux pins"
           # Keep the branch at exactly one commit ahead of main so cherry-picking
           # onto main stays clean; previous workflow runs/logs are unaffected.
-          git push --force origin HEAD:refs/heads/nightly/update
-          gh workflow run build.yml --ref nightly/update
+          git push --force origin HEAD:refs/heads/nightly/linux
+          gh workflow run build.yml --ref nightly/linux -f platform=linux
