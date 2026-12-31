@@ -15,15 +15,24 @@ on:
       platform:
         required: true
         type: string
+    outputs:
+      changed:
+        description: Whether tack updated any pins
+        value: ${{ jobs.update.outputs.changed }}
+      sha:
+        description: Commit SHA pushed to the nightly branch
+        value: ${{ jobs.update.outputs.sha }}
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   update:
     name: Update ${{ inputs.platform }} pins
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.tack-update.outputs.changed }}
+      sha: ${{ steps.push.outputs.sha }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -38,6 +47,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Update tack pins
+        id: tack-update
         env:
           GH_TOKEN: ${{ github.token }}
           TACK_ARGS: ${{ inputs.tack_args }}
@@ -46,22 +56,22 @@ jobs:
           nix shell nixpkgs#tack --command tack update $TACK_ARGS
           if git diff --quiet -- .tack; then
             echo "No pin changes"
-            echo "changed=false" >>"$GITHUB_ENV"
+            echo "changed=false" >>"$GITHUB_OUTPUT"
           else
-            echo "changed=true" >>"$GITHUB_ENV"
+            echo "changed=true" >>"$GITHUB_OUTPUT"
           fi
 
       - name: Push nightly branch
-        if: env.changed == 'true'
+        id: push
+        if: steps.tack-update.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ inputs.branch }}
           MESSAGE: ${{ inputs.commit_message }}
-          PLATFORM: ${{ inputs.platform }}
         run: |
           git add -A -- .tack
           git commit -m "$MESSAGE"
           # Keep the branch at exactly one commit ahead of main so cherry-picking
           # onto main stays clean; previous workflow runs/logs are unaffected.
           git push --force origin HEAD:"refs/heads/$BRANCH"
-          gh workflow run build.yml --ref "$BRANCH" -f "platform=$PLATFORM"
+          echo "sha=$(git rev-parse HEAD)" >>"$GITHUB_OUTPUT"

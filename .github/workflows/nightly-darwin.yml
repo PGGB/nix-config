@@ -2,8 +2,11 @@ name: Nightly Darwin pins
 
 on:
   workflow_run:
-    workflows: ["Promote Linux pins"]
+    workflows: ["Nightly Linux pins"]
     types: [completed]
+
+permissions:
+  contents: write
 
 concurrency:
   group: nightly-pins
@@ -17,4 +20,25 @@ jobs:
       commit_message: 'tack: Update darwin pins'
       tack_args: 'nix-darwin nixpkgs-darwin nixpkgs-firefox-darwin'
       platform: darwin
+    secrets: inherit
+
+  build:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/_build-platform.yml
+    with:
+      name: aarch64-darwin
+      runner: macos-latest
+      system: aarch64-darwin
+      ref: ${{ needs.update.outputs.sha }}
+      skip_push: false
+    secrets: inherit
+
+  promote:
+    needs: [update, build]
+    if: needs.update.outputs.changed == 'true' && needs.build.result == 'success'
+    uses: ./.github/workflows/_promote.yml
+    with:
+      branch: nightly/darwin
+      head_sha: ${{ needs.update.outputs.sha }}
     secrets: inherit

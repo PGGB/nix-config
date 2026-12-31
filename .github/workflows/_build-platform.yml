@@ -12,6 +12,10 @@ on:
       system:
         required: true
         type: string
+      ref:
+        required: false
+        type: string
+        default: ''
       skip_push:
         required: false
         type: boolean
@@ -23,6 +27,8 @@ jobs:
     runs-on: ${{ inputs.runner }}
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
 
       - name: Neutralize encrypted secrets
         # Sealed git-crypt files are binary and make builtins.readFile fail.

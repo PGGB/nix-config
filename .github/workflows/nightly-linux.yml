@@ -6,6 +6,9 @@ on:
       timezone: Europe/Berlin
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 concurrency:
   group: nightly-pins
   cancel-in-progress: false
@@ -18,4 +21,25 @@ jobs:
       commit_message: 'tack: Update Linux pins'
       tack_args: '--exclude=nix-darwin,nixpkgs-darwin,nixpkgs-firefox-darwin'
       platform: linux
+    secrets: inherit
+
+  build:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    uses: ./.github/workflows/_build-platform.yml
+    with:
+      name: x86_64-linux
+      runner: ubuntu-latest
+      system: x86_64-linux
+      ref: ${{ needs.update.outputs.sha }}
+      skip_push: false
+    secrets: inherit
+
+  promote:
+    needs: [update, build]
+    if: needs.update.outputs.changed == 'true' && needs.build.result == 'success'
+    uses: ./.github/workflows/_promote.yml
+    with:
+      branch: nightly/linux
+      head_sha: ${{ needs.update.outputs.sha }}
     secrets: inherit

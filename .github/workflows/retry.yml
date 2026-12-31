@@ -2,7 +2,7 @@ name: Retry runner acquisition failures
 
 on:
   workflow_run:
-    workflows: ["Build profiles"]
+    workflows: ["Nightly Darwin pins"]
     types: [completed]
 
 permissions:

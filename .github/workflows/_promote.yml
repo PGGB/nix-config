@@ -6,12 +6,6 @@ on:
       branch:
         required: true
         type: string
-      job_name:
-        required: true
-        type: string
-      run_id:
-        required: true
-        type: string
       head_sha:
         required: true
         type: string
@@ -24,51 +18,18 @@ jobs:
     name: Cherry-pick verified pins
     runs-on: ubuntu-latest
     steps:
-      - name: Verify build
-        id: verify
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_ID: ${{ inputs.run_id }}
-          REPO: ${{ github.repository }}
-          JOB_NAME: ${{ inputs.job_name }}
-        run: |
-          set -euo pipefail
-          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs" --jq '.jobs[]')
-          platform_ok=$(echo "$jobs" | jq -r --arg name "$JOB_NAME" 'select(.name == $name) | .conclusion')
-          if [ "$platform_ok" != "success" ]; then
-            echo "Build for $JOB_NAME did not succeed ($platform_ok); not promoting."
-            echo "promote=false" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          # A cancelled job with no steps means GitHub failed to acquire a
-          # hosted runner (capacity), not a Nix build failure.
-          bad=$(echo "$jobs" | jq -r '
-            select(.conclusion != "success"
-                   and (((.conclusion == "cancelled") and (.steps | length) == 0)) == false)
-            | .name' || true)
-          if [ -n "$bad" ]; then
-            echo "Real build failure(s): $bad; not promoting."
-            echo "promote=false" >>"$GITHUB_OUTPUT"
-            exit 0
-          fi
-          echo "promote=true" >>"$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v7.0.1
-        if: steps.verify.outputs.promote == 'true'
         with:
           ref: main
           fetch-depth: 0
 
       - name: Configure git
-        if: steps.verify.outputs.promote == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - name: Cherry-pick verified pins
-        if: steps.verify.outputs.promote == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ inputs.branch }}
           HEAD_SHA: ${{ inputs.head_sha }}
         run: |
