@@ -68,4 +68,5 @@ jobs:
           nix run nixpkgs#nix-fast-build -- \
             -j 1 \
             --skip-cached \
+            --fail-fast \
             --flake '.#checks.${{ inputs.system }}'
