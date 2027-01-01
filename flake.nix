@@ -10,12 +10,11 @@
 
       # CI targets: native toplevels for each system we build in GitHub Actions.
       # The workflow builds `.#checks.<system>` via `nix-fast-build`.
-      mkChecks = system:
+      mkChecks =
+        system:
         let
-          forSystem = set:
-            lib.filterAttrs (_: cfg: cfg.pkgs.stdenv.hostPlatform.system == system) set;
-          attrName = kind: name:
-            "check-${kind}-${builtins.replaceStrings [ "@" ] [ "-" ] name}";
+          forSystem = set: lib.filterAttrs (_: cfg: cfg.pkgs.stdenv.hostPlatform.system == system) set;
+          attrName = kind: name: "check-${kind}-${builtins.replaceStrings [ "@" ] [ "-" ] name}";
         in
         (lib.mapAttrs' (
           name: cfg: lib.nameValuePair (attrName "nixos" name) cfg.config.system.build.toplevel
@@ -23,9 +22,9 @@
         // (lib.mapAttrs' (
           name: cfg: lib.nameValuePair (attrName "darwin" name) cfg.config.system.build.toplevel
         ) (forSystem self.darwinConfigurations))
-        // (lib.mapAttrs' (
-          name: hm: lib.nameValuePair (attrName "home" name) hm.activationPackage
-        ) (forSystem self.homeConfigurations));
+        // (lib.mapAttrs' (name: hm: lib.nameValuePair (attrName "home" name) hm.activationPackage) (
+          forSystem self.homeConfigurations
+        ));
       mkConfigurations =
         moduleSystem:
         denix.lib.configurations {
