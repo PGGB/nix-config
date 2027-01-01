@@ -107,3 +107,8 @@ url = "https://packages.es-de.org/release/{version}/ES-DE_x64.AppImage"
 type = "fixed"
 tag = "v{version}"
 tags_from = "https://git.es-de.org/application/es-de-frontend/releases"
+
+[inputs.fish-replay]
+url = "github:jorgebucaran/replay.fish"
+type = "fetch"
+frozen = "d2ecacd3fe7126e822ce8918389f3ad93b14c86c"
