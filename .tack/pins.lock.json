@@ -20,9 +20,9 @@
     "type": "github",
     "owner": "catppuccin",
     "repo": "nix",
-    "rev": "866d2ed4c1f72c0ace53edfbfbc970971c635c70",
-    "narHash": "sha256-jUxMUQjLVcKN42dlJ9asKGbQRe0zuuQEWRxLEMNJtic=",
-    "lastModified": 1798302968,
+    "rev": "b9174b048a91eee53d52152fbaefefe5d848b9ed",
+    "narHash": "sha256-nOab6LX/H3hYwskVGQIEakJQzsm3ireaIyEuC2o6Uvw=",
+    "lastModified": 1798810726,
     "public": true
   },
   "denix": {
@@ -59,9 +59,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "eb92f53d53ba13dfb5066c8441e845a808005fd5",
-    "narHash": "sha256-3JEi7V0iguDOFAt252uRymEme2RdtOt9zOkLywt3ktw=",
-    "lastModified": 1798514847,
+    "rev": "86e4c5e574927bbf1f3355718c720b2e6d722a6a",
+    "narHash": "sha256-AX4vn5rMy4MipHmAkZz9Y3eNPwiY9rtiqIqWpJbHh/w=",
+    "lastModified": 1798844895,
     "public": true
   },
   "littlesnitch": {
@@ -113,24 +113,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "ad7405cb83b109b74a197db4e0988e992478ce93",
-    "narHash": "sha256-w4vaLUIt2/O3cmg7elxjaX7byRA1EVWMjqJ/HynhqgM=",
-    "lastModified": 1798561658,
-    "patched": {
-      "path": "/nix/store/pfa1ka2r05x9qvk54vmg8z4ahfcky9rq-source",
-      "narHash": "sha256-rUzmTsY0n463Wd/WwchpOX1NGja5SeoX0ttLM8e64uw=",
-      "lastModified": 1798561658,
-      "patches": [
-        {
-          "source": "https://github.com/NixOS/nixpkgs/pull/607718",
-          "url": "https://github.com/NixOS/nixpkgs/pull/607718",
-          "file": "patches/nixpkgs/pr-607718.patch",
-          "sha256": "5d0af2387343c1ee76278034592ea97f6ea8bad1085ce50ea1d573c146f90f04",
-          "head": "4e7604256f346c5a5a8e9f95880cb50ddf7b5226"
-        }
-      ],
-      "diff": "1ce865424af0d873b8af78c0e853929bfb72d1c8104473a73ae521c6b1c8bf8f"
-    }
+    "rev": "ce6632905f0e25580060b149d44bd1716b42fae2",
+    "narHash": "sha256-gJE+u/Xy4pZQ97fhC1nUPVpA3u1yu3k/aZ5pjquf9Pg=",
+    "lastModified": 1798859703
   },
   "nixpkgs-darwin": {
     "type": "github",
@@ -168,9 +153,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0",
-    "narHash": "sha256-Xzd94Vb2UCVgPn2bCJ3LAsga+oRiIb8/d8sUdNqcZNY=",
-    "lastModified": 1798263493,
+    "rev": "2996381a2e5e795cb45c4fa0d24255d4684a71f1",
+    "narHash": "sha256-xQAWkXG5n1Reh5VymMyQsbUHhemRqeKTVYo7jw7jr1o=",
+    "lastModified": 1798699736,
     "public": true
   },
   "rex": {

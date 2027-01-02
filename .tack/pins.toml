@@ -59,7 +59,6 @@ recomposable = true
 
 [inputs.nixpkgs]
 url = "github:nixos/nixpkgs/master"
-patches = ["https://github.com/NixOS/nixpkgs/pull/607718"]
 
 [inputs.nixpkgs-unstable]
 url = "github:nixos/nixpkgs/nixpkgs-unstable"
